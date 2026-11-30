@@ -1,6 +1,8 @@
 shellEmulator: true
 
 trustPolicy: no-downgrade
+trustPolicyExclude:
+  - 'tsrs@7.1.0-beta.tsrs4'
 
 packages:
   - packages/*
@@ -26,7 +28,7 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@latest
   vite-plugin-vue-devtools: 9.0.0-rc.2
   vite-plus: latest
-  vue: 3.6.0-rc.14
+  vue: 3.6.0-rc.17
   vue-tsc: latest
   playwright-core: latest
 
