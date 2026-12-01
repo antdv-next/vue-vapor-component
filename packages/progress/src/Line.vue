@@ -104,9 +104,6 @@
 </script>
 
 <template>
-  <style v-if="indeterminateResult.animationKeyframes">
-    {{ indeterminateResult.animationKeyframes }}
-  </style>
   <svg
     :class="[`${prefixCls}-line`, classNames?.root, attrs?.class]"
     preserveAspectRatio="none"

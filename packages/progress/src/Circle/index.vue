@@ -193,9 +193,6 @@
 </script>
 
 <template>
-  <style v-if="indeterminateResult.animationKeyframes">
-    {{ indeterminateResult.animationKeyframes }}
-  </style>
   <svg
     :class="[`${prefixCls}-circle`, classNames?.root, className]"
     :viewBox="`0 0 ${VIEW_BOX_SIZE} ${VIEW_BOX_SIZE}`"

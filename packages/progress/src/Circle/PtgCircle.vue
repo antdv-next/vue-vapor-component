@@ -1,17 +1,7 @@
 <script setup vapor lang="ts">
   import type { ProgressProps } from '../interface'
 
-  import { computed, defineComponent, h, shallowRef, useAttrs } from 'vue'
-
-  // ---- Block component (used for gradient rendering) ----
-  const Block = defineComponent<{ bg: string }>(blockProps => {
-    return () =>
-      h(
-        'div',
-        { style: { width: '100%', height: '100%', background: blockProps.bg } },
-        { default: () => '' },
-      )
-  })
+  import { computed, shallowRef, useAttrs } from 'vue'
 
   function getPtgColors(
     color: Record<string, string | boolean>,
@@ -96,7 +86,10 @@
         :stroke-linecap="strokeLinecap"
         :stroke-width="strokeWidth"
         :opacity="ptg === 0 ? 0 : 1"
-        :style="attrs.style"
+        :style="[
+          attrs.style,
+          isGradient ? { stroke: '#FFF' } : undefined,
+        ]"
       />
     </mask>
     <foreignObject
@@ -106,9 +99,21 @@
       :height="size"
       :mask="`url(#${maskId})`"
     >
-      <Block :bg="linearColorBg">
-        <Block :bg="conicColorBg" />
-      </Block>
+      <div
+        :style="{
+          width: '100%',
+          height: '100%',
+          background: linearColorBg,
+        }"
+      >
+        <div
+          :style="{
+            width: '100%',
+            height: '100%',
+            background: conicColorBg,
+          }"
+        />
+      </div>
     </foreignObject>
   </template>
   <template v-else>
