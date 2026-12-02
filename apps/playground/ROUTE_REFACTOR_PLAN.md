@@ -512,9 +512,10 @@ createVaporApp(VaporHost).mount('#vapor')
 
 ```vue
 <script setup lang="ts">
+  import { useRouter } from 'vue-router'
+
   import { demoManifest } from '../routes'
   import { currentComponent, currentCase } from '../shared'
-  import { useRouter } from 'vue-router'
 
   const router = useRouter()
 
@@ -551,27 +552,26 @@ createVaporApp(VaporHost).mount('#vapor')
 ```vue
 <script setup vapor lang="ts">
   import { currentComponent, currentCase } from '../shared'
-
-  // 所有 vapor demo 静态 import（vapor 编译时就必须知道所有组件）
-  import StepsBasic from './demos/vapor/steps/basic.vue'
   import CheckboxBasic from './demos/vapor/checkbox/basic.vue'
-  import SwitchBasic from './demos/vapor/switch/basic.vue'
-  import InputBasic from './demos/vapor/input/basic.vue'
-  import InputNumberBasic from './demos/vapor/input-number/basic.vue'
-  import TextAreaBasic from './demos/vapor/textarea/basic.vue'
-  import RateBasic from './demos/vapor/rate/basic.vue'
-  import SegmentedBasic from './demos/vapor/segmented/basic.vue'
-  import ProgressBasic from './demos/vapor/progress/basic.vue'
-  import PaginationBasic from './demos/vapor/pagination/basic.vue'
-  import QRCodeBasic from './demos/vapor/qrcode/basic.vue'
-  import ImageBasic from './demos/vapor/image/basic.vue'
   import CollapseBasic from './demos/vapor/collapse/basic.vue'
   import DialogBasic from './demos/vapor/dialog/basic.vue'
   import DrawerBasic from './demos/vapor/drawer/basic.vue'
-  import OverflowBasic from './demos/vapor/overflow/basic.vue'
-  import PortalBasic from './demos/vapor/portal/basic.vue'
-  import ResizeObserverBasic from './demos/vapor/resize-observer/basic.vue'
+  import ImageBasic from './demos/vapor/image/basic.vue'
+  import InputNumberBasic from './demos/vapor/input-number/basic.vue'
+  import InputBasic from './demos/vapor/input/basic.vue'
   import MutateObserverBasic from './demos/vapor/mutate-observer/basic.vue'
+  import OverflowBasic from './demos/vapor/overflow/basic.vue'
+  import PaginationBasic from './demos/vapor/pagination/basic.vue'
+  import PortalBasic from './demos/vapor/portal/basic.vue'
+  import ProgressBasic from './demos/vapor/progress/basic.vue'
+  import QRCodeBasic from './demos/vapor/qrcode/basic.vue'
+  import RateBasic from './demos/vapor/rate/basic.vue'
+  import ResizeObserverBasic from './demos/vapor/resize-observer/basic.vue'
+  import SegmentedBasic from './demos/vapor/segmented/basic.vue'
+  // 所有 vapor demo 静态 import（vapor 编译时就必须知道所有组件）
+  import StepsBasic from './demos/vapor/steps/basic.vue'
+  import SwitchBasic from './demos/vapor/switch/basic.vue'
+  import TextAreaBasic from './demos/vapor/textarea/basic.vue'
 </script>
 
 <template>
@@ -600,6 +600,7 @@ createVaporApp(VaporHost).mount('#vapor')
 ```vue
 <script setup lang="ts">
   import Steps from '@vapor-component/steps'
+
   import { useStepsState } from './useStepsState'
   import '../../../styles/steps.less'
 
@@ -623,6 +624,7 @@ createVaporApp(VaporHost).mount('#vapor')
 ```vue
 <script setup vapor lang="ts">
   import Steps from '@vapor-component/steps'
+
   import { useStepsState } from '../vdom/steps/useStepsState'
   import '../../../../styles/steps.less'
 

@@ -37,8 +37,8 @@ export interface IDialogPropTypes {
     x: number
     y: number
   } | null
-  title?: VueNode
-  footer?: VueNode
+  title?: string
+  footer?: string
   transitionName?: string
   maskTransitionName?: string
   animation?: any
@@ -58,7 +58,6 @@ export interface IDialogPropTypes {
   styles?: ModalStyles
   wrapProps?: any
   getContainer?: GetContainer | false
-  closeIcon?: VueNode
   modalRender?: (node: VueNode) => VueNode
   forceRender?: boolean
   // https://github.com/ant-design/ant-design/issues/19771

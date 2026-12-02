@@ -10,7 +10,6 @@
   defineOptions({ name: 'DialogWrap' })
   const props = withDefaults(defineProps<IDialogPropTypes>(), {
     getContainer: undefined,
-    closeIcon: undefined,
     prefixCls: 'vc-dialog',
     keyboard: true,
     focusTriggerAfterClose: true,
@@ -23,6 +22,8 @@
   const animatedVisible = shallowRef(false)
   const emit = defineEmits<{
     close: [e?: any]
+    afterClose: []
+    afterOpenChange: [open: boolean]
   }>()
   useRefProvide(props)
   const onEsc = ({ top, event }: { top: boolean; event: KeyboardEvent }) => {
@@ -40,6 +41,7 @@
     if (typeof props.closable === 'object' && props.closable?.afterClose) {
       props.closable.afterClose()
     }
+    emit('afterClose')
   }
   watch(
     () => props.visible,
@@ -71,6 +73,7 @@
         :destroyOnHidden="destroyOnHidden"
         @close="e => emit('close', e)"
         @after-close="onAfterClose"
+        @after-open-change="e => emit('afterOpenChange', e)"
       >
         <template v-for="slotName in panelSlots" #[slotName]>
           <slot :name="slotName" />

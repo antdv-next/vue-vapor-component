@@ -86,10 +86,7 @@
         :stroke-linecap="strokeLinecap"
         :stroke-width="strokeWidth"
         :opacity="ptg === 0 ? 0 : 1"
-        :style="[
-          attrs.style,
-          isGradient ? { stroke: '#FFF' } : undefined,
-        ]"
+        :style="[attrs.style, isGradient ? { stroke: '#FFF' } : undefined]"
       />
     </mask>
     <foreignObject

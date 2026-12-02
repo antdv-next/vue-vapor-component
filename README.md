@@ -90,7 +90,7 @@ import App from './App.vue'
 | checkbox        | ✅   |      | [差异可见组件README](./packages/checkbox/README.md)     |
 | collapse        | ✅   |      | [差异可见组件README](./packages/collapse/README.md)     |
 | color-picker    | ✅   |      |                                                         |
-| dialog          | ✅   |      |                                                         |
+| dialog          | ✅   |      | [差异可见组件README](./packages/dialog/README.md)       |
 | drawer          | ✅   |      | [差异可见组件README](./packages/drawer/README.md)       |
 | dropdown        | ✅   |      |                                                         |
 | fast-color      | ⭐️   | 🚀   |                                                         |
@@ -119,7 +119,7 @@ import App from './App.vue'
 | steps           | ✅   |      | [差异可见组件README](./packages/steps/README.md)        |
 | switch          | ✅   |      | [差异可见组件README](./packages/switch/README.md)       |
 | table           | ✅   |      |                                                         |
-| tabs            | ✅   |      |                                                         |
+| tabs            | ✅   |      | [差异可见组件README](./packages/tabs/README.md)         |
 | textarea        | ✅   |      | [差异可见组件README](./packages/textarea/README.md)     |
 | tooltip         | ✅   |      |                                                         |
 | tour            | ✅   |      |                                                         |

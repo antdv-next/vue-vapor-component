@@ -894,9 +894,7 @@
                 v-if="isNonNullable(caption)"
                 :class="`${mergedPrefixCls}-caption`"
               >
-                {{
-                  caption
-                }}
+                {{ caption }}
               </caption>
               <ColGroup
                 :col-widths="flattenColumns.map(({ width }) => width)"
@@ -1003,9 +1001,7 @@
                 v-if="isNonNullable(caption)"
                 :class="`${mergedPrefixCls}-caption`"
               >
-                {{
-                  caption
-                }}
+                {{ caption }}
               </caption>
               <ColGroup
                 :col-widths="flattenColumns.map(({ width }) => width)"

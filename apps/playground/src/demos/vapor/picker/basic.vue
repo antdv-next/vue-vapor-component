@@ -96,9 +96,7 @@
             (_, str) => console.log('[Vapor] calendar change:', str)
           "
         />
-        <p>
-          Current value: <code>{{ String(singleValue) }}</code>
-        </p>
+        <p>Current value: <code>{{ String(singleValue) }}</code></p>
       </div>
 
       <div class="demo-section">
@@ -155,9 +153,7 @@
             (_, str) => console.log('[Vapor] range calendar:', str)
           "
         />
-        <p>
-          Current value: <code>{{ String(rangeValue) }}</code>
-        </p>
+        <p>Current value: <code>{{ String(rangeValue) }}</code></p>
       </div>
 
       <div class="demo-section">

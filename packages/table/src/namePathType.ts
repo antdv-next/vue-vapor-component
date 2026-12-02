@@ -11,19 +11,17 @@ export type DeepNamePath<
         ? [...ParentNamePath, number]
         : never
     : Store extends any[]
-      ?
-          | [...ParentNamePath, number]
-          | DeepNamePath<Store[number], [...ParentNamePath, number]>
+      ? | [...ParentNamePath, number]
+        | DeepNamePath<Store[number], [...ParentNamePath, number]>
       : keyof Store extends never
         ? Store
         : {
             [FieldKey in keyof Store]: Store[FieldKey] extends Function
               ? never
-              :
-                  | (ParentNamePath['length'] extends 0 ? FieldKey : never)
-                  | [...ParentNamePath, FieldKey]
-                  | DeepNamePath<
-                      Required<Store>[FieldKey],
-                      [...ParentNamePath, FieldKey]
-                    >
+              : | (ParentNamePath['length'] extends 0 ? FieldKey : never)
+                | [...ParentNamePath, FieldKey]
+                | DeepNamePath<
+                    Required<Store>[FieldKey],
+                    [...ParentNamePath, FieldKey]
+                  >
           }[keyof Store]

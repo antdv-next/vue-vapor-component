@@ -65,9 +65,7 @@
       return props.closable
     }
     if (props.closable) {
-      return {
-        closeIcon: props.closeIcon,
-      }
+      return {}
     }
     return {}
   })
@@ -83,7 +81,7 @@
   <div
     key="dialog-element"
     role="dialog"
-    :aria-labelledby="title && ariaId ? ariaId : null"
+    :aria-labelledby="title && ariaId ? ariaId : undefined"
     aria-modal="true"
     ref="mergeRefFun"
     :style="{ ...style, ...contentStyle }"

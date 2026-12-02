@@ -69,9 +69,7 @@
 
     <div class="demo-area">
       <div class="demo-section">
-        <p>
-          Current value: <code>{{ JSON.stringify(currentValue) }}</code>
-        </p>
+        <p>Current value: <code>{{ JSON.stringify(currentValue) }}</code></p>
 
         <Select
           :mode="currentMode === 'single' ? undefined : (currentMode as any)"

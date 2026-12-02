@@ -26,8 +26,8 @@
   })
   const emit = defineEmits<{
     close: [e?: any]
-    'after-close': []
-    'after-open-change': [open: boolean]
+    afterClose: []
+    afterOpenChange: [open: boolean]
   }>()
   if (process.env.NODE_ENV !== 'production') {
     ;['wrapStyle', 'bodyStyle', 'maskStyle'].forEach(prop => {
@@ -86,11 +86,11 @@
       }
 
       if (_animatedVisible) {
-        emit('after-close')
+        emit('afterClose')
       }
     }
 
-    emit('after-open-change', newVisible)
+    emit('afterOpenChange', newVisible)
   }
 
   function onInternalClose(e: any) {

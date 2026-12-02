@@ -339,7 +339,9 @@ export function useRefContext() {
 <!-- {Context}Provider.vue -->
 <script setup vapor lang="ts">
   import type { ContextType } from './interface'
+
   import { computed, provide } from 'vue'
+
   import { ContextKey } from './ContextKey'
 
   defineOptions({ name: 'ContextProvider', inheritAttrs: false })
@@ -1172,7 +1174,7 @@ const { onChange, onClose } = defineProps<Props>()
     change: [e: any]
     close: []
     expand: [keys: string[]]
-    'visible-change': [count: number]  <!-- 带连字符的事件名用引号 -->
+    'visible-change': [count: number] <!-- 带连字符的事件名用引号 -->
   }>()
 
   // 调用
