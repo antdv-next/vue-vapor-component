@@ -1,6 +1,7 @@
 <script setup vapor lang="ts">
   import type { PortalProps, ContainerType, GetContainer } from './interface'
 
+  import { warning } from '@v-c/util'
   import canUseDom from '@v-c/util/dist/Dom/canUseDom'
   import { getDOM } from '@v-c/util/dist/Dom/findDOMNode'
   import { computed, onMounted, shallowRef, watch } from 'vue'
@@ -20,6 +21,14 @@
     esc: [info: { top: boolean; event: KeyboardEvent }]
   }>()
 
+  // ========================= Warning =========================
+  if (process.env.NODE_ENV !== 'production') {
+    warning(
+      canUseDom() || !props.open,
+      `Portal only work in client side. Please call 'onMounted' to show Portal instead default render in SSR.`,
+    )
+  }
+
   // ====================== Should Render ======================
   const shouldRender = shallowRef(props.open)
   const mergedRender = computed(() => shouldRender.value || props.open)
@@ -32,6 +41,9 @@
 
   // ======================== Container ========================
   function getPortalContainer(getContainer: GetContainer) {
+    if (getContainer === false) {
+      return false
+    }
     if (!canUseDom() || !getContainer) {
       return null
     }
