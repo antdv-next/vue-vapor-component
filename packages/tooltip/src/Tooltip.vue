@@ -28,7 +28,7 @@
   })
   const attrs = useAttrs()
   const emit = defineEmits<{
-    'visible-change': [visible: boolean]
+    visibleChange: [visible: boolean]
   }>()
   const mergedId = useId(props.id)
   const triggerRef = ref<any>()
@@ -74,7 +74,7 @@
 
 <template>
   <Trigger
-    v-bind="extraProps as any"
+    v-bind="extraProps"
     :popup-class-name="classNames?.root"
     :prefix-cls="prefixCls"
     :action="trigger"
@@ -83,7 +83,7 @@
     ref="triggerRef"
     :popup-align="align"
     :get-popup-container="getTooltipContainer"
-    @open-change="v => emit('visible-change', v)"
+    @open-change="v => emit('visibleChange', v)"
     :after-open-change="afterVisibleChange"
     :popup-motion="motion"
     :default-popup-visible="defaultVisible"
@@ -91,7 +91,7 @@
     :mouse-leave-delay="mouseLeaveDelay"
     :popup-style="styles?.root"
     :mouse-enter-delay="mouseEnterDelay"
-    :arrow="mergedArrowValue as any"
+    :arrow="mergedArrowValue"
     :unique-container-class-name="classNames?.uniqueContainer"
     :unique-container-style="styles?.uniqueContainer"
   >

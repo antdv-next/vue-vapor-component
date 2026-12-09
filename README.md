@@ -107,7 +107,7 @@ import App from './App.vue'
 | overflow        | ✅   |      |                                                         |
 | pagination      | ✅   |      |                                                         |
 | picker          | ✅   |      |                                                         |
-| portal          | ✅   |      |                                                         |
+| portal          | ✅   |      | [差异可见组件README](./packages/portal/README.md)       |
 | progress        | ✅   |      | [差异可见组件README](./packages/progress/README.md)     |
 | qrcode          | ✅   |      | [差异可见组件README](./packages/qrcode/README.md)       |
 | rate            | ✅   |      | [差异可见组件README](./packages/rate/README.md)         |
@@ -121,7 +121,7 @@ import App from './App.vue'
 | table           | ✅   |      |                                                         |
 | tabs            | ✅   |      | [差异可见组件README](./packages/tabs/README.md)         |
 | textarea        | ✅   |      | [差异可见组件README](./packages/textarea/README.md)     |
-| tooltip         | ✅   |      |                                                         |
+| tooltip         | ✅   |      | [差异可见组件README](./packages/tooltip/README.md)      |
 | tour            | ✅   |      |                                                         |
 | tree            | ✅   |      |                                                         |
 | tree-select     | ✅   |      |                                                         |
