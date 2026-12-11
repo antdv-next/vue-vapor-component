@@ -21,7 +21,7 @@ export default defineConfig({
   },
   pack: {
     entry: ['src/index.ts'],
-    dts: { vue: true },
+    dts: { tsc: { vue: true } },
     format: ['esm', 'cjs'],
     platform: 'neutral',
     plugins: [Vue({ isProduction: true })],
