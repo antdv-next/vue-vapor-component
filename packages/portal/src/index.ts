@@ -5,6 +5,7 @@ export type {
   EscCallback,
   GetContainer,
   PortalProps,
+  PortalSlots,
 } from './interface'
 
 export default Portal

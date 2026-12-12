@@ -108,3 +108,18 @@ export interface SelectProps extends BaseSelectPublicShared {
   onSelect?: SelectHandler<any>
   onDeselect?: SelectHandler<any>
 }
+
+export interface SelectSlots {
+  default?: () => any
+  optionList?: (props: { ref: (el: any) => void }) => any
+  prefix?: () => any
+  suffix?: () => any
+}
+
+export interface OptionSlots {
+  default?: () => any
+}
+
+export interface OptGroupSlots {
+  default?: () => any
+}

@@ -28,15 +28,19 @@ export type {
   LabelInValueType,
   OnActiveValue,
   OnInternalSelect,
+  OptionSlots,
+  OptGroupSlots,
   SearchConfig,
   SelectHandler,
   SelectProps,
+  SelectSlots,
 } from './Select'
 export type {
   BaseSelectProps,
   BaseSelectPropsWithoutPrivate,
   BaseSelectRef,
   BaseSelectSemanticName,
+  BaseSelectSlots,
   CustomTagProps,
   RefOptionListProps,
 } from './BaseSelect/interface'

@@ -72,3 +72,11 @@ export interface IDialogPropTypes {
   afterClose?: () => void
   afterOpenChange?: (visible: boolean) => void
 }
+
+export interface DialogSlots {
+  default?: () => any
+  header?: () => any
+  footer?: () => any
+  closeIcon?: () => any
+  modalRender?: () => any
+}

@@ -1,6 +1,6 @@
 <script setup vapor lang="ts">
   import type { ListyRef, ListyScrollToConfig } from './interface'
-  import type { ListyProps } from './interface'
+  import type { ListyProps, ListySlots } from './interface'
 
   import { computed, ref } from 'vue'
 
@@ -13,6 +13,7 @@
     prefixCls: 'vc-listy',
     virtual: true,
   })
+  defineSlots<ListySlots>()
 
   const data = computed(() => props.items || [])
   const emit = defineEmits<{

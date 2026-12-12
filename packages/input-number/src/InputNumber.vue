@@ -1,7 +1,12 @@
 <script setup vapor lang="ts">
   import type { InputFocusOptions } from '@v-c/util/dist/Dom/focus'
 
-  import type { ValueType, DecimalClass, InputNumberProps } from './interface'
+  import type {
+    ValueType,
+    DecimalClass,
+    InputNumberProps,
+    InputNumberSlots,
+  } from './interface'
 
   import getMiniDecimal, {
     getNumberPrecision,
@@ -28,6 +33,7 @@
   import { getDecupleSteps } from './utils/numberUtil'
 
   defineOptions({ name: 'InputNumber' })
+  defineSlots<InputNumberSlots>()
   const props = withDefaults(defineProps<InputNumberProps>(), {
     prefixCls: 'vc-input-number',
     step: 1,

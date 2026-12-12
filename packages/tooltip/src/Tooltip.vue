@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { ActionType } from '@vapor-component/trigger'
 
-  import type { TooltipProps } from './interface'
+  import type { TooltipProps, TooltipSlots } from './interface'
 
   import { clsx } from '@v-c/util'
   import useId from '@v-c/util/dist/hooks/useId'
@@ -13,6 +13,7 @@
   import Popup from './Popup.vue'
 
   defineOptions({ name: 'VcTooltip' })
+  defineSlots<TooltipSlots>()
   const props = withDefaults(defineProps<TooltipProps>(), {
     mouseEnterDelay: 0,
     mouseLeaveDelay: 0.1,

@@ -7,6 +7,7 @@
     LabelInValueType,
     DraftValueType,
     SelectProps,
+    SelectSlots,
   } from './Select'
 
   import useId from '@v-c/util/dist/hooks/useId'
@@ -31,6 +32,7 @@
   import { fillFieldNames, flattenOptions } from './utils/valueUtil'
 
   defineOptions({ name: 'VcSelect', inheritAttrs: false })
+  defineSlots<SelectSlots>()
 
   const props = withDefaults(defineProps<SelectProps>(), {
     prefixCls: 'vc-select',
@@ -497,5 +499,18 @@
     :empty-options="!displayOptions.length"
     :active-value="activeValue || undefined"
     :active-descendant-id="`${mergedId}_list_${accessibilityIndex}`"
-  />
+  >
+    <template #default>
+      <slot />
+    </template>
+    <template #optionList="ctx">
+      <slot name="optionList" v-bind="ctx" />
+    </template>
+    <template #prefix>
+      <slot name="prefix" />
+    </template>
+    <template #suffix>
+      <slot name="suffix" />
+    </template>
+  </BaseSelect>
 </template>

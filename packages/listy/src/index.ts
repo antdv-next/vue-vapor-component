@@ -8,6 +8,7 @@ export type {
   ListyRef,
   ListyScrollToConfig,
   ListySemanticName,
+  ListySlots,
   ListyStyles,
   ScrollAlign,
 } from './interface'

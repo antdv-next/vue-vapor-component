@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { CSSProperties } from 'vue'
 
-  import type { BaseSelectProps } from './BaseSelect/interface'
+  import type { BaseSelectProps, BaseSelectSlots } from './BaseSelect/interface'
 
   import { clsx } from '@v-c/util'
   import { KeyCodeStr } from '@v-c/util/dist/KeyCode'
@@ -25,6 +25,7 @@
   import { getSeparatedContent, isValidCount } from './utils/valueUtil'
 
   defineOptions({ name: 'BaseSelect', inheritAttrs: false })
+  defineSlots<BaseSelectSlots>()
 
   const props = withDefaults(defineProps<BaseSelectProps>(), {
     prefixCls: 'vc-select',
@@ -509,7 +510,15 @@
         :role="role || 'combobox'"
         :auto-focus="autoFocus"
         :max-length="maxLength"
-      />
+      >
+        <template #prefix>
+          <slot name="prefix" />
+        </template>
+        <template #suffix>
+          <slot name="suffix" />
+        </template>
+        <slot />
+      </SelectInput>
     </template>
     <template #popup>
       <slot name="optionList" ref="listRef">

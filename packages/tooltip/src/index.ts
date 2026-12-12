@@ -2,7 +2,7 @@ import placements from './placements'
 import Popup from './Popup.vue'
 import Tooltip from './Tooltip.vue'
 
-export type { TooltipProps, TooltipRef } from './interface'
+export type { TooltipProps, TooltipRef, TooltipSlots } from './interface'
 export { Popup }
 
 export default Tooltip

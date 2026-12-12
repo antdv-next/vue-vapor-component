@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { IDialogPropTypes } from './IDialogPropTypes'
+  import type { DialogSlots, IDialogPropTypes } from './IDialogPropTypes'
 
   import Portal from '@vapor-component/portal'
   import { shallowRef, watch } from 'vue'
@@ -8,6 +8,7 @@
   import Dialog from './Dialog/index.vue'
   import { panelSlots } from './util'
   defineOptions({ name: 'DialogWrap' })
+  defineSlots<DialogSlots>()
   const props = withDefaults(defineProps<IDialogPropTypes>(), {
     getContainer: undefined,
     prefixCls: 'vc-dialog',

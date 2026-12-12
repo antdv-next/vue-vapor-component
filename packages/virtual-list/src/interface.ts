@@ -74,6 +74,11 @@ export interface ItemSlotProps<T> {
   setRef: (element: HTMLElement | null) => void
 }
 
+export interface VirtualListSlots<T = any> {
+  default?: (props: ItemSlotProps<T>) => any
+  extraRender?: (props: ExtraRenderInfo) => any
+}
+
 export interface ListProps {
   prefixCls?: string
   data?: any[]

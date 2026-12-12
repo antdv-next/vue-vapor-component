@@ -77,6 +77,10 @@ export interface SlickRef {
   innerSlider?: InnerSliderRef | Ref<InnerSliderRef | null> | null
 }
 
+export interface SlickSlots {
+  default?: () => any
+}
+
 export interface InnerSliderState {
   animating: boolean
   autoplaying: 'playing' | 'paused' | 'hovered' | 'focused' | null

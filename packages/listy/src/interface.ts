@@ -61,6 +61,10 @@ export interface ListyProps {
   styles?: ListyStyles
 }
 
+export interface ListySlots<T = any> {
+  default?: (props: { item: T; index: number }) => any
+}
+
 export interface ListComponentProps {
   data: any[]
   rowKey: RowKey

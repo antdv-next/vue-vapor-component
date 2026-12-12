@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { Ref } from 'vue'
 
-  import type { TabNavListProps, TabsProps } from './interface'
+  import type { TabNavListProps, TabsProps, TabsSlots } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -40,20 +40,7 @@
     'update:active-key': [activeKey: string]
   }>()
 
-  defineSlots<{
-    renderTabBar?: (props: {
-      props: TabNavListProps
-      TabNavList: typeof TabNavList
-      onTabClick: (key: string, e: MouseEvent | KeyboardEvent) => void
-      onTabScroll: (info: {
-        direction: 'left' | 'right' | 'top' | 'bottom'
-      }) => void
-      onEdit: (
-        type: 'add' | 'remove',
-        info: { key?: string; event: MouseEvent | KeyboardEvent },
-      ) => void
-    }) => any
-  }>()
+  defineSlots<TabsSlots>()
 
   const attrs = useAttrs()
 

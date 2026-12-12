@@ -1,7 +1,19 @@
-import type { InputNumberProps, InputNumberRef, ValueType } from './interface'
+import type {
+  InputNumberProps,
+  InputNumberRef,
+  InputNumberSlots,
+  StepHandlerSlots,
+  ValueType,
+} from './interface'
 
 import InputNumber from './InputNumber.vue'
 
-export type { InputNumberProps, InputNumberRef, ValueType }
+export type {
+  InputNumberProps,
+  InputNumberRef,
+  InputNumberSlots,
+  StepHandlerSlots,
+  ValueType,
+}
 
 export default InputNumber

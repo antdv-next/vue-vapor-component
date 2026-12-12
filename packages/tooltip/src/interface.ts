@@ -63,3 +63,12 @@ export interface ContentProps {
   classNames?: TooltipProps['classNames']
   styles?: TooltipProps['styles']
 }
+
+export interface TooltipSlots {
+  default?: (props: {
+    'aria-describedby'?: string
+    trigger: Record<string, any>
+    setRef: (el: any) => void
+  }) => any
+  overlay?: () => any
+}

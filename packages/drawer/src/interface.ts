@@ -73,3 +73,8 @@ export interface DrawerProps extends Omit<
   styles?: DrawerStyles
   focusTriggerAfterClose?: boolean
 }
+
+export interface DrawerSlots {
+  default?: () => any
+  drawerRender?: () => any
+}

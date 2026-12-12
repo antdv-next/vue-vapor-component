@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { PortalProps } from '@vapor-component/portal'
 
-  import type { DrawerProps } from './interface'
+  import type { DrawerProps, DrawerSlots } from './interface'
 
   import canUseDom from '@v-c/util/dist/Dom/canUseDom'
   import { omit } from '@v-c/util/dist/utils/omit'
@@ -13,6 +13,7 @@
   import { warnCheck } from './util'
 
   defineOptions({ name: 'Drawer' })
+  defineSlots<DrawerSlots>()
   const props = withDefaults(defineProps<DrawerProps>(), {
     prefixCls: 'vc-drawer',
     placement: 'right',

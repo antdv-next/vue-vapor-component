@@ -62,3 +62,16 @@ export interface InputNumberRef extends HTMLInputElement {
   nativeElement: HTMLElement | null
   input: HTMLInputElement | null
 }
+
+export interface InputNumberSlots {
+  prefix?: () => any
+  suffix?: () => any
+  clearIcon?: () => any
+  upHandler?: () => any
+  downHandler?: () => any
+  default?: () => any
+}
+
+export interface StepHandlerSlots {
+  default?: () => any
+}

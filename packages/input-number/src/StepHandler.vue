@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { StepHandlerProps } from './interface'
+  import type { StepHandlerProps, StepHandlerSlots } from './interface'
 
   import { classNames as clsx } from '@v-c/util'
   import raf from '@v-c/util/dist/raf'
@@ -8,6 +8,7 @@
   defineOptions({ name: 'StepHandler', inheritAttrs: false })
   const props = defineProps<StepHandlerProps>()
   const emit = defineEmits(['step'])
+  defineSlots<StepHandlerSlots>()
   const attrs = useAttrs()
 
   /**

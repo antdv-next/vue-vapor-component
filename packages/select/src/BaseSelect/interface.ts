@@ -148,6 +148,13 @@ export interface BaseSelectRef {
   nativeElement: HTMLElement
 }
 
+export interface BaseSelectSlots {
+  optionList?: (props: { ref: (el: any) => void }) => any
+  default?: () => any
+  prefix?: () => any
+  suffix?: () => any
+}
+
 export interface BaseSelectPrivateProps {
   id: string
   prefixCls: string

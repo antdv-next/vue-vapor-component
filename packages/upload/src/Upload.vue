@@ -6,6 +6,7 @@
     UploadProps,
     UploadRequestError,
     UploadRequestOption,
+    UploadSlots,
     VcFile,
   } from './interface'
 
@@ -39,6 +40,7 @@
     pastable: false,
   })
   const emit = defineEmits<UploadEmits>()
+  defineSlots<UploadSlots>()
   const attrs = useAttrs()
 
   // ==================== State ====================

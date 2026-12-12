@@ -1,5 +1,10 @@
 <script setup vapor lang="ts">
-  import type { PortalProps, ContainerType, GetContainer } from './interface'
+  import type {
+    PortalProps,
+    PortalSlots,
+    ContainerType,
+    GetContainer,
+  } from './interface'
 
   import { warning } from '@v-c/util'
   import canUseDom from '@v-c/util/dist/Dom/canUseDom'
@@ -20,6 +25,7 @@
   const emit = defineEmits<{
     esc: [info: { top: boolean; event: KeyboardEvent }]
   }>()
+  defineSlots<PortalSlots>()
 
   // ========================= Warning =========================
   if (process.env.NODE_ENV !== 'production') {

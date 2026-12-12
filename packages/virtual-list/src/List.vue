@@ -2,7 +2,12 @@
   import type { Key } from '@v-c/util/dist/type'
   import type { CSSProperties } from 'vue'
 
-  import type { ExtraRenderInfo, GetKey, ListProps } from './interface'
+  import type {
+    ExtraRenderInfo,
+    GetKey,
+    ListProps,
+    VirtualListSlots,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import { getDOM } from '@v-c/util/dist/Dom/findDOMNode'
@@ -49,6 +54,7 @@
     'virtual-scroll': [info: { x: number; y: number }]
     'visible-change': [renderList: any[], data: any[]]
   }>()
+  defineSlots<VirtualListSlots>()
 
   const EMPTY_DATA: any[] = []
 

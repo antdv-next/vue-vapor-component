@@ -1,5 +1,10 @@
 <script setup vapor lang="ts">
-  import type { InnerSliderRef, SlickProps, SlickRef } from './interface'
+  import type {
+    InnerSliderRef,
+    SlickProps,
+    SlickRef,
+    SlickSlots,
+  } from './interface'
 
   import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
 
@@ -8,6 +13,7 @@
   import { canUseDOM, filterSettings } from './utils/innerSliderUtils'
 
   defineOptions({ name: 'Slick' })
+  defineSlots<SlickSlots>()
 
   const props = defineProps<SlickProps>()
   const emit = defineEmits<{

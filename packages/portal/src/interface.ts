@@ -27,3 +27,7 @@ export interface PortalProps {
   /** @private debug name. Do not use in prod */
   debug?: string
 }
+
+export interface PortalSlots {
+  default?: () => any
+}

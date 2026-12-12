@@ -1,6 +1,6 @@
-import type { DrawerProps } from './interface'
+import type { DrawerProps, DrawerSlots } from './interface'
 
 import Drawer from './Drawer.vue'
 
-export type { DrawerProps }
+export type { DrawerProps, DrawerSlots }
 export default Drawer

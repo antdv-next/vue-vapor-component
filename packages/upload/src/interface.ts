@@ -120,3 +120,7 @@ export interface UploadEmits {
   mouseenter: [e: MouseEvent]
   mouseleave: [e: MouseEvent]
 }
+
+export interface UploadSlots {
+  default?: () => any
+}

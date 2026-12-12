@@ -1,6 +1,6 @@
 import type { VueNode } from '@v-c/util/dist/type'
 import type { CSSMotionProps } from '@v-c/util/dist/utils/transition'
-import type { CSSProperties } from 'vue'
+import type { Component, CSSProperties } from 'vue'
 
 export type SizeInfo = [width: number, height: number]
 
@@ -171,6 +171,21 @@ export interface TabNavListProps {
 }
 
 export interface TabNavListWrapperProps extends TabNavListProps {}
+
+export interface TabsSlots {
+  renderTabBar?: (props: {
+    props: TabNavListProps
+    TabNavList: Component
+    onTabClick: (key: string, e: MouseEvent | KeyboardEvent) => void
+    onTabScroll: (info: {
+      direction: 'left' | 'right' | 'top' | 'bottom'
+    }) => void
+    onEdit: (
+      type: 'add' | 'remove',
+      info: { key?: string; event: MouseEvent | KeyboardEvent },
+    ) => void
+  }) => any
+}
 
 export interface TabsProps {
   prefixCls?: string
