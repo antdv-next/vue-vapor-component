@@ -28,8 +28,9 @@ catalog:
   vite: npm:@voidzero-dev/vite-plus-core@latest
   vite-plugin-vue-devtools: 9.0.0-rc.5
   vite-plus: latest
-  vue: 3.6.0-rc.18
+  vue: 3.6.0-rc.19
   vue-tsc: latest
+  vue-router: latest
   playwright-core: latest
 
 overrides:
@@ -39,3 +40,16 @@ overrides:
   # vitest@*: 'catalog:'
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  - '@vue/compiler-core@3.6.0-rc.19'
+  - '@vue/compiler-dom@3.6.0-rc.19'
+  - '@vue/compiler-sfc@3.6.0-rc.19'
+  - '@vue/compiler-ssr@3.6.0-rc.19'
+  - '@vue/compiler-vapor@3.6.0-rc.19'
+  - '@vue/reactivity@3.6.0-rc.19'
+  - '@vue/runtime-core@3.6.0-rc.19'
+  - '@vue/runtime-dom@3.6.0-rc.19'
+  - '@vue/runtime-vapor@3.6.0-rc.19'
+  - '@vue/server-renderer@3.6.0-rc.19'
+  - '@vue/shared@3.6.0-rc.19'
+  - vue@3.6.0-rc.19

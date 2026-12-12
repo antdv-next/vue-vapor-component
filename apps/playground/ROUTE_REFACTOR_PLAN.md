@@ -64,20 +64,50 @@ main.ts
   └── reactive state (shared)    → currentComponent / currentCase 两个 App 共享
 ```
 
-### 决策 2：vue-router 只用于 vdom 侧
+### 决策 2：单个 router + 命名视图，同时驱动两个 App
 
-纯 vapor 侧不使用 vue-router（vapor 模式下 router 兼容性待验证），而是通过**响应式状态**同步路由：
+> **2026-12 更新：** vue-router 已支持 Vapor 模式（[Vapor Mode](https://router.vuejs.org/experimental/vapor.html)），
+> 「vue-router 只用于 vdom 侧 + 共享 ref 同步」的旧方案已废弃。
+
+每条路由用**命名视图**同时挂载同一 demo 的 vdom 与 vapor 两份实现：
 
 ```ts
-// shared.ts
-import { ref } from 'vue'
-
-export const currentComponent = ref('steps') // 组件名
-export const currentCase = ref('basic') // 案例名
+// routes/demo-manifest.ts
+{
+  path: `/steps/basic`,
+  components: {
+    default: () => import(`../demos/vdom/steps/basic.vue`), // 左栏
+    vapor: () => import(`../demos/vapor/steps/basic.vue`), // 右栏
+  },
+}
 ```
 
-- vdom 侧：`vue-router` 管理路由，router 变化时写入 `currentComponent.value` + `currentCase.value`
-- vapor 侧：两个状态变化时，通过 `v-if` 条件渲染对应 demo（vapor 支持 `v-if`）
+两个 App `use()` **同一个 router 实例**（`install()` 内部用 `installedApps` 支持多 App），
+各自渲染不同的具名视图，一次导航两端同时更新，无需任何手动同步：
+
+```ts
+// main.ts
+const router = createRouter()
+
+createApp(RouterApp).use(vaporInteropPlugin).use(router).mount('#app')
+
+const vaporApp = createVaporApp(VaporHost)
+vaporApp.use(router)
+vaporApp.component('RouterLink', RouterLink)
+vaporApp.component('RouterView', RouterView)
+router.isReady().then(() => vaporApp.mount('#vapor'))
+```
+
+- 左栏 `RouterApp.vue`：`<RouterView />`（默认视图）
+- 右栏 `VaporHost.vue`：`<RouterView name="vapor" />`
+
+> 注意：Vapor App 拿不到自动注册的 `RouterView`（`install()` 仅当 `!app.vapor` 时才注册 VDOM 版），
+> 因此必须手动 `component()` 注册 `vue-router/experimental/vapor` 导出的版本。
+>
+> 也**不要**用两个 router + `afterEach` 互相同步：`push` 是程序化导航，另一侧的 history
+> 不会自动感知，会表现为「vapor 侧永远停在初始状态」。
+
+
 
 ### 决策 3：demo 组件分两层
 

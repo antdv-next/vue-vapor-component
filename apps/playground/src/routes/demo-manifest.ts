@@ -205,12 +205,22 @@ export const demoManifest: DemoGroup[] = [
 ]
 
 // Auto-generate routes from demoManifest: /<component>/<case>
+//
+// Each record mounts the same demo twice via named views:
+//   - `default` → demos/vdom/*   (rendered by the VDOM app's <RouterView />)
+//   - `vapor`   → demos/vapor/*  (rendered by the Vapor app's <RouterView name="vapor" />)
+// One router drives both apps, so navigation never needs manual syncing.
 const demoRoutes: RouteRecordRaw[] = demoManifest.flatMap(
   ({ component, cases }) =>
     cases.map(caseItem => ({
       path: `/${component}/${caseItem.name}`,
-      component: () =>
-        import(`../demos/vdom/${component}/${caseItem.name}.vue`),
+      // Literal paths carry no dynamic params, so the pane titles read these
+      // meta fields instead of parsing `route.params`.
+      meta: { component, case: caseItem.name },
+      components: {
+        default: () => import(`../demos/vdom/${component}/${caseItem.name}.vue`),
+        vapor: () => import(`../demos/vapor/${component}/${caseItem.name}.vue`),
+      },
     })),
 )
 

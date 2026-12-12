@@ -1,24 +1,19 @@
 import { createRouter as _createRouter, createWebHashHistory } from 'vue-router'
 
-import { currentComponent, currentCase } from '../shared'
 import { allRoutes } from './demo-manifest'
 
+/**
+ * One router drives both playground panes.
+ *
+ * Every demo route mounts two named views (see `demo-manifest.ts`): the VDOM app
+ * renders `default` through its `<RouterView />`, the Vapor app renders `vapor`
+ * through `<RouterView name="vapor" />`. `router.install()` supports multiple
+ * apps (`installedApps`), so both apps `use()` this same instance and stay in
+ * sync with no extra wiring.
+ */
 export function createRouter() {
-  const router = _createRouter({
+  return _createRouter({
     history: createWebHashHistory('/vue-vapor-component/'),
     routes: allRoutes,
   })
-
-  router.afterEach(to => {
-    const [, component, caseName] = to.path.split('/')
-    if (component) {
-      currentComponent.value = component
-      currentCase.value = caseName
-    } else {
-      currentComponent.value = ''
-      currentCase.value = ''
-    }
-  })
-
-  return router
 }

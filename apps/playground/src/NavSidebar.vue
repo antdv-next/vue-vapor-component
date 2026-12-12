@@ -1,22 +1,19 @@
 <script setup lang="ts">
   import Menu from '@vapor-component/menu'
   import { computed } from 'vue'
-  import { useRouter } from 'vue-router'
+  import { useRoute, useRouter } from 'vue-router'
 
   import { demoManifest } from '@/routes'
-  import { currentComponent, currentCase } from '@/shared'
   import '@/styles/menu.less'
 
   const router = useRouter()
+  const route = useRoute()
 
-  const isActive = computed(
-    () => currentComponent.value === '' && currentCase.value === '',
-  )
+  const isActive = computed(() => !route.meta.component)
 
   // Current route as a single menu key: "<component>/<case>"
   const activeKeys = computed(() => {
-    const { value: component } = currentComponent
-    const { value: caseName } = currentCase
+    const { component, case: caseName } = route.meta
     return component && caseName ? [`${component}/${caseName}`] : []
   })
 
