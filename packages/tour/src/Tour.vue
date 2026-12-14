@@ -7,6 +7,7 @@
     TourStepInfo,
     SemanticName,
     ClosableConfig,
+    TourSlots,
   } from './interface'
 
   import { clsx } from '@v-c/util'
@@ -18,7 +19,6 @@
     shallowRef,
     unref,
     useAttrs,
-    useSlots,
     useTemplateRef,
     watch,
   } from 'vue'
@@ -40,7 +40,7 @@
   })
 
   const attrs = useAttrs()
-  const slots = useSlots()
+  const slots = defineSlots<TourSlots>()
 
   const emit = defineEmits<{
     change: [current: number]
@@ -152,10 +152,10 @@
   const mergedMaskComponentStyles = computed<
     Partial<Record<SemanticName, CSSProperties>>
   >(() => ({
-    ...(props.styles || {}),
+    ...props.styles,
     mask: {
-      ...(props.styles?.mask || {}),
-      ...(mergedMaskStyle.value || {}),
+      ...props.styles?.mask,
+      ...mergedMaskStyle.value,
     },
   }))
 
@@ -328,7 +328,7 @@
       ...base,
       position: inlineMode.value ? 'absolute' : 'fixed',
       pointerEvents: 'none',
-      ...(props.style || {}),
+      ...props.style,
     }
   })
 
@@ -411,8 +411,20 @@
           :class-name="stepClassName"
           :style="stepStyle"
         >
-          <template v-if="slots.panel" #panel="data">
-            <slot name="panel" v-bind:data="data" />
+          <template v-if="slots.panel" #panel="slotProps">
+            <slot name="panel" v-bind="slotProps" />
+          </template>
+          <template v-if="slots.title" #title="slotProps">
+            <slot name="title" v-bind="slotProps" />
+          </template>
+          <template v-if="slots.description" #description="slotProps">
+            <slot name="description" v-bind="slotProps" />
+          </template>
+          <template v-if="slots.closeIcon" #closeIcon="slotProps">
+            <slot name="closeIcon" v-bind="slotProps" />
+          </template>
+          <template v-if="slots.actions" #actions="slotProps">
+            <slot name="actions" v-bind="slotProps" />
           </template>
         </TourStep>
       </template>

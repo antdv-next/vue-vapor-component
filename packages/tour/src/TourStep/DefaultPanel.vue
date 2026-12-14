@@ -3,10 +3,14 @@
   import type { CSSProperties } from 'vue'
 
   import type { SemanticName } from '../interface'
-  import type { ClosableConfig } from '../interface'
+  import type {
+    ClosableConfig,
+    DefaultPanelSlots,
+    TourNodeSlotProps,
+  } from '../interface'
 
   import { clsx } from '@v-c/util'
-  import { computed, useSlots } from 'vue'
+  import { computed } from 'vue'
 
   defineOptions({ name: 'TourDefaultPanel', inheritAttrs: false })
 
@@ -36,10 +40,29 @@
     finish: []
   }>()
 
-  const slots = useSlots()
+  const slots = defineSlots<DefaultPanelSlots>()
 
   const mergedClosable = computed(() => !!props.closable)
-  const mergedCloseIcon = computed(() => props.closeIcon)
+  const mergedCloseIcon = computed(
+    () => props.closeIcon ?? props.closable?.closeIcon,
+  )
+
+  /** 供 `title` / `description` / `closeIcon` 插槽使用的作用域 */
+  const nodeSlotProps = computed<TourNodeSlotProps>(() => ({
+    prefixCls: props.prefixCls,
+    current: props.current,
+    total: props.total,
+    title: props.title,
+    description: props.description,
+    closeIcon: props.closeIcon,
+    closable: props.closable,
+    classNames: props.classNames || {},
+    styles: props.styles || {},
+    onClose: () => emit('close'),
+    onPrev: () => emit('prev'),
+    onNext: () => emit('next'),
+    onFinish: () => emit('finish'),
+  }))
 
   const sliderList = computed(() => {
     if (props.total <= 1) return []
@@ -66,10 +89,13 @@
         aria-label="Close"
         @click="() => emit('close')"
       >
-        <slot name="close-icon">
-          <span v-if="!mergedCloseIcon" :class="`${prefixCls}-close-x`"
+        <slot name="closeIcon" v-bind="nodeSlotProps">
+          <span
+            v-if="mergedCloseIcon === undefined"
+            :class="`${prefixCls}-close-x`"
             >&times;</span
           >
+          <template v-else>{{ mergedCloseIcon }}</template>
         </slot>
       </button>
 
@@ -81,16 +107,16 @@
           :class="clsx(`${prefixCls}-title`, classNames?.title)"
           :style="styles?.title"
         >
-          {{ title }}
+          <slot name="title" v-bind="nodeSlotProps">{{ title }}</slot>
         </div>
       </div>
 
       <div
-        v-if="description"
+        v-if="slots.description || description"
         :class="clsx(`${prefixCls}-description`, classNames?.description)"
         :style="styles?.description"
       >
-        {{ description }}
+        <slot name="description" v-bind="nodeSlotProps">{{ description }}</slot>
       </div>
 
       <div
@@ -109,27 +135,29 @@
           :class="clsx(`${prefixCls}-actions`, classNames?.actions)"
           :style="styles?.actions"
         >
-          <button
-            v-if="showPrev"
-            :class="`${prefixCls}-prev-btn`"
-            @click="() => emit('prev')"
-          >
-            Prev
-          </button>
-          <button
-            v-if="isLast"
-            :class="`${prefixCls}-finish-btn`"
-            @click="() => emit('finish')"
-          >
-            Finish
-          </button>
-          <button
-            v-if="!isLast && total > 1"
-            :class="`${prefixCls}-next-btn`"
-            @click="() => emit('next')"
-          >
-            Next
-          </button>
+          <slot name="actions" v-bind="nodeSlotProps">
+            <button
+              v-if="showPrev"
+              :class="`${prefixCls}-prev-btn`"
+              @click="() => emit('prev')"
+            >
+              Prev
+            </button>
+            <button
+              v-if="isLast"
+              :class="`${prefixCls}-finish-btn`"
+              @click="() => emit('finish')"
+            >
+              Finish
+            </button>
+            <button
+              v-if="!isLast && total > 1"
+              :class="`${prefixCls}-next-btn`"
+              @click="() => emit('next')"
+            >
+              Next
+            </button>
+          </slot>
         </div>
       </div>
     </div>

@@ -70,6 +70,54 @@ export type ClosableConfig = {
   closeIcon?: VueNode
 } & HTMLAriaDataAttributes
 
+/** `title` / `description` / `closeIcon` 插槽作用域 */
+export type TourNodeSlotProps = TourPanelSlotProps & {
+  /** 当前步骤的 `title` prop（未传时为空） */
+  title: VueNode
+  /** 当前步骤的 `description` prop（未传时为空） */
+  description: VueNode
+  /** 当前步骤的 `closeIcon` prop（未传时为空） */
+  closeIcon: VueNode
+}
+
+/** `panel` / `actions` 插槽作用域 */
+export type TourPanelSlotProps = DefaultPanelSlotData
+
+/** `Tour` 组件插槽 */
+export interface TourSlots {
+  /** 自定义标题，替代当前步骤的 `title` prop */
+  title?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义描述，替代当前步骤的 `description` prop */
+  description?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义关闭图标，替代当前步骤的 `closeIcon` prop */
+  closeIcon?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义整个面板（含默认 Footer），为空时由步骤 `title` / `description` / `closeIcon` prop 渲染默认面板 */
+  panel?: (slotProps: TourPanelSlotProps) => any
+  /** 自定义底部操作区（默认渲染 Prev / Next / Finish 按钮） */
+  actions?: (slotProps: TourPanelSlotProps) => any
+}
+
+/** `TourStep` 组件插槽（内部组件，由 `Tour` 转发） */
+export interface TourStepSlots {
+  title?: (slotProps: TourNodeSlotProps) => any
+  description?: (slotProps: TourNodeSlotProps) => any
+  closeIcon?: (slotProps: TourNodeSlotProps) => any
+  panel?: (slotProps: TourPanelSlotProps) => any
+  actions?: (slotProps: TourPanelSlotProps) => any
+}
+
+/** `DefaultPanel` 组件插槽 */
+export interface DefaultPanelSlots {
+  /** 自定义标题；未提供时渲染 `title` prop */
+  title?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义描述；未提供时渲染 `description` prop */
+  description?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义关闭图标；未提供时渲染 `closeIcon` prop 或 i18n 关闭图标 */
+  closeIcon?: (slotProps: TourNodeSlotProps) => any
+  /** 自定义底部操作区；未提供时渲染默认按钮 */
+  actions?: (slotProps: TourPanelSlotProps) => any
+}
+
 export interface TourProps {
   classNames?: Partial<Record<SemanticName, string>>
   styles?: Partial<Record<SemanticName, CSSProperties>>
@@ -96,7 +144,10 @@ export interface TourProps {
   animated?: boolean | { placeholder: boolean }
   scrollIntoViewOptions?: boolean | ScrollIntoViewOptions
   zIndex?: number
-  getPopupContainer?: (node: HTMLElement) => HTMLElement
+  /**
+   * 自定义挂载容器；传 `false` 时为 inline 模式（遮罩/气泡随父级定位，不做 fixed 定位与滚动锁定）
+   */
+  getPopupContainer?: ((node: HTMLElement) => HTMLElement) | false
   builtinPlacements?:
     | TriggerProps['builtinPlacements']
     | ((config?: {

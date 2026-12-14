@@ -113,7 +113,7 @@ import App from './App.vue'
 | rate            | ✅   |      | [差异可见组件README](./packages/rate/README.md)         |
 | resize-observer | ✅   |      |                                                         |
 | segmented       | ✅   |      | [差异可见组件README](./packages/segmented/README.md)    |
-| select          | ✅   |      |                                                         |
+| select          | ✅   |      | [差异可见组件README](./packages/select/README.md)       |
 | slick           | ✅   |      | [差异可见组件README](./packages/slick/README.md)        |
 | slider          | ✅   |      | [差异可见组件README](./packages/slider/README.md)       |
 | steps           | ✅   |      | [差异可见组件README](./packages/steps/README.md)        |
@@ -122,7 +122,7 @@ import App from './App.vue'
 | tabs            | ✅   |      | [差异可见组件README](./packages/tabs/README.md)         |
 | textarea        | ✅   |      | [差异可见组件README](./packages/textarea/README.md)     |
 | tooltip         | ✅   |      | [差异可见组件README](./packages/tooltip/README.md)      |
-| tour            | ✅   |      |                                                         |
+| tour            | ✅   |      | [差异可见组件README](./packages/tour/README.md)         |
 | tree            | ✅   |      |                                                         |
 | tree-select     | ✅   |      |                                                         |
 | trigger         | ✅   |      |                                                         |
