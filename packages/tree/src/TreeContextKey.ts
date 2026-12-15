@@ -2,36 +2,45 @@ import type { ComputedRef, InjectionKey } from 'vue'
 
 import type { DataNode, TreeContextProps } from './interface'
 
-import { computed, inject, provide } from 'vue'
+import { computed, inject, provide, toValue } from 'vue'
 
 export interface UnstableContextValue {
   nodeDisabled?: (n: DataNode) => boolean
 }
 
-export const TreeContextKey: InjectionKey<
-  ComputedRef<TreeContextProps<any> | null>
-> = Symbol('TreeContext')
+export const TreeContextKey: InjectionKey<TreeContextProps<any>> =
+  Symbol('TreeContext')
 
-export const UnstableContextKey: InjectionKey<
-  ComputedRef<UnstableContextValue | null>
-> = Symbol('UnstableTreeContext')
+/** Internal usage, safe to remove. Do not use in prod */
+export const UnstableContextKey: InjectionKey<UnstableContextValue> = Symbol(
+  'UnstableTreeContext',
+)
 
-export function useTreeContext(): ComputedRef<TreeContextProps<any> | null> {
-  return inject(
-    TreeContextKey,
-    computed(() => null),
-  )
+/**
+ * Read the tree context.
+ *
+ * Kept callable with no injection (returns `null`) so it stays usable outside a
+ * tree, while returning the same plain `reactive` object shape as the vdom source.
+ */
+export function useTreeContext(
+  fallback: TreeContextProps<any> | null = null,
+): TreeContextProps<any> | null {
+  return inject(TreeContextKey, fallback)
 }
 
-export function provideTreeContext(
-  value: ComputedRef<TreeContextProps<any> | null>,
-) {
+export function provideTreeContext(value: TreeContextProps<any>) {
   provide(TreeContextKey, value)
 }
 
-export function useUnstableContext(): ComputedRef<UnstableContextValue | null> {
-  return inject(
-    UnstableContextKey,
-    computed(() => null),
-  )
+/**
+ * Vapor parity shim for consumers that still inject a `ComputedRef`.
+ * Prefer {@link useTreeContext}.
+ */
+export function useComputedTreeContext(): ComputedRef<TreeContextProps<any> | null> {
+  const ctx = useTreeContext()
+  return computed(() => toValue(ctx) as TreeContextProps<any> | null)
+}
+
+export function useUnstableContext(): UnstableContextValue | null {
+  return inject(UnstableContextKey, null)
 }

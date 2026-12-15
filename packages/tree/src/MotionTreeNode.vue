@@ -31,7 +31,7 @@
   }>()
 
   const context = useTreeContext()
-  const prefixCls = computed(() => context.value?.prefixCls || 'vc-tree')
+  const prefixCls = computed(() => context?.prefixCls || 'vc-tree')
 
   let hideTimer: ReturnType<typeof setTimeout> | null = null
 

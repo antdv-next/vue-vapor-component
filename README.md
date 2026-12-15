@@ -123,7 +123,7 @@ import App from './App.vue'
 | textarea        | ✅   |      | [差异可见组件README](./packages/textarea/README.md)     |
 | tooltip         | ✅   |      | [差异可见组件README](./packages/tooltip/README.md)      |
 | tour            | ✅   |      | [差异可见组件README](./packages/tour/README.md)         |
-| tree            | ✅   |      |                                                         |
+| tree            | ✅   |      | [差异可见组件README](./packages/tree/README.md)         |
 | tree-select     | ✅   |      |                                                         |
 | trigger         | ✅   |      |                                                         |
 | upload          | ✅   |      | [差异可见组件README](./packages/upload/README.md)       |

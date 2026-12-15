@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { CSSProperties } from 'vue'
 
-  import type { TreeNodeProps } from './interface'
+  import type { DropIndicatorRenderProps, TreeNodeProps } from './interface'
 
   import { clsx } from '@v-c/util'
   import { getId } from '@v-c/util/dist/hooks/useId'
@@ -9,14 +9,8 @@
   import { filterEmpty } from '@v-c/util/dist/props-util'
   import { computed, ref, useAttrs, watchEffect } from 'vue'
 
-  import DropIndicator from './DropIndicator.vue'
   import Indent from './Indent.vue'
-  import {
-    TreeContextKey,
-    UnstableContextKey,
-    useTreeContext,
-    useUnstableContext,
-  } from './TreeContextKey'
+  import { useTreeContext, useUnstableContext } from './TreeContextKey'
   import getEntity from './utils/keyUtil'
   import { convertNodePropsToEventData, isLeafNode } from './utils/treeUtil'
 
@@ -38,21 +32,20 @@
 
   const dragNodeHighlight = ref(false)
 
-  const ctx = computed(() => context.value)
-  const unstableCtx = computed(() => unstableContext.value)
+  const ctx = context
 
   const isDisabled = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return false
     return !!(
       c.disabled ||
       props.disabled ||
-      unstableCtx.value?.nodeDisabled?.(props.data as any)
+      unstableContext?.nodeDisabled?.(props.data as any)
     )
   })
 
   const isCheckable = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return false
     // Vapor coerces undeclared boolean props to false (not undefined).
     // Since getTreeNodeProps never passes checkable/selectable per-node,
@@ -62,19 +55,19 @@
   })
 
   const isSelectable = computed(() => {
-    const c = ctx.value
+    const c = ctx
     // Read selectable from context — Vapor coerces undeclared boolean props to false,
     // which breaks the `typeof props.selectable === 'boolean'` check.
     return !!c?.selectable
   })
 
   const isUnselectable = computed(() => {
-    const c = ctx.value
+    const c = ctx
     return !c?.checkable && !isSelectable.value
   })
 
   const hasChildren = computed(() => {
-    const c = ctx.value
+    const c = ctx
     const { children } = c?.keyEntities
       ? getEntity(c.keyEntities, props.eventKey!) || {}
       : {}
@@ -84,7 +77,7 @@
   const memoizedIsLeaf = computed(() => {
     return isLeafNode(
       props.isLeaf,
-      ctx.value?.loadData,
+      ctx?.loadData,
       hasChildren.value,
       props.loaded,
     )
@@ -92,7 +85,7 @@
 
   watchEffect(() => {
     if (props.loading) return
-    const c = ctx.value
+    const c = ctx
     if (
       typeof c?.loadData === 'function' &&
       props.expanded &&
@@ -109,7 +102,7 @@
   })
 
   const level = computed(() => {
-    const c = ctx.value
+    const c = ctx
     return (
       (c?.keyEntities
         ? (getEntity(c.keyEntities, props.eventKey!) || {}).level
@@ -119,7 +112,7 @@
   const isEndNode = computed(() => !!props.isEnd?.[props.isEnd.length - 1])
 
   const isDraggable = computed(() => {
-    const c = ctx.value
+    const c = ctx
     return !!(
       c?.draggable &&
       (!c.draggable.nodeDraggable ||
@@ -135,7 +128,7 @@
   }
 
   const onSelectorClick = (e: MouseEvent) => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeClick(e, getEventData())
     if (isSelectable.value) {
@@ -149,25 +142,25 @@
   }
 
   const onSelectorDoubleClick = (e: MouseEvent) => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDoubleClick(e, getEventData())
   }
 
   const onMouseEnter = (e: MouseEvent) => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeMouseEnter(e, getEventData())
   }
 
   const onMouseLeave = (e: MouseEvent) => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeMouseLeave(e, getEventData())
   }
 
   const onContextMenu = (e: MouseEvent) => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeContextMenu(e, getEventData())
   }
@@ -175,7 +168,7 @@
   const onDragStart = (e: DragEvent) => {
     e.stopPropagation()
     dragNodeHighlight.value = true
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDragStart(e, props)
     try {
@@ -186,7 +179,7 @@
   const onDragEnter = (e: DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDragEnter(e, props)
   }
@@ -194,14 +187,14 @@
   const onDragOver = (e: DragEvent) => {
     e.preventDefault()
     e.stopPropagation()
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDragOver(e, props)
   }
 
   const onDragLeave = (e: DragEvent) => {
     e.stopPropagation()
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDragLeave(e, props)
   }
@@ -209,7 +202,7 @@
   const onDragEnd = (e: DragEvent) => {
     e.stopPropagation()
     dragNodeHighlight.value = false
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDragEnd(e, props)
   }
@@ -218,14 +211,14 @@
     e.preventDefault()
     e.stopPropagation()
     dragNodeHighlight.value = false
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeDrop(e, props)
   }
 
   const onExpand = (e: MouseEvent) => {
     if (props.loading) return
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeExpand(e, getEventData())
   }
@@ -233,7 +226,7 @@
   const onCheck = (e: MouseEvent) => {
     if (isDisabled.value) return
     if (!isCheckable.value || props.disableCheckbox) return
-    const c = ctx.value
+    const c = ctx
     if (!c) return
     c.onNodeCheck(e, getEventData(), !props.checked)
   }
@@ -242,7 +235,7 @@
     // Vapor coerces undeclared boolean-like props to false (not undefined).
     // switcherIcon is optional and the CSS draws the arrow via background image,
     // so when no explicit icon is set (falsy), return '' so the empty switcher span renders.
-    const switcherIcon = props.switcherIcon || ctx.value?.switcherIcon
+    const switcherIcon = props.switcherIcon || ctx?.switcherIcon
     if (typeof switcherIcon === 'function')
       return (switcherIcon as any)({ ...props, isLeaf: isInternalLeaf })
     if (switcherIcon === false) return ''
@@ -250,7 +243,7 @@
   }
 
   const switcherClass = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     if (memoizedIsLeaf.value) {
       return clsx(
@@ -267,7 +260,7 @@
   })
 
   const switcherStyle = computed<CSSProperties>(
-    () => ctx.value?.styles?.itemSwitcher || {},
+    () => ctx?.styles?.itemSwitcher || {},
   )
   const switcherIconDom = computed(() => {
     return renderSwitcherIconDom(memoizedIsLeaf.value)
@@ -276,16 +269,16 @@
   const showSwitcher = computed(() => switcherIconDom.value !== false)
 
   const showDragHandler = computed(() => {
-    return !!(ctx.value?.draggable?.icon && props.data)
+    return !!(ctx?.draggable?.icon && props.data)
   })
   const dragHandlerClass = computed(
-    () => `${ctx.value?.prefixCls || 'vc-tree'}-draggable-icon`,
+    () => `${ctx?.prefixCls || 'vc-tree'}-draggable-icon`,
   )
-  const dragHandlerIcon = computed(() => ctx.value?.draggable?.icon)
+  const dragHandlerIcon = computed(() => ctx?.draggable?.icon)
 
   const checkboxShow = computed(() => isCheckable.value)
   const checkboxClass = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     return clsx(`${c.prefixCls}-checkbox`, {
       [`${c.prefixCls}-checkbox-checked`]: props.checked,
@@ -306,7 +299,7 @@
   )
 
   const treeCls = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     return clsx(
       props.className,
@@ -337,15 +330,15 @@
   })
 
   const treeStyle = computed<CSSProperties>(() => {
-    const c = ctx.value
+    const c = ctx
     return { ...(props.style || {}), ...(c?.styles?.item || {}) }
   })
 
   const wrapClass = computed(
-    () => `${ctx.value?.prefixCls || 'vc-tree'}-node-content-wrapper`,
+    () => `${ctx?.prefixCls || 'vc-tree'}-node-content-wrapper`,
   )
   const selectorClass = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     return clsx(
       wrapClass.value,
@@ -357,16 +350,16 @@
     )
   })
 
-  const showIcon = computed(() => !!ctx.value?.showIcon)
-  const currentIcon = computed(() => props.icon || ctx.value?.icon)
+  const showIcon = computed(() => !!ctx?.showIcon)
+  const currentIcon = computed(() => props.icon || ctx?.icon)
   const showCustomIcon = computed(() => showIcon.value && !!currentIcon.value)
   const showDefaultIcon = computed(() => showIcon.value && !currentIcon.value)
   const showLoadingIcon = computed(
-    () => !showIcon.value && !!ctx.value?.loadData && !!props.loading,
+    () => !showIcon.value && !!ctx?.loadData && !!props.loading,
   )
 
   const iconEleClass = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     return clsx(
       c.classNames?.itemIcon,
@@ -376,10 +369,10 @@
     )
   })
   const iconEleStyle = computed<CSSProperties>(
-    () => ctx.value?.styles?.itemIcon || {},
+    () => ctx?.styles?.itemIcon || {},
   )
   const customIconClass = computed(() => {
-    const c = ctx.value
+    const c = ctx
     if (!c) return ''
     return clsx(
       c.classNames?.itemIcon,
@@ -390,7 +383,7 @@
 
   const titleNodeData = computed(() => {
     const title = props.title ?? defaultTitle
-    const c = ctx.value
+    const c = ctx
 
     if (typeof title === 'function') {
       return (title as any)(props.data)
@@ -414,61 +407,41 @@
   })
 
   const titleClass = computed(() => {
-    const c = ctx.value
-    return clsx(`${c.prefixCls}-title`, c?.classNames?.itemTitle)
+    const c = ctx
+    return clsx(`${c?.prefixCls}-title`, c?.classNames?.itemTitle)
   })
-  const titleStyle = computed<CSSProperties>(
-    () => ctx.value?.styles?.itemTitle || {},
+  const titleStyle = computed<CSSProperties>(() => ctx?.styles?.itemTitle || {})
+
+  // 拖拽落点指示器：作用域对齐 vdom 的 DropIndicatorRenderProps，
+  // 由 `#dropIndicatorRender` 插槽承接；未提供时由 NodeList 中继渲染默认 DropIndicator。
+  const dropIndicatorSlotProps = computed<DropIndicatorRenderProps | null>(
+    () => {
+      const c = ctx
+      if (!c) return null
+      const rootDraggable = Boolean(c.draggable)
+      if (!(
+        !props.disabled &&
+        rootDraggable &&
+        c.dragOverNodeKey === props.eventKey
+      ))
+        return null
+      if (
+        c.dropPosition === null ||
+        c.dropLevelOffset === null ||
+        c.dropLevelOffset === undefined ||
+        !c.indent
+      )
+        return null
+
+      return {
+        dropPosition: c.dropPosition,
+        dropLevelOffset: c.dropLevelOffset,
+        indent: c.indent,
+        prefixCls: c.prefixCls || 'vc-tree',
+        direction: c.direction || 'ltr',
+      }
+    },
   )
-
-  const dropIndicatorData = computed(() => {
-    const c = ctx.value
-    if (!c) return null
-    const rootDraggable = Boolean(c.draggable)
-    if (
-      !(
-        !props.disabled &&
-        rootDraggable &&
-        c.dragOverNodeKey === props.eventKey
-      )
-    )
-      return null
-    if (
-      c.dropPosition === null ||
-      c.dropLevelOffset === null ||
-      c.indent === null
-    )
-      return null
-
-    return c.dropIndicatorRender({
-      dropPosition: c.dropPosition,
-      dropLevelOffset: c.dropLevelOffset,
-      indent: c.indent,
-      prefixCls: c.prefixCls,
-      direction: c.direction,
-    })
-  })
-
-  const showDropIndicator = computed(() => {
-    const c = ctx.value
-    if (!c) return false
-    const rootDraggable = Boolean(c.draggable)
-    if (
-      !(
-        !props.disabled &&
-        rootDraggable &&
-        c.dragOverNodeKey === props.eventKey
-      )
-    )
-      return false
-    if (
-      c.dropPosition === null ||
-      c.dropLevelOffset === null ||
-      c.indent === null
-    )
-      return false
-    return true
-  })
 
   const ariaExpanded = computed(() => {
     if (memoizedIsLeaf.value) return undefined
@@ -493,8 +466,15 @@
     :aria-selected="ariaSelected"
     :aria-checked="ariaChecked"
     :aria-disabled="isDisabled"
+    :draggable="draggableWithoutDisabled"
     :class="treeCls"
     :style="treeStyle"
+    @dragstart="draggableWithoutDisabled ? onDragStart($event) : undefined"
+    @dragenter="isDraggable ? onDragEnter($event) : undefined"
+    @dragover="isDraggable ? onDragOver($event) : undefined"
+    @dragleave="isDraggable ? onDragLeave($event) : undefined"
+    @drop="isDraggable ? onDrop($event) : undefined"
+    @dragend="isDraggable ? onDragEnd($event) : undefined"
     v-bind="dataOrAriaAttrProps"
   >
     <Indent
@@ -520,7 +500,7 @@
         v-else
         :class="switcherClass"
         :style="switcherStyle"
-        @mousedown="onExpand"
+        @click="onExpand"
       >
         {{ switcherIconDom }}
       </span>
@@ -529,7 +509,7 @@
     <template v-if="checkboxShow">
       <span
         :class="checkboxClass"
-        @mousedown="onCheck"
+        @click="onCheck"
         role="checkbox"
         :aria-checked="halfChecked ? 'mixed' : checked"
         :aria-disabled="isDisabled || disableCheckbox"
@@ -545,14 +525,14 @@
       @mouseenter="onMouseEnter"
       @mouseleave="onMouseLeave"
       @contextmenu="onContextMenu"
-      @mousedown="onSelectorClick"
+      @click="onSelectorClick"
       @dblclick="onSelectorDoubleClick"
     >
       <template v-if="showCustomIcon">
         <span :class="customIconClass" :style="iconEleStyle">
           {{
             typeof currentIcon === 'function'
-              ? currentIcon?.(props)
+              ? (currentIcon as (p: typeof props) => any)?.(props)
               : currentIcon
           }}
         </span>
@@ -565,12 +545,8 @@
         {{ titleNodeData }}
       </span>
 
-      <template v-if="showDropIndicator">
-        <DropIndicator
-          :drop-position="ctx?.dropPosition || 0"
-          :drop-level-offset="ctx?.dropLevelOffset || 0"
-          :indent="ctx?.indent || 0"
-        />
+      <template v-if="dropIndicatorSlotProps">
+        <slot name="dropIndicatorRender" v-bind="dropIndicatorSlotProps" />
       </template>
     </span>
   </div>

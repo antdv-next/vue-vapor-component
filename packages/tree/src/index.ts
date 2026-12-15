@@ -7,6 +7,7 @@ export { TreeNode, MotionTreeNode, useTree }
 export {
   TreeContextKey,
   UnstableContextKey,
+  useComputedTreeContext,
   useTreeContext,
   provideTreeContext,
   useUnstableContext,

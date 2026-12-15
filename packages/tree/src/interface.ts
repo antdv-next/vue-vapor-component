@@ -286,7 +286,7 @@ export interface TreeContextProps<
   dropTargetKey: Key | null
   dropPosition: -1 | 0 | 1 | null
   indent: number | null
-  dropIndicatorRender: (props: DropIndicatorRenderProps) => any
+  dropIndicatorRender?: (props: DropIndicatorRenderProps) => any
   dragOverNodeKey: Key | null
   direction: Direction
   loadData?: (treeNode: EventDataNode<TreeDataType>) => Promise<void>
@@ -302,7 +302,7 @@ export interface TreeContextProps<
     treeNode: EventDataNode<TreeDataType>,
     checked: boolean,
   ) => void
-  onNodeLoad: (treeNode: EventDataNode<TreeDataType>) => void
+  onNodeLoad: (treeNode: EventDataNode<TreeDataType>) => Promise<void> | void
   onNodeMouseEnter: NodeMouseEventHandler<TreeDataType>
   onNodeMouseLeave: NodeMouseEventHandler<TreeDataType>
   onNodeContextMenu: NodeMouseEventHandler<TreeDataType>

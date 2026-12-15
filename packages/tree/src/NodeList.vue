@@ -8,6 +8,7 @@
   import VcVirtualList from '@vapor-component/virtual-list'
   import { computed, shallowRef, ref, watch } from 'vue'
 
+  import DropIndicator from './DropIndicator.vue'
   import TreeNode from './TreeNode.vue'
   import { findExpandedKeys } from './utils/diffUtil'
   import { getKey, getTreeNodeProps } from './utils/treeUtil'
@@ -185,12 +186,12 @@
     role="tree"
     :style="style"
     :tabindex="focusableComputed ? tabIndex : undefined"
-    @contextmenu="e => emit('contextmenu', e)"
-    @scroll="e => emit('scroll', e)"
-    @keydown="e => emit('keydown', e)"
-    @focus="e => emit('focus', e)"
-    @blur="e => emit('blur', e)"
-    @mousedown="e => emit('mousedown', e)"
+    @contextmenu="(e: MouseEvent) => emit('contextmenu', e)"
+    @scroll="(e: Event) => emit('scroll', e)"
+    @keydown="(e: KeyboardEvent) => emit('keydown', e)"
+    @focus="(e: FocusEvent) => emit('focus', e)"
+    @blur="(e: FocusEvent) => emit('blur', e)"
+    @mousedown="(e: MouseEvent) => emit('mousedown', e)"
   >
     <template #default="{ item: treeNode }: { item: FlattenNode }">
       <TreeNode
@@ -210,7 +211,32 @@
         "
         :tree-id="treeId"
         @mousemove="() => emit('active-change', null)"
-      />
+      >
+        <template
+          #dropIndicatorRender="{
+            dropPosition,
+            dropLevelOffset,
+            indent,
+            prefixCls,
+            direction,
+          }"
+        >
+          <slot
+            name="dropIndicatorRender"
+            :drop-position="dropPosition"
+            :drop-level-offset="dropLevelOffset"
+            :indent="indent"
+            :prefix-cls="prefixCls"
+            :direction="direction"
+          >
+            <DropIndicator
+              :drop-position="dropPosition"
+              :drop-level-offset="dropLevelOffset"
+              :indent="indent"
+            />
+          </slot>
+        </template>
+      </TreeNode>
     </template>
   </VcVirtualList>
 </template>

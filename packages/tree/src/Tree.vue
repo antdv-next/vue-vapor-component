@@ -1,4 +1,6 @@
 <script setup vapor lang="ts">
+  import type { Ref } from 'vue'
+
   import type { TreeProps, TreeRef, Key, DataNode } from './interface'
   import type { AllowDrop } from './util'
 
@@ -15,6 +17,7 @@
     reactive,
     ref,
     shallowRef,
+    toRef,
     useAttrs,
     useSlots,
     watchEffect,
@@ -65,6 +68,7 @@
     defaultSelectedKeys: () => [],
     allowDrop: () => true,
     expandAction: false,
+    direction: 'ltr',
     focusable: true,
     tabIndex: 0,
     virtual: true,
@@ -254,15 +258,21 @@
     }
   })
 
-  const [loadedKeys, setLoadedKeys] = useMergedState<Key[]>([] as Key[], {
-    value: computed(() => props.loadedKeys ?? undefined),
-  })
+  const [loadedKeys, setLoadedKeys] = useMergedState<Key[], Ref<Key[]>>(
+    [] as Key[],
+    {
+      value: toRef(props, 'loadedKeys') as Ref<Key[]>,
+    },
+  )
   const loadingKeys = ref<Key[]>([])
 
   const listChanging = ref(false)
-  const [activeKey, setActiveKey] = useMergedState<Key | null>(null, {
-    value: computed(() => props.activeKey ?? undefined),
-  })
+  const [activeKey, setActiveKey] = useMergedState<Key | null, Ref<Key | null>>(
+    null,
+    {
+      value: toRef(props, 'activeKey') as Ref<Key | null>,
+    },
+  )
 
   const draggingNodeKey = ref<Key | null>(null)
   const dragChildrenKeys = ref<Key[]>([])
@@ -415,7 +425,7 @@
     emit('keydown', e)
   }
 
-  let onNodeLoad: (treeNode: any) => void = () => {}
+  let onNodeLoad: (treeNode: any) => Promise<void> | void = () => {}
   let onNodeExpand: (e: MouseEvent, treeNode: any) => void = () => {}
   let onNodeClick: (e: MouseEvent, treeNode: any) => void = () => {}
   let onNodeDoubleClick: (e: MouseEvent, treeNode: any) => void = () => {}
@@ -445,8 +455,6 @@
 
   const treeCtx = reactive<any>({
     // reactive() captures `let` values and prop values at creation time.
-    // In Vapor, watchEffect re-assignment of reactive properties does not reliably
-    // trigger re-computation of `computed(() => treeCtx)`.
     // Using getters for EVERY property ensures downstream components always read the
     // current value — same pattern that fixed the handler functions.
     get prefixCls() {
@@ -497,15 +505,11 @@
     get indent() {
       return indent.value
     },
-    dropIndicatorRender: (diProps: any) => {
-      if (props.dropIndicatorRender) return props.dropIndicatorRender(diProps)
-      return null
-    },
     get dragOverNodeKey() {
       return dragOverNodeKey.value
     },
     get direction() {
-      return props.direction
+      return props.direction || 'ltr'
     },
     get loadData() {
       return props.loadData
@@ -575,7 +579,7 @@
     },
   })
 
-  provideTreeContext(computed(() => treeCtx))
+  provideTreeContext(treeCtx)
 
   onNodeLoad = (treeNode: any) => {
     const key = treeNode.key
@@ -982,30 +986,26 @@
       dragNodeProps.eventKey === nextDropTargetKey &&
       nextDropLevelOffset === 0
     ) {
-      if (
-        !(
-          dropPosition.value === null &&
-          dropLevelOffset.value === null &&
-          dropTargetKey.value === null &&
-          dropContainerKey.value === null &&
-          dropTargetPos.value === null &&
-          dropAllowed.value === false &&
-          dragOverNodeKey.value === null
-        )
-      ) {
+      if (!(
+        dropPosition.value === null &&
+        dropLevelOffset.value === null &&
+        dropTargetKey.value === null &&
+        dropContainerKey.value === null &&
+        dropTargetPos.value === null &&
+        dropAllowed.value === false &&
+        dragOverNodeKey.value === null
+      )) {
         resetDragState()
       }
-    } else if (
-      !(
-        nextDropPosition === dropPosition.value &&
-        nextDropLevelOffset === dropLevelOffset.value &&
-        nextDropTargetKey === dropTargetKey.value &&
-        nextDropContainerKey === dropContainerKey.value &&
-        nextDropTargetPos === dropTargetPos.value &&
-        nextDropAllowed === dropAllowed.value &&
-        nextDragOverNodeKey === dragOverNodeKey.value
-      )
-    ) {
+    } else if (!(
+      nextDropPosition === dropPosition.value &&
+      nextDropLevelOffset === dropLevelOffset.value &&
+      nextDropTargetKey === dropTargetKey.value &&
+      nextDropContainerKey === dropContainerKey.value &&
+      nextDropTargetPos === dropTargetPos.value &&
+      nextDropAllowed === dropAllowed.value &&
+      nextDragOverNodeKey === dragOverNodeKey.value
+    )) {
       dropPosition.value = nextDropPosition
       dropLevelOffset.value = nextDropLevelOffset
       dropTargetKey.value = nextDropTargetKey
@@ -1240,6 +1240,25 @@
       @list-change-end="onListChangeEnd"
       @contextmenu="onContextMenu"
       @scroll="onScroll"
-    />
+    >
+      <template
+        #dropIndicatorRender="{
+          dropPosition,
+          dropLevelOffset,
+          indent,
+          prefixCls,
+          direction,
+        }"
+      >
+        <slot
+          name="dropIndicatorRender"
+          :drop-position="dropPosition"
+          :drop-level-offset="dropLevelOffset"
+          :indent="indent"
+          :prefix-cls="prefixCls"
+          :direction="direction"
+        />
+      </template>
+    </NodeList>
   </div>
 </template>
