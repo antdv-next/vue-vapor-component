@@ -218,7 +218,8 @@ const demoRoutes: RouteRecordRaw[] = demoManifest.flatMap(
       // meta fields instead of parsing `route.params`.
       meta: { component, case: caseItem.name },
       components: {
-        default: () => import(`../demos/vdom/${component}/${caseItem.name}.vue`),
+        default: () =>
+          import(`../demos/vdom/${component}/${caseItem.name}.vue`),
         vapor: () => import(`../demos/vapor/${component}/${caseItem.name}.vue`),
       },
     })),

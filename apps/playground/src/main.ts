@@ -1,5 +1,5 @@
-import { RouterLink, RouterView } from 'vue-router/experimental/vapor'
 import { createApp, createVaporApp, vaporInteropPlugin } from 'vue'
+import { RouterLink, RouterView } from 'vue-router/experimental/vapor'
 
 import RouterApp from './RouterApp.vue'
 import { createRouter } from './routes'

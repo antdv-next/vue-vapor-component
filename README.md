@@ -124,7 +124,7 @@ import App from './App.vue'
 | tooltip         | ✅   |      | [差异可见组件README](./packages/tooltip/README.md)      |
 | tour            | ✅   |      | [差异可见组件README](./packages/tour/README.md)         |
 | tree            | ✅   |      | [差异可见组件README](./packages/tree/README.md)         |
-| tree-select     | ✅   |      |                                                         |
+| tree-select     | ✅   |      | [差异可见组件README](./packages/tree-select/README.md)  |
 | trigger         | ✅   |      |                                                         |
 | upload          | ✅   |      | [差异可见组件README](./packages/upload/README.md)       |
 | util            | ⭐️   | 🚀   | 部分涉及 VDom 的需兼容 vapor                            |

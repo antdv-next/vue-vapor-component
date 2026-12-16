@@ -359,12 +359,10 @@
           @mousedown="
             (event: MouseEvent) => {
               event.preventDefault()
-              if (
-                !(
-                  item.data?.disabled ||
-                  (!isSelected(item.value!) && overMaxCount)
-                )
-              )
+              if (!(
+                item.data?.disabled ||
+                (!isSelected(item.value!) && overMaxCount)
+              ))
                 onSelectValue(item.value)
             }
           "

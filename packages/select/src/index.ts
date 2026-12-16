@@ -38,6 +38,7 @@ export type {
 export type {
   BaseSelectProps,
   BaseSelectPropsWithoutPrivate,
+  BaseSelectPublicShared,
   BaseSelectRef,
   BaseSelectSemanticName,
   BaseSelectSlots,

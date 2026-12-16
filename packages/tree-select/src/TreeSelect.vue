@@ -48,6 +48,7 @@
 
   const emit = defineEmits<{
     'update:value': [value: any]
+    change: [value: any, labelList: any[] | null, extra: any]
   }>()
 
   const attrs = useAttrs()
@@ -168,7 +169,13 @@
       const entity = valueEntities.value.get(rawValue as SafeKey)
       if (entity) {
         const node = entity.node as DataNode
-        if (props.treeNodeLabelProp) {
+        if (props.treeTitleRender) {
+          const rendered = props.treeTitleRender(node)
+          rawLabel =
+            typeof rendered === 'string' || typeof rendered === 'number'
+              ? rendered
+              : rawLabel
+        } else if (props.treeNodeLabelProp) {
           rawLabel = rawLabel ?? (node as any)[props.treeNodeLabelProp]
         } else {
           rawLabel = rawLabel ?? getLabel(node, mergedFieldNames.value)
@@ -294,8 +301,6 @@
         setSearchValue('')
       }
 
-      if (!props.onChange) return
-
       let eventValues: SafeKey[] = newRawValues
       if (treeConduction.value) {
         const valueField = mergedFieldNames.value.value || 'value'
@@ -337,8 +342,8 @@
         ? null
         : returnLabeledValues.map(item => item.label)
 
-      props.onChange(returnValue as any, labelList, additionalInfo)
       emit('update:value', returnValue)
+      emit('change', returnValue as any, labelList, additionalInfo)
     },
   )
 
@@ -509,7 +514,6 @@
     'prefixCls',
     'value',
     'defaultValue',
-    'onChange',
     'showSearch',
     'searchValue',
     'inputValue',

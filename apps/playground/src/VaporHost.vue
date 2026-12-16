@@ -23,9 +23,7 @@
   <div class="vapor-host">
     <VaporIntro v-if="!hasDemo" />
     <template v-else>
-      <h4 class="vapor-title">
-        vapor mode — {{ component }} / {{ caseName }}
-      </h4>
+      <h4 class="vapor-title">vapor mode — {{ component }} / {{ caseName }}</h4>
 
       <RouterView name="vapor" />
     </template>

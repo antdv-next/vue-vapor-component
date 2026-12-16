@@ -107,8 +107,6 @@ router.isReady().then(() => vaporApp.mount('#vapor'))
 > 也**不要**用两个 router + `afterEach` 互相同步：`push` 是程序化导航，另一侧的 history
 > 不会自动感知，会表现为「vapor 侧永远停在初始状态」。
 
-
-
 ### 决策 3：demo 组件分两层
 
 ```

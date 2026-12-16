@@ -11,6 +11,7 @@ import type {
   FieldNames,
   SafeKey,
   SemanticName,
+  SimpleModeConfig,
   TreeSelectClassNames,
   TreeSelectStyles,
 } from './interface'
@@ -27,12 +28,11 @@ export interface SearchConfig {
 
 export interface TreeSelectProps<
   ValueType = any,
-  OptionType extends DataNode = DataNode,
->
-  extends /* @vue-ignore */ Omit<
-    BaseSelectPublicShared,
-    'classNames' | 'styles' | 'mode' | 'onSearch' | 'onPopupVisibleChange'
-  > {
+  OptionType extends DataNode = DataNode
+> extends /* @vue-ignore */ Omit<
+  BaseSelectPublicShared,
+  'classNames' | 'styles' | 'mode' | 'onSearch' | 'onPopupVisibleChange'
+> {
   prefixCls?: string
   id?: string
   classNames?: Partial<Record<SemanticName | BaseSelectSemanticName, string>> &
