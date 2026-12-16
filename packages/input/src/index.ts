@@ -10,6 +10,7 @@ export type {
   InputRef,
   InputSlots,
   ShowCountFormatter,
+  InputEmits,
 } from './interface'
 
 export { BaseInput }

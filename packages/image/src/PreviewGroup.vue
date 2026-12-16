@@ -2,6 +2,7 @@
   import type {
     GroupPreviewConfig,
     OnGroupPreview,
+    PreviewGroupEmits,
     PreviewGroupProps,
   } from './interface'
 
@@ -18,9 +19,7 @@
     previewPrefixCls: 'vc-image-preview',
     icons: () => ({}),
   })
-  const emit = defineEmits<{
-    change: [next: number, prev: number]
-  }>()
+  const emit = defineEmits<PreviewGroupEmits>()
 
   const mergedPreviewConfig = computed<GroupPreviewConfig>(() => {
     if (props.preview && typeof props.preview === 'object') {

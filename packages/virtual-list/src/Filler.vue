@@ -24,7 +24,7 @@
   )
 
   const emit = defineEmits<{
-    'inner-resize': []
+    innerResize: []
   }>()
 
   const hasOffset = computed(() => props.offsetY !== undefined)
@@ -64,7 +64,7 @@
   )
 
   const handleInnerResize = (_size: { offsetHeight: number }) => {
-    emit('inner-resize')
+    emit('innerResize')
   }
 </script>
 

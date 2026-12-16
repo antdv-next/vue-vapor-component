@@ -20,7 +20,7 @@
     showArrow: true,
   })
   const emit = defineEmits<{
-    'item-click': [key: Key]
+    itemClick: [key: Key]
   }>()
 
   const ctx = useCollapseContext()
@@ -66,7 +66,7 @@
     if (mergedCollapsible.value === 'disabled') return
     const key = props.panelKey as Key
     ctx?.onItemClick(key)
-    emit('item-click', key)
+    emit('itemClick', key)
   }
 
   // Interaction props shared by whichever element is the trigger.

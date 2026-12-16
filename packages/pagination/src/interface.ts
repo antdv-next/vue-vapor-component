@@ -88,3 +88,10 @@ export interface OptionsProps {
   showSizeChanger: boolean
   sizeChangerRender?: SizeChangerRender
 }
+
+// ========================= Pagination Emits =========================
+
+export interface PaginationEmits {
+  change: [page: number, pageSize: number]
+  showSizeChange: [current: number, size: number]
+}

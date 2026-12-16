@@ -7,6 +7,12 @@ import type {
 
 import Slick from './Slick.vue'
 
-export type { InnerSliderRef, SlickProps, SlickRef, SlickSlots }
+export type {
+  InnerSliderRef,
+  SlickEmits,
+  SlickProps,
+  SlickRef,
+  SlickSlots,
+} from './interface'
 
 export default Slick

@@ -30,9 +30,9 @@
     useCSS: true,
   })
   const emit = defineEmits<{
-    'mouse-enter': [e: MouseEvent]
-    'mouse-over': [e: MouseEvent]
-    'mouse-leave': [e: MouseEvent]
+    mouseEnter: [e: MouseEvent]
+    mouseOver: [e: MouseEvent]
+    mouseLeave: [e: MouseEvent]
   }>()
 
   const trackEl = shallowRef<HTMLDivElement | null>(null)
@@ -158,9 +158,9 @@
     ref="trackEl"
     class="slick-track"
     :style="trackStyle"
-    @mouseenter="(e: MouseEvent) => emit('mouse-enter', e)"
-    @mouseover="(e: MouseEvent) => emit('mouse-over', e)"
-    @mouseleave="(e: MouseEvent) => emit('mouse-leave', e)"
+    @mouseenter="(e: MouseEvent) => emit('mouseEnter', e)"
+    @mouseover="(e: MouseEvent) => emit('mouseOver', e)"
+    @mouseleave="(e: MouseEvent) => emit('mouseLeave', e)"
   >
     <slot />
   </div>

@@ -1,5 +1,9 @@
 <script setup vapor lang="ts">
-  import type { ProgressProps, StrokeColorType } from '../interface'
+  import type {
+    ProgressEmits,
+    ProgressProps,
+    StrokeColorType,
+  } from '../interface'
 
   import omit from '@v-c/util/dist/omit'
   import { getAttrStyleAndClass } from '@v-c/util/dist/props-util'
@@ -13,7 +17,7 @@
 
   defineOptions({ name: 'Circle' })
 
-  const emit = defineEmits<{ click: [e: MouseEvent] }>()
+  const emit = defineEmits<ProgressEmits>()
 
   const props = withDefaults(defineProps<ProgressProps>(), {
     strokeWidth: 1,

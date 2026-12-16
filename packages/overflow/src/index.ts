@@ -13,6 +13,7 @@ export type {
   SemanticName,
   Key,
   VueNode,
+  OverflowEmits,
 } from './interface'
 export { OverflowContextProvider, OverflowContextKey, useInjectOverflowContext }
 

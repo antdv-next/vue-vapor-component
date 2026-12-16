@@ -10,11 +10,13 @@ export {
 }
 
 export type {
-  ResizeInfo,
+  CollectionEmits,
   CollectionProps,
-  SizeInfo,
   OnResize,
+  ResizeInfo,
+  ResizeObserverEmits,
   ResizeObserverProps,
+  SizeInfo,
 } from './interface'
 
 ResizeObserver.Collection = Collection

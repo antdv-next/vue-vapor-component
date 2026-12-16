@@ -280,3 +280,17 @@ export interface PrevNextProps {
   count: number
   icons: OperationIcons
 }
+
+// ========================= Image Emits =========================
+
+export interface ImageEmits {
+  click: [e: MouseEvent]
+  error: [e: Event]
+  keydown: [e: KeyboardEvent]
+}
+
+// ========================= PreviewGroup Emits =========================
+
+export interface PreviewGroupEmits {
+  change: [next: number, prev: number]
+}

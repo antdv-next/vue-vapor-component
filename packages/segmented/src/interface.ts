@@ -51,3 +51,9 @@ export interface SegmentedSlots {
   itemRender?: ItemRender
   label?: () => any
 }
+
+// ========================= Segmented Emits =========================
+
+export interface SegmentedEmits {
+  change: [val: SegmentedRawOption]
+}

@@ -123,7 +123,7 @@
     :popup-style="popupStyle"
     stretch="minWidth"
     :get-popup-container="getPopupContainer"
-    @open-change="onVisibleChange"
+    @openChange="onVisibleChange"
   >
     <template #default="{ trigger, setRef }">
       <slot v-bind="{ trigger, setRef }" />

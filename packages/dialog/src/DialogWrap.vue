@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { DialogSlots, IDialogPropTypes } from './IDialogPropTypes'
+  import type { DialogSlots, IDialogPropTypes, DialogEmits } from './interface'
 
   import Portal from '@vapor-component/portal'
   import { shallowRef, watch } from 'vue'
@@ -21,11 +21,7 @@
     forceRender: false,
   })
   const animatedVisible = shallowRef(false)
-  const emit = defineEmits<{
-    close: [e?: any]
-    afterClose: []
-    afterOpenChange: [open: boolean]
-  }>()
+  const emit = defineEmits<DialogEmits>()
   useRefProvide(props)
   const onEsc = ({ top, event }: { top: boolean; event: KeyboardEvent }) => {
     const { keyboard = true } = props
@@ -73,8 +69,8 @@
         v-bind="props"
         :destroyOnHidden="destroyOnHidden"
         @close="e => emit('close', e)"
-        @after-close="onAfterClose"
-        @after-open-change="e => emit('afterOpenChange', e)"
+        @afterClose="onAfterClose"
+        @afterOpenChange="e => emit('afterOpenChange', e)"
       >
         <template v-for="slotName in panelSlots" #[slotName]>
           <slot :name="slotName" />

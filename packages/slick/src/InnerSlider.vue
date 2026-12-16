@@ -915,9 +915,9 @@
     >
       <Track
         v-bind="trackPropsObj as any"
-        @mouse-enter="onTrackOver"
-        @mouse-over="onTrackOver"
-        @mouse-leave="onTrackLeave"
+        @mouseEnter="onTrackOver"
+        @mouseOver="onTrackOver"
+        @mouseLeave="onTrackLeave"
       >
         <slot />
       </Track>
@@ -926,9 +926,9 @@
     <Dots
       v-if="!effectiveUnslick && dotsPropsObj"
       v-bind="dotsPropsObj as any"
-      @mouse-enter="onDotsLeave"
-      @mouse-over="onDotsOver"
-      @mouse-leave="onDotsLeave"
+      @mouseEnter="onDotsLeave"
+      @mouseOver="onDotsOver"
+      @mouseLeave="onDotsLeave"
     />
   </div>
 </template>

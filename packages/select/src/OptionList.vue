@@ -2,7 +2,7 @@
   import type { CSSProperties } from 'vue'
 
   import type { FlattenOptionData, RawValueType } from './interface'
-  import type { BaseOptionType } from './Select'
+  import type { BaseOptionType } from './interface'
 
   import { clsx } from '@v-c/util'
   import KeyCode from '@v-c/util/dist/KeyCode'

@@ -11,6 +11,7 @@
     GetComponent,
     GetRowKey,
     Reference,
+    TableEmits,
     TableLayout,
   } from './interface'
   import type { ScrollInfoType } from './TableContextKey'
@@ -118,10 +119,7 @@
     },
   )
 
-  const emit = defineEmits<{
-    scroll: [event: Event]
-    'update:expandedRowKeys': [keys: any[]]
-  }>()
+  const emit = defineEmits<TableEmits>()
 
   const attrs = useAttrs()
   const slots = useSlots()

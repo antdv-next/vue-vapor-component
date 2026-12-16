@@ -1,6 +1,6 @@
 import type { MouseEventHandler } from '@v-c/util/dist/EventInterface'
 
-import type { IDialogPropTypes } from '../../IDialogPropTypes'
+import type { IDialogPropTypes } from '../../interface'
 
 export interface PanelProps extends Omit<IDialogPropTypes, 'getOpenCount'> {
   prefixCls: string

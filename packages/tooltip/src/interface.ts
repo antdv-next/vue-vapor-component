@@ -72,3 +72,9 @@ export interface TooltipSlots {
   }) => any
   overlay?: () => any
 }
+
+// ========================= Tooltip Emits =========================
+
+export interface TooltipEmits {
+  visibleChange: [visible: boolean]
+}

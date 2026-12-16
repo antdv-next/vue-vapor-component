@@ -130,7 +130,7 @@
       :disabled="option.disabled"
       :class="option.class"
       :style="option.style"
-      @mouse-enter="onInternalMouseEnter(index)"
+      @mouseEnter="onInternalMouseEnter(index)"
     >
       <slot name="option-label" :option="option" :index="index">
         {{ option.label }}

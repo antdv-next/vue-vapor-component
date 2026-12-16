@@ -9,6 +9,7 @@ export type {
   SemanticName,
   ShowTotal,
   SizeChangerRender,
+  PaginationEmits,
 } from './interface'
 
 export default Pagination

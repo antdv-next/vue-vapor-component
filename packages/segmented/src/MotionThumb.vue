@@ -9,8 +9,8 @@
   defineOptions({ name: 'MotionThumb' })
   const props = defineProps<MotionThumbInterface>()
   const emit = defineEmits<{
-    'motion-start': []
-    'motion-end': []
+    motionStart: []
+    motionEnd: []
   }>()
 
   type ThumbReact = {
@@ -108,9 +108,9 @@
         nextStyle.value = calcNextStyle
         motionKey.value += 1
         if (prev && next) {
-          emit('motion-start')
+          emit('motionStart')
         } else {
-          emit('motion-end')
+          emit('motionEnd')
         }
       }
     },
@@ -189,7 +189,7 @@
     clearAsync()
     prevStyle.value = null
     nextStyle.value = null
-    emit('motion-end')
+    emit('motionEnd')
   }
   onBeforeUnmount(() => {
     clearAsync()

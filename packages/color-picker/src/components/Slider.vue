@@ -34,7 +34,7 @@
 
   const emit = defineEmits<{
     change: [value: number]
-    'change-complete': [value: number]
+    changeComplete: [value: number]
   }>()
 
   const sliderRef = useTemplateRef<HTMLDivElement>('slider')
@@ -65,7 +65,7 @@
       color ? calcOffset(color, type) : ({ x: 0, y: 50 } as TransformOffset),
     onDragChange,
     onDragChangeComplete: () => {
-      emit('change-complete', getValue(colorRef.value as Color))
+      emit('changeComplete', getValue(colorRef.value as Color))
     },
     direction: 'x',
     disabledDrag: disabled,

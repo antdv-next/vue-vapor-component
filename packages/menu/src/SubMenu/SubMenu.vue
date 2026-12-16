@@ -30,9 +30,9 @@
   })
 
   const emit = defineEmits<{
-    'mouse-enter': [info: { key: string; domEvent: MouseEvent }]
-    'mouse-leave': [info: { key: string; domEvent: MouseEvent }]
-    'title-click': [info: { key: string; domEvent: MouseEvent }]
+    mouseEnter: [info: { key: string; domEvent: MouseEvent }]
+    mouseLeave: [info: { key: string; domEvent: MouseEvent }]
+    titleClick: [info: { key: string; domEvent: MouseEvent }]
     click: [info: any]
   }>()
 
@@ -104,8 +104,8 @@
   } = useActive(
     eventKeyRef,
     mergedDisabled,
-    info => emit('mouse-enter', info),
-    info => emit('mouse-leave', info),
+    info => emit('mouseEnter', info),
+    info => emit('mouseLeave', info),
   )
 
   const childrenActive = shallowRef(false)
@@ -139,7 +139,7 @@
     if (mergedDisabled.value) return
     const key = props.eventKey
     if (key) {
-      emit('title-click', { key, domEvent: e })
+      emit('titleClick', { key, domEvent: e })
     }
     if (isInlineMode.value && key) {
       menuContext?.value?.onOpenChange?.(key, !originOpen.value)
@@ -278,7 +278,7 @@
         :get-popup-container="
           menuContext?.value?.getPopupContainer || (() => document.body)
         "
-        @open-change="onPopupVisibleChange"
+        @openChange="onPopupVisibleChange"
       >
         <template #default="{ trigger: triggerProps, setRef }">
           <div

@@ -87,8 +87,8 @@
     blur: [e: FocusEvent]
     keydown: [e: KeyboardEvent]
     keyup: [e: KeyboardEvent]
-    'press-enter': [e: KeyboardEvent]
-    'popup-scroll': [e: UIEvent]
+    pressEnter: [e: KeyboardEvent]
+    popupScroll: [e: UIEvent]
   }>()
 
   const attrs = useAttrs()
@@ -351,7 +351,7 @@
 
   const onInternalPressEnter = (event: KeyboardEvent) => {
     if (!mergedMeasuring.value) {
-      emit('press-enter', event)
+      emit('pressEnter', event)
     }
   }
 
@@ -386,7 +386,7 @@
   }
 
   const onInternalPopupScroll = (event: UIEvent) => {
-    emit('popup-scroll', event)
+    emit('popupScroll', event)
   }
 
   // ===================== Measure Scroll Sync =====================
@@ -503,7 +503,7 @@
       @change="onInternalChange"
       @keydown="onInternalKeyDown"
       @keyup="onInternalKeyUp"
-      @press-enter="onInternalPressEnter"
+      @pressEnter="onInternalPressEnter"
       @focus="onInternalFocus"
       @blur="onInternalBlur"
     />
@@ -551,7 +551,7 @@
       @change="onInternalChange"
       @keydown="onInternalKeyDown"
       @keyup="onInternalKeyUp"
-      @press-enter="onInternalPressEnter"
+      @pressEnter="onInternalPressEnter"
       @focus="onInternalFocus"
       @blur="onInternalBlur"
     />

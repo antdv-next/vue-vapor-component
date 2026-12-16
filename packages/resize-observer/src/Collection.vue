@@ -1,5 +1,10 @@
 <script setup vapor lang="ts">
-  import type { CollectionProps, ResizeInfo, SizeInfo } from './interface'
+  import type {
+    CollectionEmits,
+    CollectionProps,
+    ResizeInfo,
+    SizeInfo,
+  } from './interface'
 
   import { inject, provide, shallowRef } from 'vue'
 
@@ -9,9 +14,7 @@
 
   const props = defineProps<CollectionProps>()
 
-  const emit = defineEmits<{
-    'batch-resize': [resizeInfos: ResizeInfo[]]
-  }>()
+  const emit = defineEmits<CollectionEmits>()
 
   const resizeIdRef = shallowRef(0)
   const resizeInfosRef = shallowRef<ResizeInfo[]>([])
@@ -24,7 +27,7 @@
       if (resizeIdRef.value === resizeId) {
         const resizeInfos = resizeInfosRef.value
         resizeInfosRef.value = []
-        emit('batch-resize', resizeInfos)
+        emit('batchResize', resizeInfos)
       }
     })
     onCollectionResize?.(size, element, data)

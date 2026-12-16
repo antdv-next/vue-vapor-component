@@ -103,3 +103,11 @@ export interface CascaderContextProps {
   disabled?: boolean
   notFoundContent?: VueNode
 }
+
+// ========================= Cascader Emits =========================
+
+export interface CascaderEmits {
+  'update:value': [value: any]
+  'update:open': [open: boolean]
+  change: [value: any, options: any]
+}

@@ -158,3 +158,17 @@ export interface InputSlots {
   default?: () => any
   clearIcon?: () => any
 }
+
+// ========================= Input Emits =========================
+
+export interface InputEmits {
+  change: [e: any]
+  clear: [e: MouseEvent]
+  pressEnter: [e: KeyboardEvent]
+  keydown: [e: KeyboardEvent]
+  keyup: [e: KeyboardEvent]
+  focus: [e: FocusEvent]
+  blur: [e: FocusEvent]
+  compositionstart: [e: CompositionEvent]
+  compositionend: [e: CompositionEvent]
+}

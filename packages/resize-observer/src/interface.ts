@@ -20,3 +20,15 @@ export interface ResizeObserverProps {
   data?: any
   disabled?: boolean
 }
+
+// ========================= Emits =========================
+
+export interface ResizeObserverEmits {
+  resize: [size: SizeInfo, element: HTMLElement]
+}
+
+// ========================= Emits =========================
+
+export interface CollectionEmits {
+  batchResize: [resizeInfos: ResizeInfo[]]
+}

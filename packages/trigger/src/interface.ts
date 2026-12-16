@@ -167,6 +167,20 @@ export interface TriggerEmits {
   popupClick: [e: MouseEvent]
 }
 
+// ======================== Popup Emits ========================
+
+export interface PopupEmits {
+  mouseEnter: [e: MouseEvent]
+  mouseLeave: [e: MouseEvent]
+  pointerEnter: [e: PointerEvent]
+  pointerDownCapture: [e: PointerEvent]
+  click: [e: MouseEvent]
+  esc: [info: { top: boolean; event: KeyboardEvent }]
+  visibleChanged: [visible: boolean]
+  prepare: [element: Element]
+  align: []
+}
+
 // ======================== Popup Props ========================
 
 export interface PopupProps {

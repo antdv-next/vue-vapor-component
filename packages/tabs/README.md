@@ -45,8 +45,8 @@
 | 名称              | 参数                                                            | 说明                    |
 | ----------------- | --------------------------------------------------------------- | ----------------------- |
 | change            | `(activeKey: string)`                                           | 激活标签变化            |
-| tab-click         | `(activeKey: string, e: MouseEvent \| KeyboardEvent)`           | 点击标签                |
-| tab-scroll        | `(info: { direction: 'left' \| 'right' \| 'top' \| 'bottom' })` | 标签栏滚动              |
+| tabClick          | `(activeKey: string, e: MouseEvent \| KeyboardEvent)`           | 点击标签                |
+| tabScroll         | `(info: { direction: 'left' \| 'right' \| 'top' \| 'bottom' })` | 标签栏滚动              |
 | update:active-key | `(activeKey: string)`                                           | v-model:active-key 更新 |
 
 ## Slots

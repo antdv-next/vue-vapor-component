@@ -75,3 +75,35 @@ export interface InputNumberSlots {
 export interface StepHandlerSlots {
   default?: () => any
 }
+
+// ========================= InputNumber Emits =========================
+
+export interface InputNumberEmits {
+  'update:value': [value: ValueType | null]
+  input: [text: string]
+  change: [value: ValueType | null]
+  clear: []
+  pressEnter: [e: KeyboardEvent]
+  step: [
+    value: ValueType,
+    info: {
+      offset: ValueType
+      type: 'up' | 'down'
+      emitter: 'handler' | 'keyboard' | 'wheel'
+    },
+  ]
+  mousedown: [e: MouseEvent]
+  click: [e: MouseEvent]
+  mouseup: [e: MouseEvent]
+  mouseleave: [e: MouseEvent]
+  mousemove: [e: MouseEvent]
+  mouseenter: [e: MouseEvent]
+  mouseout: [e: MouseEvent]
+  focus: [e: FocusEvent]
+  blur: [e: FocusEvent]
+  keydown: [e: KeyboardEvent]
+  keyup: [e: KeyboardEvent]
+  compositionstart: [e: CompositionEvent]
+  compositionend: [e: CompositionEvent]
+  beforeinput: [e: InputEvent]
+}

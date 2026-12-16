@@ -58,7 +58,7 @@
   })
 
   const emit = defineEmits<{
-    'display-values-change': [
+    displayValuesChange: [
       values: any[],
       info: { type: string; values: any[] },
     ]
@@ -66,15 +66,15 @@
       searchText: string,
       info: { source: 'typing' | 'effect' | 'submit' | 'blur' },
     ]
-    'search-split': [words: string[]]
+    searchSplit: [words: string[]]
     focus: [event: FocusEvent]
     blur: [event: FocusEvent]
     keydown: [event: KeyboardEvent]
     keyup: [event: KeyboardEvent]
     mousedown: [event: MouseEvent]
     clear: []
-    'popup-visible-change': [open: boolean]
-    'active-value-change': [value: string | null]
+    popupVisibleChange: [open: boolean]
+    activeValueChange: [value: string | null]
   }>()
 
   const multiple = computed(() => isMultiple(props.mode!))
@@ -117,7 +117,7 @@
     props.defaultOpen || false,
     computed(() => (props.open === undefined ? null : props.open)),
     (openVal: boolean) => {
-      emit('popup-visible-change', openVal)
+      emit('popupVisibleChange', openVal)
     },
     (nextOpen: boolean) =>
       props.disabled || emptyListContent.value ? false : nextOpen,
@@ -159,14 +159,14 @@
       return
     let ret = true
     let newSearchText = searchText
-    emit('active-value-change', null)
+    emit('activeValueChange', null)
     const cap = isValidCount(props.maxCount)
       ? props.maxCount! - props.displayValues.length
       : undefined
     const patchLabels = splitByTokenSeparators(searchText, cap)
     if (props.mode !== 'combobox' && patchLabels) {
       newSearchText = ''
-      emit('search-split', patchLabels)
+      emit('searchSplit', patchLabels)
       triggerOpen(false)
       ret = false
     }
@@ -254,7 +254,7 @@
         }
       }
       if (removed) {
-        emit('display-values-change', cloneDisplayValues, {
+        emit('displayValuesChange', cloneDisplayValues, {
           type: 'remove',
           values: [removed],
         })
@@ -276,7 +276,7 @@
 
   const onSelectorRemove = (val: any) => {
     const newValues = props.displayValues.filter((i: any) => i !== val)
-    emit('display-values-change', newValues, { type: 'remove', values: [val] })
+    emit('displayValuesChange', newValues, { type: 'remove', values: [val] })
   }
 
   const onInputBlur = () => {
@@ -358,7 +358,7 @@
   const onClearMouseDown = () => {
     emit('clear')
     containerRef.value?.focus?.()
-    emit('display-values-change', [], {
+    emit('displayValuesChange', [], {
       type: 'clear',
       values: props.displayValues,
     })
@@ -472,7 +472,7 @@
     :popup-style="popupStyle"
     :stretch="popupMatchSelectWidth ? 'minWidth' : undefined"
     :get-popup-container="getPopupContainer || (() => document.body)"
-    @open-change="triggerOpen"
+    @openChange="triggerOpen"
   >
     <template #default="{ trigger: triggerProps, setRef }">
       <SelectInput
@@ -492,14 +492,14 @@
         :search-value="mergedSearchValue"
         :active-value="activeValue"
         @search="onInternalSearch"
-        @search-submit="onInternalSearchSubmit"
-        @input-blur="onInputBlur"
+        @searchSubmit="onInternalSearchSubmit"
+        @inputBlur="onInputBlur"
         @focus="onInternalFocus"
         @blur="onInternalBlur"
-        @clear-mouse-down="onClearMouseDown"
+        @clearMouseDown="onClearMouseDown"
         @keydown="onInternalKeyDown"
         @keyup="onInternalKeyUp"
-        @selector-remove="onSelectorRemove"
+        @selectorRemove="onSelectorRemove"
         @mousedown="onInternalMouseDown"
         :token-with-enter="tokenWithEnter"
         :components="mergedComponents"

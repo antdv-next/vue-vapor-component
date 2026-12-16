@@ -5,11 +5,11 @@
 
   const props = defineProps<OverlayProps>()
   const emit = defineEmits<{
-    'overlay-click': [e: Event]
+    overlayClick: [e: Event]
   }>()
 
   const onOverlayClick = (e: Event) => {
-    emit('overlay-click', e)
+    emit('overlayClick', e)
   }
 </script>
 

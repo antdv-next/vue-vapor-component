@@ -299,7 +299,7 @@
         :expand-action="legacyContext?.treeExpandAction"
         :class-names="context?.classNames?.popup"
         :styles="context?.styles?.popup"
-        @active-change="onActiveChange"
+        @activeChange="onActiveChange"
         @select="onInternalSelect"
         @check="onInternalSelect"
         @expand="onInternalExpand"

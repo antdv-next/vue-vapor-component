@@ -1,7 +1,13 @@
 <script setup vapor lang="ts">
   import type { Ref } from 'vue'
 
-  import type { TreeProps, TreeRef, Key, DataNode } from './interface'
+  import type {
+    TreeProps,
+    TreeRef,
+    Key,
+    DataNode,
+    TreeEmits,
+  } from './interface'
   import type { AllowDrop } from './util'
 
   import { clsx } from '@v-c/util'
@@ -77,33 +83,7 @@
   const slots = useSlots()
   const attrs = useAttrs()
 
-  const emit = defineEmits<{
-    keydown: [e: KeyboardEvent]
-    focus: [e: FocusEvent]
-    blur: [e: FocusEvent]
-    mousedown: [e: MouseEvent]
-    contextmenu: [e: MouseEvent]
-    scroll: [e: Event]
-    click: [e: MouseEvent, node: any]
-    'double-click': [e: MouseEvent, node: any]
-    'active-change': [key: Key | null]
-    expand: [
-      keys: Key[],
-      info: { node: any; expanded: boolean; nativeEvent: MouseEvent },
-    ]
-    check: [checked: any, info: any]
-    select: [keys: Key[], info: any]
-    load: [keys: Key[], info: { event: string; node: any }]
-    'mouse-enter': [info: { event: MouseEvent; node: any }]
-    'mouse-leave': [info: { event: MouseEvent; node: any }]
-    'right-click': [info: { event: MouseEvent; node: any }]
-    'drag-start': [info: { event: DragEvent; node: any }]
-    'drag-enter': [info: { event: DragEvent; node: any; expandedKeys: Key[] }]
-    'drag-over': [info: { event: DragEvent; node: any }]
-    'drag-leave': [info: { event: DragEvent; node: any }]
-    'drag-end': [info: { event: DragEvent; node: any }]
-    drop: [info: any]
-  }>()
+  const emit = defineEmits<TreeEmits>()
 
   const attrsAriaData = computed(() =>
     pickAttrs(attrs, { aria: true, data: true }),
@@ -686,7 +666,7 @@
     if (props.expandAction === 'doubleClick') {
       triggerExpandActionExpand(e, treeNode)
     }
-    emit('double-click', e, treeNode)
+    emit('doubleClick', e, treeNode)
   }
 
   onNodeSelect = (e: MouseEvent, treeNode: any) => {
@@ -793,16 +773,16 @@
   }
 
   onNodeMouseEnter = (e: MouseEvent, node: any) => {
-    emit('mouse-enter', { event: e, node })
+    emit('mouseEnter', { event: e, node })
   }
 
   onNodeMouseLeave = (e: MouseEvent, node: any) => {
-    emit('mouse-leave', { event: e, node })
+    emit('mouseLeave', { event: e, node })
   }
 
   onNodeContextMenu = (e: MouseEvent, node: any) => {
     e.preventDefault()
-    emit('right-click', { event: e, node })
+    emit('rightClick', { event: e, node })
   }
 
   function resetDragState() {
@@ -863,7 +843,7 @@
     setExpandedKeys(newExpandedKeys)
     window.addEventListener('dragend', onWindowDragEnd)
 
-    emit('drag-start', { event, node: convertNodePropsToEventData(nodeProps) })
+    emit('dragStart', { event, node: convertNodePropsToEventData(nodeProps) })
   }
 
   onNodeDragEnter = (event: DragEvent, nodeProps: any) => {
@@ -948,7 +928,7 @@
     dropTargetPos.value = nextDropTargetPos
     dropAllowed.value = nextDropAllowed
 
-    emit('drag-enter', {
+    emit('dragEnter', {
       event,
       node: convertNodePropsToEventData(nodeProps),
       expandedKeys: expandedKeys.value,
@@ -1015,7 +995,7 @@
       dragOverNodeKey.value = nextDragOverNodeKey
     }
 
-    emit('drag-over', { event, node: convertNodePropsToEventData(nodeProps) })
+    emit('dragOver', { event, node: convertNodePropsToEventData(nodeProps) })
   }
 
   onNodeDragLeave = (event: DragEvent, nodeProps: any) => {
@@ -1039,7 +1019,7 @@
       currentMouseOverDroppableNodeKey = null
     }
 
-    emit('drag-leave', { event, node: convertNodePropsToEventData(nodeProps) })
+    emit('dragLeave', { event, node: convertNodePropsToEventData(nodeProps) })
   }
 
   onNodeDragEnd = (
@@ -1051,7 +1031,7 @@
     cleanDragState()
 
     if (nodeProps) {
-      emit('drag-end', { event, node: convertNodePropsToEventData(nodeProps) })
+      emit('dragEnd', { event, node: convertNodePropsToEventData(nodeProps) })
     }
 
     dragNodeProps = null
@@ -1126,7 +1106,7 @@
       })
     }
 
-    emit('active-change', newActiveKey)
+    emit('activeChange', newActiveKey)
   }
 
   function offsetActiveKey(offset: number) {
@@ -1235,9 +1215,9 @@
       @focus="onFocus"
       @blur="onBlur"
       @mousedown="onMouseDown"
-      @active-change="onActiveChange"
-      @list-change-start="onListChangeStart"
-      @list-change-end="onListChangeEnd"
+      @activeChange="onActiveChange"
+      @listChangeStart="onListChangeStart"
+      @listChangeEnd="onListChangeEnd"
       @contextmenu="onContextMenu"
       @scroll="onScroll"
     >

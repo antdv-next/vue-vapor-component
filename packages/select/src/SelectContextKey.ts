@@ -8,7 +8,7 @@ import type {
   OnInternalSelect,
   PopupSemantic,
   SemanticName,
-} from './Select'
+} from './interface'
 
 import { inject, provide, ref } from 'vue'
 

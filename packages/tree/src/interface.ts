@@ -313,3 +313,33 @@ export interface TreeContextProps<
   onNodeDragEnd: NodeDragEventHandler<TreeDataType>
   onNodeDrop: NodeDragEventHandler<TreeDataType>
 }
+
+// ========================= Tree Emits =========================
+
+export interface TreeEmits {
+  keydown: [e: KeyboardEvent]
+  focus: [e: FocusEvent]
+  blur: [e: FocusEvent]
+  mousedown: [e: MouseEvent]
+  contextmenu: [e: MouseEvent]
+  scroll: [e: Event]
+  click: [e: MouseEvent, node: any]
+  doubleClick: [e: MouseEvent, node: any]
+  activeChange: [key: Key | null]
+  expand: [
+    keys: Key[],
+    info: { node: any; expanded: boolean; nativeEvent: MouseEvent },
+  ]
+  check: [checked: any, info: any]
+  select: [keys: Key[], info: any]
+  load: [keys: Key[], info: { event: string; node: any }]
+  mouseEnter: [info: { event: MouseEvent; node: any }]
+  mouseLeave: [info: { event: MouseEvent; node: any }]
+  rightClick: [info: { event: MouseEvent; node: any }]
+  dragStart: [info: { event: DragEvent; node: any }]
+  dragEnter: [info: { event: DragEvent; node: any; expandedKeys: Key[] }]
+  dragOver: [info: { event: DragEvent; node: any }]
+  dragLeave: [info: { event: DragEvent; node: any }]
+  dragEnd: [info: { event: DragEvent; node: any }]
+  drop: [info: any]
+}

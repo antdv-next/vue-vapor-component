@@ -1,5 +1,6 @@
 <script setup vapor lang="ts">
   import type {
+    PortalEmits,
     PortalProps,
     PortalSlots,
     ContainerType,
@@ -22,9 +23,7 @@
     autoDestroy: true,
   })
 
-  const emit = defineEmits<{
-    esc: [info: { top: boolean; event: KeyboardEvent }]
-  }>()
+  const emit = defineEmits<PortalEmits>()
   defineSlots<PortalSlots>()
 
   // ========================= Warning =========================

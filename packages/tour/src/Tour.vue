@@ -8,6 +8,7 @@
     SemanticName,
     ClosableConfig,
     TourSlots,
+    TourEmits,
   } from './interface'
 
   import { clsx } from '@v-c/util'
@@ -42,11 +43,7 @@
   const attrs = useAttrs()
   const slots = defineSlots<TourSlots>()
 
-  const emit = defineEmits<{
-    change: [current: number]
-    close: [current: number]
-    finish: []
-  }>()
+  const emit = defineEmits<TourEmits>()
 
   const triggerRef = shallowRef<TriggerRef>()
   const placeholderRef = useTemplateRef<HTMLDivElement>('placeholder')
@@ -382,7 +379,7 @@
       auto-destroy
       :z-index="zIndex"
       :arrow="!!mergedArrow"
-      @popup-align="onPopupAlign"
+      @popupAlign="onPopupAlign"
     >
       <template #default="{ trigger: triggerProps, setRef }">
         <div

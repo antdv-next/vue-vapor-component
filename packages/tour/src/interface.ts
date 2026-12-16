@@ -156,3 +156,11 @@ export interface TourProps {
   disabledInteraction?: boolean
   keyboard?: boolean
 }
+
+// ========================= Tour Emits =========================
+
+export interface TourEmits {
+  change: [current: number]
+  close: [current: number]
+  finish: []
+}

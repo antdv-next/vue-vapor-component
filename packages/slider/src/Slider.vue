@@ -230,8 +230,8 @@
     }
 
     const finishValue = getTriggerValue(rawValues.value)
-    emit('after-change', finishValue)
-    emit('change-complete', finishValue)
+    emit('afterChange', finishValue)
+    emit('changeComplete', finishValue)
   }
 
   // ============================ Disabled State ============================
@@ -256,7 +256,7 @@
     cloneNextValues.splice(index, 1)
 
     const triggerValue = getTriggerValue(cloneNextValues)
-    emit('before-change', triggerValue)
+    emit('beforeChange', triggerValue)
     triggerChange(cloneNextValues)
 
     const nextFocusIndex = Math.max(0, index - 1)
@@ -358,7 +358,7 @@
     }
 
     const nextValue = getTriggerValue(cloneNextValues)
-    emit('before-change', nextValue)
+    emit('beforeChange', nextValue)
     triggerChange(cloneNextValues)
 
     if (e) {
@@ -366,8 +366,8 @@
       handlesRef.value?.focus?.(focusIndex)
       onStartDrag(e, focusIndex, cloneNextValues)
     } else {
-      emit('after-change', nextValue)
-      emit('change-complete', nextValue)
+      emit('afterChange', nextValue)
+      emit('changeComplete', nextValue)
     }
   }
 
@@ -414,7 +414,7 @@
     const next = offsetValuesFn(rawValues.value, offset, valueIndex)
 
     const currentValue = getTriggerValue(rawValues.value)
-    emit('before-change', currentValue)
+    emit('beforeChange', currentValue)
     triggerChange(next.values)
 
     keyboardValue.value = { value: next.value, index: valueIndex }
@@ -450,7 +450,7 @@
   const onStartMove: OnStartMove = (e, valueIndex) => {
     onStartDrag(e, valueIndex)
     const triggerValue = getTriggerValue(rawValues.value)
-    emit('before-change', triggerValue)
+    emit('beforeChange', triggerValue)
   }
 
   // ============================ Dragging watch ============================
@@ -573,7 +573,7 @@
       :track-style="trackStyle"
       :values="rawValues"
       :start-point="startPoint"
-      @start-move="mergedDraggableTrack ? onStartMove : undefined"
+      @startMove="mergedDraggableTrack ? onStartMove : undefined"
     />
 
     <Steps
@@ -591,12 +591,12 @@
       :handle-style="handleStyle"
       :dragging-index="draggingIndex"
       :dragging-delete="draggingDelete"
-      @start-move="onStartMove"
-      @offset-change="onHandleOffsetChange"
+      @startMove="onStartMove"
+      @offsetChange="onHandleOffsetChange"
       @focus="(e: FocusEvent) => emit('focus', e)"
       @blur="(e: FocusEvent) => emit('blur', e)"
       @delete="effectiveRangeEditable ? onDelete : () => {}"
-      @change-complete="finishChange"
+      @changeComplete="finishChange"
     >
       <template v-if="slots.handleRender" #handleRender="data">
         <slot name="handleRender" v-bind="data" />

@@ -19,8 +19,8 @@
   const slots = useSlots()
   const emit = defineEmits<{
     click: [e: MouseEvent]
-    'mouse-enter': [e: MouseEvent]
-    'mouse-leave': [e: MouseEvent]
+    mouseEnter: [e: MouseEvent]
+    mouseLeave: [e: MouseEvent]
     close: []
   }>()
   const nodeRef = useTemplateRef<HTMLDivElement>('nodeRef')
@@ -88,13 +88,13 @@
   const onInternalMouseEnter = (e: MouseEvent) => {
     hovering.value = true
     if (props.pauseOnHover ?? true) onPause()
-    emit('mouse-enter', e)
+    emit('mouseEnter', e)
   }
 
   const onInternalMouseLeave = (e: MouseEvent) => {
     hovering.value = false
     if ((props.pauseOnHover ?? true) && !props.hovering) onResume()
-    emit('mouse-leave', e)
+    emit('mouseLeave', e)
   }
 
   const onInternalCloseClick = (e: MouseEvent) => {

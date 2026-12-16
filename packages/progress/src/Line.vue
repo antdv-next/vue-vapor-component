@@ -1,7 +1,11 @@
 <script setup vapor lang="ts">
   import type { CSSProperties } from 'vue'
 
-  import type { ProgressProps, StrokeColorType } from './interface'
+  import type {
+    ProgressEmits,
+    ProgressProps,
+    StrokeColorType,
+  } from './interface'
 
   import { getAttrStyleAndClass } from '@v-c/util/dist/props-util'
   import { computed, useAttrs } from 'vue'
@@ -12,7 +16,7 @@
 
   defineOptions({ name: 'Line', inheritAttrs: false })
 
-  const emit = defineEmits<{ click: [e: MouseEvent] }>()
+  const emit = defineEmits<ProgressEmits>()
 
   const props = withDefaults(defineProps<ProgressProps>(), {
     strokeWidth: 1,

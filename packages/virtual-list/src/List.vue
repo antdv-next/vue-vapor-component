@@ -6,6 +6,7 @@
     ExtraRenderInfo,
     GetKey,
     ListProps,
+    VirtualListEmits,
     VirtualListSlots,
   } from './interface'
 
@@ -49,11 +50,7 @@
   })
 
   const attrs = useAttrs()
-  const emit = defineEmits<{
-    scroll: [e: Event]
-    'virtual-scroll': [info: { x: number; y: number }]
-    'visible-change': [renderList: any[], data: any[]]
-  }>()
+  const emit = defineEmits<VirtualListEmits>()
   defineSlots<VirtualListSlots>()
 
   const EMPTY_DATA: any[] = []
@@ -327,7 +324,7 @@
       lastVirtualScrollInfo.value.x !== nextInfo.x ||
       lastVirtualScrollInfo.value.y !== nextInfo.y
     ) {
-      emit('virtual-scroll', nextInfo)
+      emit('virtualScroll', nextInfo)
       lastVirtualScrollInfo.value = nextInfo
     }
   }
@@ -576,7 +573,7 @@
     [start, end, mergedData],
     () => {
       const renderList = mergedData.value.slice(start.value, end.value + 1)
-      emit('visible-change', renderList, mergedData.value)
+      emit('visibleChange', renderList, mergedData.value)
     },
     {
       flush: 'post',
@@ -754,7 +751,7 @@
           :scroll-width="contentScrollWidth"
           :rtl="isRTL"
           :inner-props="innerProps"
-          @inner-resize="collectHeight"
+          @innerResize="collectHeight"
         >
           <template v-for="(item, idx) in visibleItems" :key="getKey(item)">
             <div
@@ -790,8 +787,8 @@
       @scroll="
         (offset: number, horizontal: boolean) => onScrollBar(offset, horizontal)
       "
-      @start-move="onScrollbarStartMove"
-      @stop-move="onScrollbarStopMove"
+      @startMove="onScrollbarStartMove"
+      @stopMove="onScrollbarStopMove"
     />
 
     <ScrollBar
@@ -810,8 +807,8 @@
       @scroll="
         (offset: number, horizontal: boolean) => onScrollBar(offset, horizontal)
       "
-      @start-move="onScrollbarStartMove"
-      @stop-move="onScrollbarStopMove"
+      @startMove="onScrollbarStartMove"
+      @stopMove="onScrollbarStopMove"
     />
   </div>
 </template>

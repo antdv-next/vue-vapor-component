@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { MenuMode } from './interface'
+  import type { MenuMode, MenuEmits } from './interface'
   import type { MenuProps } from './Menu'
 
   import { clsx } from '@v-c/util'
@@ -42,14 +42,7 @@
     overflowedIndicator: '...',
   })
 
-  const emit = defineEmits<{
-    select: [info: any]
-    deselect: [info: any]
-    click: [info: any]
-    'open-change': [keys: string[]]
-    'update:openKeys': [keys: string[]]
-    'update:selectedKeys': [keys: string[]]
-  }>()
+  const emit = defineEmits<MenuEmits>()
 
   // ===================== UUID =====================
   const uuid = useId(props.id ? `vc-menu-uuid-${props.id}` : 'vc-menu-uuid')
@@ -97,7 +90,7 @@
   const triggerOpenKeys = (keys: string[], forceFlush = false) => {
     const doUpdate = () => {
       mergedOpenKeys.value = keys
-      emit('open-change', keys)
+      emit('openChange', keys)
       emit('update:openKeys', keys)
     }
     if (forceFlush) nextTick(doUpdate)

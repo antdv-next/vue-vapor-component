@@ -41,14 +41,14 @@
 
 ## Events
 
-| 名称            | 参数                 | 说明                                           |
-| --------------- | -------------------- | ---------------------------------------------- |
-| change          | `(value: ValueType)` | 值变化（`ValueType`：`number \| number[]`）    |
-| before-change   | `(value: ValueType)` | 值即将变化（开始拖拽 / 点击 / 删除前）         |
-| after-change    | `(value: ValueType)` | 值变化结束（已废弃，建议用 `change-complete`） |
-| change-complete | `(value: ValueType)` | 值变化完成                                     |
-| focus           | `(e: FocusEvent)`    | 聚焦                                           |
-| blur            | `(e: FocusEvent)`    | 失焦                                           |
+| 名称           | 参数                 | 说明                                           |
+| -------------- | -------------------- | ---------------------------------------------- |
+| change         | `(value: ValueType)` | 值变化（`ValueType`：`number \| number[]`）    |
+| beforeChange   | `(value: ValueType)` | 值即将变化（开始拖拽 / 点击 / 删除前）         |
+| afterChange    | `(value: ValueType)` | 值变化结束（已废弃，建议用 `change-complete`） |
+| changeComplete | `(value: ValueType)` | 值变化完成                                     |
+| focus          | `(e: FocusEvent)`    | 聚焦                                           |
+| blur           | `(e: FocusEvent)`    | 失焦                                           |
 
 ## Slots
 

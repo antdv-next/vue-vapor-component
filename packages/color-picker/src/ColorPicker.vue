@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { ColorPickerProps } from './interface'
+  import type { ColorPickerProps, ColorPickerEmits } from './interface'
 
   import { clsx } from '@v-c/util'
   import { computed, toRef, useAttrs } from 'vue'
@@ -24,17 +24,7 @@
     disabled: false,
   })
 
-  const emit = defineEmits<{
-    change: [
-      value: Color | string,
-      info?: { type?: 'hue' | 'alpha'; value?: number },
-    ]
-    'change-complete': [
-      value: Color | string,
-      info?: { type?: 'hue' | 'alpha'; value?: number },
-    ]
-    'update:value': [value: Color | string]
-  }>()
+  const emit = defineEmits<ColorPickerEmits>()
 
   const attrs = useAttrs()
 
@@ -77,7 +67,7 @@
     nextColor: Color,
     info?: { type?: 'hue' | 'alpha'; value?: number },
   ) => {
-    emit('change-complete', formatOutput(nextColor), info)
+    emit('changeComplete', formatOutput(nextColor), info)
   }
 
   const onHueChangeComplete = (hue: number) => {
@@ -152,7 +142,7 @@
       :color="colorValue"
       :disabled="disabled"
       @change="handleChange"
-      @change-complete="onPickerChangeComplete"
+      @changeComplete="onPickerChangeComplete"
     />
     <div :class="sliderContainerCls">
       <div :class="sliderGroupCls">
@@ -166,7 +156,7 @@
           :max="359"
           :value="colorValue.getHue()"
           @change="onHueChange"
-          @change-complete="onHueChangeComplete"
+          @changeComplete="onHueChangeComplete"
         />
         <template v-if="!disabledAlpha">
           <Slider
@@ -179,7 +169,7 @@
             :max="100"
             :value="colorValue.a * 100"
             @change="onAlphaChange"
-            @change-complete="onAlphaChangeComplete"
+            @changeComplete="onAlphaChangeComplete"
           />
         </template>
       </div>

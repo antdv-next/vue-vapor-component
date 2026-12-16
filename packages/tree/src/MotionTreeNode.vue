@@ -26,8 +26,8 @@
   >()
 
   const emit = defineEmits<{
-    'motion-start': []
-    'motion-end': []
+    motionStart: []
+    motionEnd: []
   }>()
 
   const context = useTreeContext()
@@ -46,13 +46,13 @@
   const triggerMotionEnd = () => {
     if (props.motionNodes && !triggerMotionEndRef.value) {
       triggerMotionEndRef.value = true
-      emit('motion-end')
+      emit('motionEnd')
     }
   }
 
   const triggerMotionStart = () => {
     if (props.motionNodes) {
-      emit('motion-start')
+      emit('motionStart')
     }
   }
 

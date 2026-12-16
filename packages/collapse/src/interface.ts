@@ -76,3 +76,9 @@ export interface CollapsePanelSlots {
 }
 
 export type { Key }
+
+// ========================= Collapse Emits =========================
+
+export interface CollapseEmits {
+  change: [key: Key[]]
+}

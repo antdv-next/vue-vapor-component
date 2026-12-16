@@ -26,7 +26,7 @@
 
   const emit = defineEmits<{
     change: [color: Color]
-    'change-complete': [color: Color]
+    changeComplete: [color: Color]
   }>()
 
   const pickerRef = useTemplateRef<HTMLDivElement>('picker')
@@ -52,8 +52,7 @@
     calculate: () =>
       color ? calcOffset(color) : ({ x: 0, y: 0 } as TransformOffset),
     onDragChange,
-    onDragChangeComplete: () =>
-      emit('change-complete', colorRef.value as Color),
+    onDragChangeComplete: () => emit('changeComplete', colorRef.value as Color),
     disabledDrag: disabled,
   })
 

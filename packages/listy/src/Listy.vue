@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { ListyRef, ListyScrollToConfig } from './interface'
+  import type { ListyRef, ListyScrollToConfig, ListyEmits } from './interface'
   import type { ListyProps, ListySlots } from './interface'
 
   import { computed, ref } from 'vue'
@@ -16,9 +16,7 @@
   defineSlots<ListySlots>()
 
   const data = computed(() => props.items || [])
-  const emit = defineEmits<{
-    scroll: [e: Event]
-  }>()
+  const emit = defineEmits<ListyEmits>()
 
   const listRef = ref<{ scrollTo: ListyRef['scrollTo'] }>()
 

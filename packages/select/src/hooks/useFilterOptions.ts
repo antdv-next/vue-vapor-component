@@ -1,7 +1,7 @@
 import type { VueNode } from '@v-c/util/dist/type'
 import type { Ref } from 'vue'
 
-import type { DefaultOptionType, FieldNames, FilterFunc } from '../Select'
+import type { DefaultOptionType, FieldNames, FilterFunc } from '../interface'
 
 import { computed } from 'vue'
 

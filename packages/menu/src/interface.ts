@@ -132,3 +132,14 @@ export type PopupRender = (
 ) => VueNode
 
 export type SemanticName = 'list' | 'listTitle'
+
+// ========================= Menu Emits =========================
+
+export interface MenuEmits {
+  select: [info: any]
+  deselect: [info: any]
+  click: [info: any]
+  openChange: [keys: string[]]
+  'update:openKeys': [keys: string[]]
+  'update:selectedKeys': [keys: string[]]
+}

@@ -34,3 +34,10 @@ export interface CheckboxProps extends Omit<
   onChange?: (e: CheckboxChangeEvent) => void
   'onUpdate:checked'?: (value: boolean) => void
 }
+
+// ========================= Checkbox Emits =========================
+
+export interface CheckboxEmits {
+  change: [e: CheckboxChangeEvent]
+  'update:checked': [checked: boolean]
+}

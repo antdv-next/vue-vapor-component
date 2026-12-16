@@ -1,6 +1,6 @@
 import type { InjectionKey, ShallowRef } from 'vue'
 
-import type { IDialogPropTypes } from './IDialogPropTypes.ts'
+import type { IDialogPropTypes } from './interface'
 
 import { inject, provide, shallowRef } from 'vue'
 

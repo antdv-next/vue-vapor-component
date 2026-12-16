@@ -23,6 +23,7 @@ export type {
   Components,
   PopupRender,
   SemanticName,
+  MenuEmits,
 } from './interface'
 export type { MenuProps } from './Menu'
 export type { MenuItemProps } from './MenuItemProps'

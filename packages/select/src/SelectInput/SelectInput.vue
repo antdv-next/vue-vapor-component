@@ -45,15 +45,15 @@
 
   const emit = defineEmits<{
     search: [searchText: string, fromTyping: boolean, isCompositing: boolean]
-    'search-submit': [searchText: string]
-    'input-blur': []
+    searchSubmit: [searchText: string]
+    inputBlur: []
     focus: [event: FocusEvent]
     blur: [event: FocusEvent]
     keydown: [event: KeyboardEvent]
     keyup: [event: KeyboardEvent]
     mousedown: [event: MouseEvent]
-    'clear-mouse-down': [event: MouseEvent]
-    'selector-remove': [value: DisplayValueType]
+    clearMouseDown: [event: MouseEvent]
+    selectorRemove: [value: DisplayValueType]
   }>()
 
   const attrs = useAttrs()
@@ -80,10 +80,10 @@
       emit('search', searchText, fromTyping, isCompositing)
     },
     onSearchSubmit: (searchText: string) => {
-      emit('search-submit', searchText)
+      emit('searchSubmit', searchText)
     },
     onInputBlur: () => {
-      emit('input-blur')
+      emit('inputBlur')
     },
     onFocus: (event: FocusEvent) => {
       emit('focus', event)
@@ -101,10 +101,10 @@
       emit('mousedown', event)
     },
     onClearMouseDown: (event: MouseEvent) => {
-      emit('clear-mouse-down', event)
+      emit('clearMouseDown', event)
     },
     onSelectorRemove: (value: DisplayValueType) => {
-      emit('selector-remove', value)
+      emit('selectorRemove', value)
     },
   }
 

@@ -22,8 +22,8 @@
   const props = defineProps<TabNavListProps>()
 
   const emit = defineEmits<{
-    'tab-click': [key: string, e: MouseEvent | KeyboardEvent]
-    'tab-scroll': [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
+    tabClick: [key: string, e: MouseEvent | KeyboardEvent]
+    tabScroll: [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
     edit: [
       type: 'add' | 'remove',
       info: { key?: string; event: MouseEvent | KeyboardEvent },
@@ -56,7 +56,7 @@
     transformLeft,
     (next, prev) => {
       if (tabPositionTopOrBottom.value) {
-        emit('tab-scroll', {
+        emit('tabScroll', {
           direction: next > (prev || 0) ? 'left' : 'right',
         })
       }
@@ -68,7 +68,7 @@
     transformTop,
     (next, prev) => {
       if (!tabPositionTopOrBottom.value) {
-        emit('tab-scroll', {
+        emit('tabScroll', {
           direction: next > (prev || 0) ? 'top' : 'bottom',
         })
       }
@@ -437,7 +437,7 @@
       case 'Enter':
       case 'Space': {
         e.preventDefault()
-        emit('tab-click', focusKey.value ?? props.activeKey, e)
+        emit('tabClick', focusKey.value ?? props.activeKey, e)
         break
       }
       case 'Backspace':
@@ -462,7 +462,7 @@
   const navListClass = computed(() => `${prefixCls.value}-nav-list`)
 
   function onItemClick(key: string, e: MouseEvent | KeyboardEvent) {
-    emit('tab-click', key, e)
+    emit('tabClick', key, e)
   }
 
   function getEnabledKeys(list: Tab[]) {
@@ -682,7 +682,7 @@
                   @blur="onItemBlur"
                   @mousedown="e => handleMouseDown(tab.key, e)"
                   @mouseup="isMouse = false"
-                  @remove-tab="(key, e) => handleRemoveTab(key, e)"
+                  @removeTab="(key, e) => handleRemoveTab(key, e)"
                 />
               </template>
 
@@ -739,7 +739,7 @@
         :locale="locale"
         :get-popup-container="getPopupContainer"
         :popup-class-name="popupClassName"
-        @tab-click="onItemClick"
+        @tabClick="onItemClick"
       />
 
       <ExtraContent

@@ -50,9 +50,9 @@
     focus: [e: FocusEvent]
     blur: [e: FocusEvent]
     mousedown: [e: MouseEvent]
-    'active-change': [key: Key | null]
-    'list-change-start': []
-    'list-change-end': []
+    activeChange: [key: Key | null]
+    listChangeStart: []
+    listChangeEnd: []
     contextmenu: [e: MouseEvent]
     scroll: [e: Event]
   }>()
@@ -94,7 +94,7 @@
     transitionData.value = latestData
     transitionRange.value = []
     motionType.value = null
-    emit('list-change-end')
+    emit('listChangeEnd')
   }
 
   watch(
@@ -210,7 +210,7 @@
           !!activeItem && getKey(treeNode.key, treeNode.pos) === activeItem.key
         "
         :tree-id="treeId"
-        @mousemove="() => emit('active-change', null)"
+        @mousemove="() => emit('activeChange', null)"
       >
         <template
           #dropIndicatorRender="{

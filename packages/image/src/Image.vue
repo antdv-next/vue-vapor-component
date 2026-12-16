@@ -4,6 +4,7 @@
 
   import type {
     CoverConfig,
+    ImageEmits,
     ImageElementProps,
     ImageProps,
     PreviewConfig,
@@ -34,11 +35,7 @@
   const attrs = useAttrs()
   const slots = useSlots()
 
-  const emit = defineEmits<{
-    click: [e: MouseEvent]
-    error: [e: Event]
-    keydown: [e: KeyboardEvent]
-  }>()
+  const emit = defineEmits<ImageEmits>()
 
   const groupContext = usePreviewGroupContext()
 

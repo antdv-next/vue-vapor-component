@@ -15,6 +15,7 @@ export type {
   RGB,
   RGBA,
   TransformOffset,
+  ColorPickerEmits,
 } from './interface'
 
 type ColorPickerType = typeof ColorPicker & {

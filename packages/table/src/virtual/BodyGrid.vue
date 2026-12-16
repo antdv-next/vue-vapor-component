@@ -262,7 +262,7 @@
     :component="wrapperComponent"
     :scroll-width="tableContext.scrollX as number"
     :direction="tableContext.direction"
-    @virtual-scroll="
+    @virtualScroll="
       ({ x }: { x: number }) => {
         onScroll({
           currentTarget: exposed.nativeElement,

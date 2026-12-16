@@ -10,12 +10,12 @@
   const emit = defineEmits<{
     close: []
     active: [offset: number]
-    'flip-y': []
-    'flip-x': []
-    'rotate-left': []
-    'rotate-right': []
-    'zoom-out': []
-    'zoom-in': []
+    flipY: []
+    flipX: []
+    rotateLeft: []
+    rotateRight: []
+    zoomOut: []
+    zoomIn: []
     reset: []
   }>()
   const footerCls = computed(() =>
@@ -29,12 +29,12 @@
   const renderResult = computed(() => ({
     actions: {
       onActive: (offset: number) => emit('active', offset),
-      onFlipY: () => emit('flip-y'),
-      onFlipX: () => emit('flip-x'),
-      onRotateLeft: () => emit('rotate-left'),
-      onRotateRight: () => emit('rotate-right'),
-      onZoomOut: () => emit('zoom-out'),
-      onZoomIn: () => emit('zoom-in'),
+      onFlipY: () => emit('flipY'),
+      onFlipX: () => emit('flipX'),
+      onRotateLeft: () => emit('rotateLeft'),
+      onRotateRight: () => emit('rotateRight'),
+      onZoomOut: () => emit('zoomOut'),
+      onZoomIn: () => emit('zoomIn'),
       onReset: () => emit('reset'),
       onClose: () => emit('close'),
     } satisfies Actions,

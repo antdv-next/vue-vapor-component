@@ -23,7 +23,7 @@
     },
   )
   const emit = defineEmits<{
-    'start-move': [e: MouseEvent | TouchEvent, valueIndex: number]
+    startMove: [e: MouseEvent | TouchEvent, valueIndex: number]
   }>()
 
   const sliderContext = useInjectSlider()
@@ -81,7 +81,7 @@
   function onInternalStartMove(e: MouseEvent | TouchEvent) {
     const ctx = sliderContext.value
     if (!ctx.disabled) {
-      emit('start-move', e, -1)
+      emit('startMove', e, -1)
     }
   }
 </script>

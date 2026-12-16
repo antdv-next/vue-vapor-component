@@ -17,7 +17,7 @@
   })
 
   const emit = defineEmits<{
-    'tab-click': [key: string, e: MouseEvent | KeyboardEvent]
+    tabClick: [key: string, e: MouseEvent | KeyboardEvent]
   }>()
 
   const open = ref(false)
@@ -37,7 +37,7 @@
   }
 
   function onMenuClick(info: any) {
-    emit('tab-click', info.key, info.domEvent)
+    emit('tabClick', info.key, info.domEvent)
     open.value = false
   }
 
@@ -104,7 +104,7 @@
       case KeyCode.SPACE:
       case KeyCode.ENTER:
         if (selectedKey.value !== null) {
-          emit('tab-click', selectedKey.value, e)
+          emit('tabClick', selectedKey.value, e)
         }
         break
     }
@@ -135,7 +135,7 @@
       :mouse-enter-delay="0.1"
       :mouse-leave-delay="0.1"
       :get-popup-container="getPopupContainer"
-      @visible-change="open = $event"
+      @visibleChange="open = $event"
     >
       <button
         :id="`${id}-more`"

@@ -16,8 +16,8 @@
   const props = defineProps<PanelProps>()
   const emit = defineEmits<{
     close: []
-    'mouse-down': [e: MouseEvent]
-    'mouse-up': [e: MouseEvent]
+    mouseDown: [e: MouseEvent]
+    mouseUp: [e: MouseEvent]
   }>()
   const { setPanel } = useGetRefContext()
   const internalRef = shallowRef<HTMLDivElement>()
@@ -86,8 +86,8 @@
     ref="mergeRefFun"
     :style="{ ...style, ...contentStyle }"
     :class="[prefixCls, className]"
-    @mousedown="(e: MouseEvent) => emit('mouse-down', e)"
-    @mouseup="(e: MouseEvent) => emit('mouse-up', e)"
+    @mousedown="(e: MouseEvent) => emit('mouseDown', e)"
+    @mouseup="(e: MouseEvent) => emit('mouseUp', e)"
     tabindex="-1"
   >
     <slot name="modalRender">

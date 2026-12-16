@@ -67,7 +67,7 @@
     :components="configRef.components"
     :class-name="configRef.className"
     :style="configRef.style"
-    @all-removed="configRef.onAllRemoved"
+    @allRemoved="configRef.onAllRemoved"
     :stack="configRef.stack"
   />
 </template>

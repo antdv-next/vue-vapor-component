@@ -333,7 +333,7 @@
         :disabled="disabled"
         @select="(path, leaf) => onPathSelect(path as SingleValueType, leaf)"
         @active="onPathOpen"
-        @toggle-open="(open: boolean) => toggleOpen?.(open)"
+        @toggleOpen="(open: boolean) => toggleOpen?.(open)"
       />
     </template>
   </div>

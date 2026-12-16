@@ -17,6 +17,7 @@ export type {
   ScrollTarget,
   ScrollTo,
   VirtualListSlots,
+  VirtualListEmits,
 } from './interface'
 
 export default VirtualList

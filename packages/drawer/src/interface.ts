@@ -78,3 +78,16 @@ export interface DrawerSlots {
   default?: () => any
   drawerRender?: () => any
 }
+
+// ========================= Drawer Emits =========================
+
+export interface DrawerEmits {
+  close: [e?: MouseEvent | KeyboardEvent]
+  afterOpenChange: [open: boolean]
+  mouseenter: [e: MouseEvent]
+  mouseover: [e: MouseEvent]
+  mouseleave: [e: MouseEvent]
+  click: [e: MouseEvent]
+  keydown: [e: KeyboardEvent]
+  keyup: [e: KeyboardEvent]
+}

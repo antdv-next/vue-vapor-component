@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { PortalProps } from '@vapor-component/portal'
 
-  import type { DrawerProps, DrawerSlots } from './interface'
+  import type { DrawerProps, DrawerSlots, DrawerEmits } from './interface'
 
   import canUseDom from '@v-c/util/dist/Dom/canUseDom'
   import { omit } from '@v-c/util/dist/utils/omit'
@@ -24,16 +24,7 @@
     destroyOnHidden: false,
     focusTriggerAfterClose: true,
   })
-  const emit = defineEmits<{
-    close: [e?: MouseEvent | KeyboardEvent]
-    afterOpenChange: [open: boolean]
-    mouseenter: [e: MouseEvent]
-    mouseover: [e: MouseEvent]
-    mouseleave: [e: MouseEvent]
-    click: [e: MouseEvent]
-    keydown: [e: KeyboardEvent]
-    keyup: [e: KeyboardEvent]
-  }>()
+  const emit = defineEmits<DrawerEmits>()
   const attrs = useAttrs()
 
   const mergedOpen = shallowRef<boolean>(!!props.open)
@@ -166,7 +157,7 @@
         @keydown="e => emit('keydown', e)"
         @keyup="e => emit('keyup', e)"
         @close="e => emit('close', e)"
-        @after-open-change="internalAfterOpenChange"
+        @afterOpenChange="internalAfterOpenChange"
         :mask="mask !== false"
         :maskClosable="maskClosable !== false"
         :placement="placement ?? 'right'"

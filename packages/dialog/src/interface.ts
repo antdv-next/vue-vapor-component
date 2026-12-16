@@ -80,3 +80,11 @@ export interface DialogSlots {
   closeIcon?: () => any
   modalRender?: () => any
 }
+
+// ========================= Dialog Emits =========================
+
+export interface DialogEmits {
+  close: [e?: any]
+  afterClose: []
+  afterOpenChange: [open: boolean]
+}

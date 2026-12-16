@@ -4,6 +4,7 @@
     SlickProps,
     SlickRef,
     SlickSlots,
+    SlickEmits,
   } from './interface'
 
   import { computed, onBeforeUnmount, onMounted, shallowRef } from 'vue'
@@ -16,14 +17,7 @@
   defineSlots<SlickSlots>()
 
   const props = defineProps<SlickProps>()
-  const emit = defineEmits<{
-    edge: [direction: string]
-    init: []
-    lazyLoad: [slidesToLoad: number[]]
-    lazyLoadError: []
-    reInit: []
-    swipe: [direction: string]
-  }>()
+  const emit = defineEmits<SlickEmits>()
   const breakpoint = shallowRef<number | null>(null)
   const innerSliderRef = shallowRef<InnerSliderRef | null>(null)
   const responsiveMediaHandlers: Array<{

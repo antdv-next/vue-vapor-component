@@ -1,3 +1,5 @@
+import type { Color } from './color'
+
 export interface HSB {
   h: number | string
   s: number | string
@@ -85,4 +87,18 @@ export interface GradientProps {
   direction?: string
   type?: HsbaColorType
   prefixCls?: string
+}
+
+// ========================= ColorPicker Emits =========================
+
+export interface ColorPickerEmits {
+  change: [
+    value: Color | string,
+    info?: { type?: 'hue' | 'alpha'; value?: number },
+  ]
+  changeComplete: [
+    value: Color | string,
+    info?: { type?: 'hue' | 'alpha'; value?: number },
+  ]
+  'update:value': [value: Color | string]
 }

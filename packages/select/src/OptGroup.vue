@@ -1,5 +1,5 @@
 <script setup vapor lang="ts">
-  import type { OptGroupSlots } from './Select'
+  import type { OptGroupSlots } from './interface'
 
   defineOptions({ name: 'SelectOptGroup' })
   defineSlots<OptGroupSlots>()

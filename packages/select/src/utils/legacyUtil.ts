@@ -1,4 +1,4 @@
-import type { BaseOptionType, DefaultOptionType } from '../Select'
+import type { BaseOptionType, DefaultOptionType } from '../interface'
 
 export function convertChildrenToData<
   OptionType extends BaseOptionType = DefaultOptionType,

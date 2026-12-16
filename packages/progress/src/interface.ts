@@ -29,3 +29,9 @@ export type StrokeColorType = BaseStrokeColorType | BaseStrokeColorType[]
 export type GapPositionType = 'top' | 'right' | 'bottom' | 'left'
 
 export type StrokeLinecapType = 'round' | 'butt' | 'square'
+
+// ========================= Emits =========================
+
+export interface ProgressEmits {
+  click: [e: MouseEvent]
+}

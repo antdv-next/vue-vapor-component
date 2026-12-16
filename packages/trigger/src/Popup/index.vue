@@ -2,7 +2,7 @@
   import type { CSSMotionProps } from '@v-c/util/dist/utils/transition'
   import type { CSSProperties } from 'vue'
 
-  import type { PopupProps } from '../interface'
+  import type { PopupEmits, PopupProps } from '../interface'
 
   import { clsx } from '@v-c/util'
   import { getTransitionProps } from '@v-c/util/dist/utils/transition'
@@ -20,17 +20,7 @@
   const props = withDefaults(defineProps<PopupProps>(), {
     autoDestroy: true,
   })
-  const emits = defineEmits<{
-    'mouse-enter': [e: MouseEvent]
-    'mouse-leave': [e: MouseEvent]
-    'pointer-enter': [e: PointerEvent]
-    'pointer-down-capture': [e: PointerEvent]
-    click: [e: MouseEvent]
-    esc: [info: { top: boolean; event: KeyboardEvent }]
-    'visible-changed': [visible: boolean]
-    prepare: [element: Element]
-    align: []
-  }>()
+  const emits = defineEmits<PopupEmits>()
 
   const focusBoundary = useFocusBoundary()
   const isMobile = computed(() => !!props.mobile)

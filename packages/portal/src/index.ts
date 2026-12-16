@@ -6,6 +6,7 @@ export type {
   GetContainer,
   PortalProps,
   PortalSlots,
+  PortalEmits,
 } from './interface'
 
 export default Portal

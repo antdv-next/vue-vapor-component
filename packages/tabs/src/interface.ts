@@ -215,3 +215,12 @@ export interface TabsProps {
   classNames?: Partial<Record<SemanticName, string>>
   styles?: Partial<Record<SemanticName, CSSProperties>>
 }
+
+// ========================= Tabs Emits =========================
+
+export interface TabsEmits {
+  change: [activeKey: string]
+  tabClick: [activeKey: string, e: MouseEvent | KeyboardEvent]
+  tabScroll: [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
+  'update:active-key': [activeKey: string]
+}

@@ -115,3 +115,18 @@ export interface DropdownMenuProps {
   options: DataDrivenOptionProps[]
   opened: boolean
 }
+
+// ========================= Mentions Emits =========================
+
+export interface MentionsEmits {
+  change: [value: string]
+  select: [option: any, prefix: string]
+  search: [text: string, prefix: string]
+  focus: [e: FocusEvent]
+  blur: [e: FocusEvent]
+  keydown: [e: KeyboardEvent]
+  keyup: [e: KeyboardEvent]
+  pressEnter: [e: KeyboardEvent]
+  popupScroll: [e: UIEvent]
+  clear: [e: MouseEvent]
+}

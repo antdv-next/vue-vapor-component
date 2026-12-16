@@ -1,7 +1,12 @@
 <script setup vapor lang="ts">
   import type { Ref } from 'vue'
 
-  import type { CollapseProps, CollapseSlots, Key } from './interface'
+  import type {
+    CollapseProps,
+    CollapseSlots,
+    Key,
+    CollapseEmits,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -19,9 +24,7 @@
   const props = withDefaults(defineProps<CollapseProps>(), {
     prefixCls: 'vc-collapse',
   })
-  const emit = defineEmits<{
-    change: [key: Key[]]
-  }>()
+  const emit = defineEmits<CollapseEmits>()
 
   const attrs = useAttrs()
   const refWrapper = ref<HTMLDivElement>()
@@ -119,7 +122,7 @@
       v-for="p in panels"
       :key="p.panelKey"
       v-bind="p.bind"
-      @item-click="onItemClick"
+      @itemClick="onItemClick"
     >
       <template #expandIcon="ctxProps">
         <slot name="expandIcon" v-bind="ctxProps" />

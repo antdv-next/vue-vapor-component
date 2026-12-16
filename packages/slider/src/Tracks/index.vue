@@ -23,7 +23,7 @@
     },
   )
   const emit = defineEmits<{
-    'start-move': [e: MouseEvent | TouchEvent, valueIndex: number]
+    startMove: [e: MouseEvent | TouchEvent, valueIndex: number]
   }>()
 
   const sliderContext = useInjectSlider()
@@ -69,7 +69,7 @@
 
   function onTrackStartMove(e: MouseEvent | TouchEvent, valueIndex: number) {
     if (!hasDisabledHandle.value) {
-      emit('start-move', e, valueIndex)
+      emit('startMove', e, valueIndex)
     }
   }
 </script>
@@ -95,7 +95,7 @@
           ...getIndex(trackStyle, index),
           ...sliderContext.styles?.track,
         }"
-        @start-move="onTrackStartMove"
+        @startMove="onTrackStartMove"
       />
     </template>
   </template>

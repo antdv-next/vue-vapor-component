@@ -12,7 +12,7 @@ import type {
   RenderedCell,
 } from './interface'
 import type { VirtualTableProps } from './interface'
-import type { TableProps } from './interface'
+import type { TableEmits, TableProps } from './interface'
 
 import Column from './Column.vue'
 import ColumnGroup from './ColumnGroup.vue'
@@ -46,6 +46,7 @@ export {
   Summary,
   SummaryCell,
   SummaryRow,
+  type TableEmits,
   type TableProps,
   VirtualTable,
   type VirtualTableProps,

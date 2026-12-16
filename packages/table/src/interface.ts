@@ -371,3 +371,10 @@ export interface TableProps<RecordType = DefaultRecordType> extends Omit<
 
 export type VirtualTableProps<RecordType = DefaultRecordType> =
   TableProps<RecordType>
+
+// ========================= Emits =========================
+
+export interface TableEmits {
+  scroll: [event: Event]
+  'update:expandedRowKeys': [keys: any[]]
+}

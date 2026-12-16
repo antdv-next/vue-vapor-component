@@ -10,6 +10,7 @@ export type {
   SearchConfig,
   SingleValueType,
   ShowCheckedStrategy,
+  CascaderEmits,
 } from './interface'
 export type { CascaderProps } from './Cascader'
 

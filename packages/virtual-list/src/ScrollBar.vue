@@ -36,8 +36,8 @@
 
   const emit = defineEmits<{
     scroll: [scrollOffset: number, horizontal: boolean]
-    'start-move': []
-    'stop-move': []
+    startMove: []
+    stopMove: []
   }>()
 
   const dragging = ref(false)
@@ -244,7 +244,7 @@
     pageXY.value = getPageXY(e, props.horizontal)
     startTop.value = stateRef.value.top
 
-    emit('start-move')
+    emit('startMove')
     e.stopPropagation()
     e.preventDefault()
   }
@@ -314,7 +314,7 @@
 
       const onMouseUp = () => {
         dragging.value = false
-        emit('stop-move')
+        emit('stopMove')
       }
 
       window.addEventListener('mousemove', onMouseMove, {

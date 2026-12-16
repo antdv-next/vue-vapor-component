@@ -11,6 +11,7 @@ export type {
   ItemType,
   Key,
   SemanticName,
+  CollapseEmits,
 } from './interface'
 
 export { Panel }

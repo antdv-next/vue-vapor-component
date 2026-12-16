@@ -1,5 +1,10 @@
 <script setup vapor lang="ts">
-  import type { MentionsRef, MentionsProps, MentionsSlots } from './interface'
+  import type {
+    MentionsRef,
+    MentionsProps,
+    MentionsSlots,
+    MentionsEmits,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import { getAttrStyleAndClass } from '@v-c/util/dist/props-util'
@@ -15,18 +20,7 @@
     prefixCls: 'vc-mentions',
   })
 
-  const emit = defineEmits<{
-    change: [value: string]
-    select: [option: any, prefix: string]
-    search: [text: string, prefix: string]
-    focus: [e: FocusEvent]
-    blur: [e: FocusEvent]
-    keydown: [e: KeyboardEvent]
-    keyup: [e: KeyboardEvent]
-    'press-enter': [e: KeyboardEvent]
-    'popup-scroll': [e: UIEvent]
-    clear: [e: MouseEvent]
-  }>()
+  const emit = defineEmits<MentionsEmits>()
 
   const attrs = useAttrs()
   const { className, style } = getAttrStyleAndClass(attrs)
@@ -133,8 +127,8 @@
       @blur="(e: FocusEvent) => emit('blur', e)"
       @keydown="(e: KeyboardEvent) => emit('keydown', e)"
       @keyup="(e: KeyboardEvent) => emit('keyup', e)"
-      @press-enter="(e: KeyboardEvent) => emit('press-enter', e)"
-      @popup-scroll="(e: UIEvent) => emit('popup-scroll', e)"
+      @pressEnter="(e: KeyboardEvent) => emit('pressEnter', e)"
+      @popupScroll="(e: UIEvent) => emit('popupScroll', e)"
     >
       <template #popupRender="scope">
         <slot name="popupRender" v-bind="scope" />

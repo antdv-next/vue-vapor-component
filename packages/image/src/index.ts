@@ -17,6 +17,8 @@ export type {
   PreviewSemanticName,
   SemanticName,
   ToolbarRenderInfoType,
+  ImageEmits,
+  PreviewGroupEmits,
 } from './interface'
 export type { TransformType, TransformAction } from './hooks/useImageTransform'
 

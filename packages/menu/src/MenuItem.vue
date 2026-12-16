@@ -22,8 +22,8 @@
     click: [info: any]
     keydown: [e: KeyboardEvent]
     focus: [e: FocusEvent]
-    'mouse-enter': [info: { key: string; domEvent: MouseEvent }]
-    'mouse-leave': [info: { key: string; domEvent: MouseEvent }]
+    mouseEnter: [info: { key: string; domEvent: MouseEvent }]
+    mouseLeave: [info: { key: string; domEvent: MouseEvent }]
   }>()
 
   const eventKey = computed(() => props.eventKey || '')
@@ -74,8 +74,8 @@
   const ret = useActive(
     eventKey,
     mergedDisabled,
-    (info: { key: string; domEvent: MouseEvent }) => emit('mouse-enter', info),
-    (info: { key: string; domEvent: MouseEvent }) => emit('mouse-leave', info),
+    (info: { key: string; domEvent: MouseEvent }) => emit('mouseEnter', info),
+    (info: { key: string; domEvent: MouseEvent }) => emit('mouseLeave', info),
   )
   const active = ret.active
 

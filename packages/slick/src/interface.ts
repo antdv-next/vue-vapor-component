@@ -150,3 +150,14 @@ export interface TrackProps {
   useCSS?: boolean
   nodeRef?: Ref<HTMLDivElement | null>
 }
+
+// ========================= Slick Emits =========================
+
+export interface SlickEmits {
+  edge: [direction: string]
+  init: []
+  lazyLoad: [slidesToLoad: number[]]
+  lazyLoadError: []
+  reInit: []
+  swipe: [direction: string]
+}

@@ -26,12 +26,12 @@
     },
   )
   const emit = defineEmits<{
-    'start-move': [e: MouseEvent | TouchEvent, valueIndex: number]
-    'offset-change': [offset: number | 'min' | 'max', valueIndex: number]
+    startMove: [e: MouseEvent | TouchEvent, valueIndex: number]
+    offsetChange: [offset: number | 'min' | 'max', valueIndex: number]
     delete: [index: number]
     focus: [e: FocusEvent]
     blur: [e: FocusEvent]
-    'change-complete': []
+    changeComplete: []
   }>()
 
   const slots = useSlots()
@@ -85,18 +85,18 @@
       :dragging="draggingIndex === index"
       :dragging-delete="draggingIndex === index && draggingDelete"
       :style="getIndex(handleStyle, index)"
-      @start-move="
-        (e: MouseEvent | TouchEvent, vi: number) => emit('start-move', e, vi)
+      @startMove="
+        (e: MouseEvent | TouchEvent, vi: number) => emit('startMove', e, vi)
       "
-      @offset-change="
+      @offsetChange="
         (offset: number | 'min' | 'max', vi: number) =>
-          emit('offset-change', offset, vi)
+          emit('offsetChange', offset, vi)
       "
       @delete="(i: number) => emit('delete', i)"
       @focus="(e: FocusEvent) => onHandleFocus(e, index)"
       @blur="(e: FocusEvent) => emit('blur', e)"
       @mouseenter="(_e: MouseEvent) => onHandleMouseEnter(_e, index)"
-      @change-complete="() => emit('change-complete')"
+      @changeComplete="() => emit('changeComplete')"
     >
       <template v-if="slots.handleRender" #handleRender="data">
         <slot name="handleRender" v-bind="data" />
@@ -111,16 +111,16 @@
     :value-index="null"
     :dragging="draggingIndex !== -1"
     :dragging-delete="draggingDelete"
-    @start-move="
-      (e: MouseEvent | TouchEvent, vi: number) => emit('start-move', e, vi)
+    @startMove="
+      (e: MouseEvent | TouchEvent, vi: number) => emit('startMove', e, vi)
     "
-    @offset-change="
+    @offsetChange="
       (offset: number | 'min' | 'max', vi: number) =>
-        emit('offset-change', offset, vi)
+        emit('offsetChange', offset, vi)
     "
     @delete="(i: number) => emit('delete', i)"
     @blur="(e: FocusEvent) => emit('blur', e)"
-    @change-complete="() => emit('change-complete')"
+    @changeComplete="() => emit('changeComplete')"
   >
     <template #handleRender="data">
       <slot name="activeHandleRender" v-bind="data" />

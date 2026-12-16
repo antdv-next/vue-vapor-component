@@ -78,3 +78,9 @@ export interface ListComponentProps {
   classNames?: ListyClassNames
   styles?: ListyStyles
 }
+
+// ========================= Listy Emits =========================
+
+export interface ListyEmits {
+  scroll: [e: Event]
+}

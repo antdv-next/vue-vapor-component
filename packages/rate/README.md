@@ -26,14 +26,14 @@
 
 ## Events
 
-| 名称         | 参数                           | 说明       |
-| ------------ | ------------------------------ | ---------- |
-| change       | `(value: number)`              | 评分改变   |
-| focus        | `—`                            | 聚焦       |
-| blur         | `—`                            | 失焦       |
-| hover-change | `(value: number \| undefined)` | 悬停值改变 |
-| mouse-leave  | `(e: MouseEvent)`              | 鼠标离开   |
-| keydown      | `(e: KeyboardEvent)`           | 键盘按下   |
+| 名称        | 参数                           | 说明       |
+| ----------- | ------------------------------ | ---------- |
+| change      | `(value: number)`              | 评分改变   |
+| focus       | `—`                            | 聚焦       |
+| blur        | `—`                            | 失焦       |
+| hoverChange | `(value: number \| undefined)` | 悬停值改变 |
+| mouseLeave  | `(e: MouseEvent)`              | 鼠标离开   |
+| keydown     | `(e: KeyboardEvent)`           | 键盘按下   |
 
 ## Slots
 

@@ -18,9 +18,9 @@
   const props = defineProps<ContentProps>()
   const emit = defineEmits<{
     close: [e?: any]
-    'visible-changed': [visible: boolean]
-    'mouse-down': [e: MouseEvent]
-    'mouse-up': [e: MouseEvent]
+    visibleChanged: [visible: boolean]
+    mouseDown: [e: MouseEvent]
+    mouseUp: [e: MouseEvent]
   }>()
   const dialogRef = shallowRef<HTMLDivElement>()
 
@@ -53,12 +53,12 @@
     @beforeEnter="onPrepare"
     @afterEnter="
       () => {
-        emit('visible-changed', true)
+        emit('visibleChanged', true)
       }
     "
     @afterLeave="
       () => {
-        emit('visible-changed', false)
+        emit('visibleChanged', false)
       }
     "
   >
@@ -83,8 +83,8 @@
           }
         "
         @close="e => emit('close', e)"
-        @mouse-down="(e: MouseEvent) => emit('mouse-down', e)"
-        @mouse-up="(e: MouseEvent) => emit('mouse-up', e)"
+        @mouseDown="(e: MouseEvent) => emit('mouseDown', e)"
+        @mouseUp="(e: MouseEvent) => emit('mouseUp', e)"
       >
         <template v-for="slotName in panelSlots" #[slotName]>
           <slot :name="slotName" />

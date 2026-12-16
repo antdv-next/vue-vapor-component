@@ -37,13 +37,13 @@
   )
 
   const emit = defineEmits<{
-    'start-move': [e: MouseEvent | TouchEvent, valueIndex: number]
-    'offset-change': [offset: number | 'min' | 'max', valueIndex: number]
+    startMove: [e: MouseEvent | TouchEvent, valueIndex: number]
+    offsetChange: [offset: number | 'min' | 'max', valueIndex: number]
     delete: [index: number]
     focus: [e: FocusEvent, index: number]
     mouseenter: [e: MouseEvent, index: number]
     blur: [e: FocusEvent, index: number]
-    'change-complete': []
+    changeComplete: []
   }>()
 
   const slots = useSlots()
@@ -119,7 +119,7 @@
       e.stopPropagation()
       return
     }
-    emit('start-move', e, props.valueIndex ?? -1)
+    emit('startMove', e, props.valueIndex ?? -1)
   }
 
   function onInternalFocus(e: FocusEvent) {
@@ -169,7 +169,7 @@
 
     if (offset !== null) {
       e.preventDefault()
-      emit('offset-change', offset, props.valueIndex ?? 0)
+      emit('offsetChange', offset, props.valueIndex ?? 0)
     }
   }
 
@@ -183,7 +183,7 @@
       case KeyCode.END:
       case KeyCode.PAGE_UP:
       case KeyCode.PAGE_DOWN:
-        emit('change-complete')
+        emit('changeComplete')
     }
   }
 

@@ -10,6 +10,7 @@ export type {
   OptionProps,
   Placement,
   Direction,
+  MentionsEmits,
 } from './interface'
 
 export { Option }

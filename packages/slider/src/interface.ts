@@ -35,9 +35,9 @@ export type ValueType = number | number[]
 
 export interface SliderEmits {
   change: [value: ValueType]
-  'before-change': [value: ValueType]
-  'after-change': [value: ValueType]
-  'change-complete': [value: ValueType]
+  beforeChange: [value: ValueType]
+  afterChange: [value: ValueType]
+  changeComplete: [value: ValueType]
   focus: [e: FocusEvent]
   blur: [e: FocusEvent]
 }

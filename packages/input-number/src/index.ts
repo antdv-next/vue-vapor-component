@@ -1,4 +1,5 @@
 import type {
+  InputNumberEmits,
   InputNumberProps,
   InputNumberRef,
   InputNumberSlots,
@@ -14,6 +15,7 @@ export type {
   InputNumberSlots,
   StepHandlerSlots,
   ValueType,
+  InputNumberEmits,
 }
 
 export default InputNumber

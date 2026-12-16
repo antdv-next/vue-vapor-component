@@ -6,9 +6,10 @@
     DefaultOptionType,
     LabelInValueType,
     DraftValueType,
+    SelectEmits,
     SelectProps,
     SelectSlots,
-  } from './Select'
+  } from './interface'
 
   import useId from '@v-c/util/dist/hooks/useId'
   import omit from '@v-c/util/dist/omit'
@@ -42,14 +43,7 @@
     filterOption: true,
   })
 
-  const emit = defineEmits<{
-    'update:value': [value: any]
-    change: [value: any, option: any]
-    select: [value: any, option: any]
-    deselect: [value: any, option: any]
-    focus: [event: FocusEvent]
-    blur: [event: FocusEvent]
-  }>()
+  const emit = defineEmits<SelectEmits>()
 
   // Keys handled internally by Select — excluded from the props forwarded to BaseSelect.
   // Everything else (allowClear, disabled, loading, suffixIcon, prefix, suffix,
@@ -485,7 +479,7 @@
     :class-names="classNames"
     :styles="styles"
     :display-values="displayValues"
-    @display-values-change="onDisplayValuesChange"
+    @displayValuesChange="onDisplayValuesChange"
     :max-count="maxCount"
     :placeholder="placeholder"
     :direction="direction"
@@ -493,7 +487,7 @@
     :search-value="mergedSearchValue"
     @search="onInternalSearch"
     :auto-clear-search-value="searchConfig.autoClearSearchValue"
-    @search-split="onInternalSearchSplit"
+    @searchSplit="onInternalSearchSplit"
     :popup-match-select-width="popupMatchSelectWidth"
     :option-list="OptionList"
     :empty-options="!displayOptions.length"

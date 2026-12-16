@@ -38,3 +38,14 @@ export interface RateSlots {
   characterRender?: (node: any, props: StarProps) => any
   character?: (props: StarProps) => any
 }
+
+// ========================= Rate Emits =========================
+
+export interface RateEmits {
+  change: [value: number]
+  focus: []
+  blur: []
+  hoverChange: [value: number | undefined]
+  mouseLeave: [e: MouseEvent]
+  keydown: [e: KeyboardEvent]
+}

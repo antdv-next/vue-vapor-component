@@ -1,5 +1,9 @@
 <script setup vapor lang="ts">
-  import type { CheckboxChangeEvent, CheckboxProps } from './interface'
+  import type {
+    CheckboxChangeEvent,
+    CheckboxProps,
+    CheckboxEmits,
+  } from './interface'
 
   import { computed, useTemplateRef, useAttrs } from 'vue'
 
@@ -12,10 +16,7 @@
     type = 'checkbox',
     title,
   } = defineProps<CheckboxProps>()
-  const emit = defineEmits<{
-    change: [e: CheckboxChangeEvent]
-    'update:checked': [checked: boolean]
-  }>()
+  const emit = defineEmits<CheckboxEmits>()
   const attrs = useAttrs()
   const holderRef = useTemplateRef('holder')
   const inputRef = useTemplateRef('input')

@@ -11,6 +11,7 @@ export type {
   ListySlots,
   ListyStyles,
   ScrollAlign,
+  ListyEmits,
 } from './interface'
 
 export { GroupHeader }

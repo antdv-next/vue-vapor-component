@@ -2,7 +2,11 @@
   import type { Key, VueNode } from '@v-c/util/dist/type'
   import type { CSSProperties } from 'vue'
 
-  import type { OverflowProps, OverflowContextType } from './interface'
+  import type {
+    OverflowProps,
+    OverflowContextType,
+    OverflowEmits,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import omit from '@v-c/util/dist/omit'
@@ -22,9 +26,7 @@
   })
 
   const attrs = useAttrs()
-  const emit = defineEmits<{
-    'visible-change': [count: number]
-  }>()
+  const emit = defineEmits<OverflowEmits>()
   const notifyEffectUpdate = useBatcher()
 
   const [containerWidth, setContainerWidth] = useEffectState<number | null>(
@@ -145,7 +147,7 @@
     displayCount.value = count
     if (notReady !== true) {
       restReady.value = count < data.value.length - 1
-      emit('visible-change', count)
+      emit('visibleChange', count)
     }
 
     if (suffixFixedStartVal !== undefined) {

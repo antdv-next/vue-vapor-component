@@ -39,3 +39,10 @@ export interface OverlayProps {
   arrow?: boolean
   overlay?: (() => VueNode) | VueNode
 }
+
+// ========================= Dropdown Emits =========================
+
+export interface DropdownEmits {
+  visibleChange: [visible: boolean]
+  overlayClick: [e: Event]
+}

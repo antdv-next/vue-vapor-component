@@ -43,3 +43,9 @@ export interface OverflowContextType {
 export type SemanticName = 'item' | 'prefix' | 'suffix' | 'rest'
 export type OverflowClassNames = Partial<Record<SemanticName, string>>
 export type OverflowStyles = Partial<Record<SemanticName, CSSProperties>>
+
+// ========================= Overflow Emits =========================
+
+export interface OverflowEmits {
+  visibleChange: [count: number]
+}

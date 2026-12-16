@@ -40,18 +40,18 @@
 
 ## Events
 
-| 名称         | 参数                             | 说明                         |
-| ------------ | -------------------------------- | ---------------------------- |
-| change       | `(value: string)`                | 输入值变化                   |
-| select       | `(option: any, prefix: string)`  | 选中某个选项（含触发前缀）   |
-| search       | `(text: string, prefix: string)` | 触发搜索（输入触发前缀文本） |
-| focus        | `(e: FocusEvent)`                | 聚焦                         |
-| blur         | `(e: FocusEvent)`                | 失焦                         |
-| keydown      | `(e: KeyboardEvent)`             | 键盘按下                     |
-| keyup        | `(e: KeyboardEvent)`             | 键盘抬起                     |
-| press-enter  | `(e: KeyboardEvent)`             | 按下回车（非测量状态）       |
-| popup-scroll | `(e: UIEvent)`                   | 下拉滚动                     |
-| clear        | `(e: MouseEvent)`                | 点击清除                     |
+| 名称        | 参数                             | 说明                         |
+| ----------- | -------------------------------- | ---------------------------- |
+| change      | `(value: string)`                | 输入值变化                   |
+| select      | `(option: any, prefix: string)`  | 选中某个选项（含触发前缀）   |
+| search      | `(text: string, prefix: string)` | 触发搜索（输入触发前缀文本） |
+| focus       | `(e: FocusEvent)`                | 聚焦                         |
+| blur        | `(e: FocusEvent)`                | 失焦                         |
+| keydown     | `(e: KeyboardEvent)`             | 键盘按下                     |
+| keyup       | `(e: KeyboardEvent)`             | 键盘抬起                     |
+| pressEnter  | `(e: KeyboardEvent)`             | 按下回车（非测量状态）       |
+| popupScroll | `(e: UIEvent)`                   | 下拉滚动                     |
+| clear       | `(e: MouseEvent)`                | 点击清除                     |
 
 ## Slots
 

@@ -13,6 +13,7 @@ export type {
   SemanticName,
   ClosableConfig,
   DefaultPanelSlotData,
+  TourEmits,
 } from './interface'
 
 export type { PosInfo, Gap } from './hooks/useTarget'

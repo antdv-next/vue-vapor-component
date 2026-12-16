@@ -192,7 +192,7 @@
           :mask-motion="mergedOptions.maskMotion"
           :get-container="mergedOptions.getPopupContainer"
           @esc="mergedOptions.onEsc"
-          @visible-changed="onVisibleChanged"
+          @visibleChanged="onVisibleChanged"
           @align="triggerAlign"
           @prepare="onPrepare"
           @resize="

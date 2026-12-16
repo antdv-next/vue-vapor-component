@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { CSSProperties } from 'vue'
 
-  import type { IDialogPropTypes } from '../IDialogPropTypes'
+  import type { IDialogPropTypes } from '../interface'
   import type { ContentRef } from './Content/interface'
 
   import { warning } from '@v-c/util'

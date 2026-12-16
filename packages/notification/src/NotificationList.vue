@@ -26,8 +26,8 @@
     pauseOnHover: true,
   })
   const emit = defineEmits<{
-    'notice-close': [key: Key]
-    'all-removed': [placement: Placement]
+    noticeClose: [key: Key]
+    allRemoved: [placement: Placement]
   }>()
 
   const ctx = useNotificationContext()
@@ -110,7 +110,7 @@
   // ===== Motion =====
   const checkAllClosed = () => {
     if (configList.value.length === 0) {
-      emit('all-removed', props.placement)
+      emit('allRemoved', props.placement)
     }
   }
 
@@ -269,12 +269,12 @@
             :duration="config.duration"
             :show-progress="config.showProgress"
             @click="(e: MouseEvent) => config.onClick?.(e)"
-            @mouse-enter="(e: MouseEvent) => config.onMouseEnter?.(e)"
-            @mouse-leave="(e: MouseEvent) => config.onMouseLeave?.(e)"
+            @mouseEnter="(e: MouseEvent) => config.onMouseEnter?.(e)"
+            @mouseLeave="(e: MouseEvent) => config.onMouseLeave?.(e)"
             @close="
               () => {
                 config.onClose?.()
-                emit('notice-close', config.key)
+                emit('noticeClose', config.key)
               }
             "
           >

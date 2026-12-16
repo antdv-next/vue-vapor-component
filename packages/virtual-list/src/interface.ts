@@ -99,3 +99,11 @@ export interface ListProps {
   showScrollBar?: boolean | 'optional'
   innerProps?: InnerProps
 }
+
+// ========================= VirtualList Emits =========================
+
+export interface VirtualListEmits {
+  scroll: [e: Event]
+  virtualScroll: [info: { x: number; y: number }]
+  visibleChange: [renderList: any[], data: any[]]
+}

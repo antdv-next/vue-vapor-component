@@ -2,7 +2,7 @@
   import type { BaseSelectRef } from '@vapor-component/select'
 
   import type { CascaderProps } from './Cascader'
-  import type { CascaderContextProps } from './interface'
+  import type { CascaderContextProps, CascaderEmits } from './interface'
 
   import useId from '@v-c/util/dist/hooks/useId'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -37,11 +37,7 @@
     popupMatchSelectWidth: false,
   })
 
-  const emit = defineEmits<{
-    'update:value': [value: any]
-    'update:open': [open: boolean]
-    change: [value: any, options: any]
-  }>()
+  const emit = defineEmits<CascaderEmits>()
 
   const attrs = useAttrs()
   const baseSelectRef = shallowRef<BaseSelectRef | null>(null)
@@ -347,14 +343,14 @@
     :class-names="classNames"
     :styles="styles"
     :display-values="displayValues"
-    @display-values-change="onDisplayValuesChange"
+    @displayValuesChange="onDisplayValuesChange"
     :show-search="mergedShowSearch"
     :search-value="mergedSearchValue"
     @search="onInternalSearch"
     :popup-match-select-width="mergedPopupMatchSelectWidth"
     :popup-style="mergedPopupStyle"
     :empty-options="emptyOptions"
-    @popup-visible-change="onInternalPopupVisibleChange"
+    @popupVisibleChange="onInternalPopupVisibleChange"
   >
     <template #optionList>
       <slot name="optionList" ref="listRef">

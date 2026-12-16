@@ -1,4 +1,4 @@
-import type { SelectProps } from './Select'
+import type { SelectProps } from './interface'
 
 import BaseSelect from './BaseSelect.vue'
 import { useBaseProps } from './hooks'
@@ -34,7 +34,8 @@ export type {
   SelectHandler,
   SelectProps,
   SelectSlots,
-} from './Select'
+  SelectEmits,
+} from './interface'
 export type {
   BaseSelectProps,
   BaseSelectPropsWithoutPrivate,

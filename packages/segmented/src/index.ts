@@ -10,5 +10,6 @@ export type {
   SegmentedValue,
   SegmentedRawOption,
   MotionThumbInterface,
+  SegmentedEmits,
 } from './interface'
 export default Segmented

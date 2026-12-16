@@ -12,6 +12,7 @@ export type {
   SafeKey,
   SelectSource,
   SimpleModeConfig,
+  TreeSelectEmits,
 } from './interface'
 export type { SearchConfig, TreeSelectProps } from './TreeSelect'
 

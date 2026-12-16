@@ -4,6 +4,7 @@
   import type {
     ValueType,
     DecimalClass,
+    InputNumberEmits,
     InputNumberProps,
     InputNumberSlots,
   } from './interface'
@@ -42,35 +43,7 @@
     mode: 'input',
     stringMode: false,
   })
-  const emit = defineEmits<{
-    'update:value': [value: ValueType | null]
-    input: [text: string]
-    change: [value: ValueType | null]
-    clear: []
-    'press-enter': [e: KeyboardEvent]
-    step: [
-      value: ValueType,
-      info: {
-        offset: ValueType
-        type: 'up' | 'down'
-        emitter: 'handler' | 'keyboard' | 'wheel'
-      },
-    ]
-    mousedown: [e: MouseEvent]
-    click: [e: MouseEvent]
-    mouseup: [e: MouseEvent]
-    mouseleave: [e: MouseEvent]
-    mousemove: [e: MouseEvent]
-    mouseenter: [e: MouseEvent]
-    mouseout: [e: MouseEvent]
-    focus: [e: FocusEvent]
-    blur: [e: FocusEvent]
-    keydown: [e: KeyboardEvent]
-    keyup: [e: KeyboardEvent]
-    compositionstart: [e: CompositionEvent]
-    compositionend: [e: CompositionEvent]
-    beforeinput: [e: InputEvent]
-  }>()
+  const emit = defineEmits<InputNumberEmits>()
   const attrs = useAttrs()
   const slots = useSlots()
 
@@ -444,7 +417,7 @@
         userTypingRef.value = false
       }
       flushInputValue(false)
-      emit('press-enter', event)
+      emit('pressEnter', event)
     }
 
     if (props.keyboard === false) {

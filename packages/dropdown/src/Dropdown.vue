@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { ActionType } from '@vapor-component/trigger'
 
-  import type { DropdownProps } from './interface'
+  import type { DropdownProps, DropdownEmits } from './interface'
 
   import { clsx } from '@v-c/util'
   import Trigger from '@vapor-component/trigger'
@@ -26,10 +26,7 @@
     align: {} as any,
   })
 
-  const emit = defineEmits<{
-    'visible-change': [visible: boolean]
-    'overlay-click': [e: Event]
-  }>()
+  const emit = defineEmits<DropdownEmits>()
 
   // Visible state
   const internalVisible = shallowRef(props.defaultVisible ?? false)
@@ -37,7 +34,7 @@
 
   const handleVisibleChange = (visible: boolean) => {
     internalVisible.value = visible
-    emit('visible-change', visible)
+    emit('visibleChange', visible)
   }
 
   // Motion
@@ -71,7 +68,7 @@
   // Overlay click: close dropdown + emit
   const onOverlayClick = (e: Event) => {
     handleVisibleChange(false)
-    emit('overlay-click', e)
+    emit('overlayClick', e)
   }
 
   // Refs
@@ -114,8 +111,8 @@
     :mouse-enter-delay="mouseEnterDelay"
     :mouse-leave-delay="mouseLeaveDelay"
     :auto-destroy="autoDestroy"
-    @open-change="handleVisibleChange"
-    @popup-align="onPopupAlign"
+    @openChange="handleVisibleChange"
+    @popupAlign="onPopupAlign"
   >
     <template #default="{ open, trigger: triggerProps, setRef }">
       <slot
@@ -132,7 +129,7 @@
         :ref="overlayRef"
         :prefix-cls="prefixCls"
         :arrow="arrow"
-        @overlay-click="onOverlayClick"
+        @overlayClick="onOverlayClick"
       >
         <slot name="overlay">{{ overlay }}</slot>
       </Overlay>

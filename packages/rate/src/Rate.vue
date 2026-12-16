@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { KeyboardEventHandler } from '@v-c/util/dist/EventInterface'
 
-  import type { RateProps, RateSlots } from './interface'
+  import type { RateProps, RateSlots, RateEmits } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -27,14 +27,7 @@
     tabIndex: 0,
   })
   const attrs = useAttrs()
-  const emit = defineEmits<{
-    change: [value: number]
-    focus: []
-    blur: []
-    'hover-change': [value: number | undefined]
-    'mouse-leave': [e: MouseEvent]
-    keydown: [e: KeyboardEvent]
-  }>()
+  const emit = defineEmits<RateEmits>()
 
   const [setStarRef, starRefs] = useRefs()
   const rateRef = ref<HTMLUListElement | null>(null)
@@ -107,7 +100,7 @@
       hoverValue.value = nextHoverValue
       setCleanedValue(null)
     }
-    emit('hover-change', nextHoverValue)
+    emit('hoverChange', nextHoverValue)
   }
 
   const onMouseLeaveCallback = (event?: MouseEvent) => {
@@ -115,10 +108,10 @@
     if (!disabled) {
       hoverValue.value = null
       setCleanedValue(null)
-      emit('hover-change', undefined)
+      emit('hoverChange', undefined)
     }
     if (event) {
-      emit('mouse-leave', event)
+      emit('mouseLeave', event)
     }
   }
 

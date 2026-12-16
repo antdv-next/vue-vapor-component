@@ -1,7 +1,7 @@
 <script setup vapor lang="ts">
   import type { ActionType } from '@vapor-component/trigger'
 
-  import type { TooltipProps, TooltipSlots } from './interface'
+  import type { TooltipProps, TooltipSlots, TooltipEmits } from './interface'
 
   import { clsx } from '@v-c/util'
   import useId from '@v-c/util/dist/hooks/useId'
@@ -28,9 +28,7 @@
     fresh: undefined,
   })
   const attrs = useAttrs()
-  const emit = defineEmits<{
-    visibleChange: [visible: boolean]
-  }>()
+  const emit = defineEmits<TooltipEmits>()
   const mergedId = useId(props.id)
   const triggerRef = ref<any>()
 
@@ -84,7 +82,7 @@
     ref="triggerRef"
     :popup-align="align"
     :get-popup-container="getTooltipContainer"
-    @open-change="v => emit('visibleChange', v)"
+    @openChange="v => emit('visibleChange', v)"
     :after-open-change="afterVisibleChange"
     :popup-motion="motion"
     :default-popup-visible="defaultVisible"

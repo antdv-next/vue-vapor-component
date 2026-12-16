@@ -106,30 +106,30 @@
 
 ## Events
 
-| 名称          | 参数                                                                                                                                         | 说明             |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| keydown       | `(e: KeyboardEvent)`                                                                                                                         | 键盘按下         |
-| focus         | `(e: FocusEvent)`                                                                                                                            | 聚焦             |
-| blur          | `(e: FocusEvent)`                                                                                                                            | 失焦             |
-| mousedown     | `(e: MouseEvent)`                                                                                                                            | 列表容器按下     |
-| contextmenu   | `(e: MouseEvent)`                                                                                                                            | 列表容器右键     |
-| scroll        | `(e: Event)`                                                                                                                                 | 滚动             |
-| click         | `(e: MouseEvent, node: EventDataNode)`                                                                                                       | 节点点击         |
-| double-click  | `(e: MouseEvent, node: EventDataNode)`                                                                                                       | 节点双击         |
-| active-change | `(key: Key \| null)`                                                                                                                         | 键盘激活节点变化 |
-| expand        | `(keys: Key[], info: { node: EventDataNode; expanded: boolean; nativeEvent: MouseEvent })`                                                   | 展开 / 收起      |
-| check         | `(checked: { checked: Key[]; halfChecked: Key[] } \| Key[], info: CheckInfo)`                                                                | 勾选变化         |
-| select        | `(keys: Key[], info: { event: 'select'; selected: boolean; node: EventDataNode; selectedNodes: TreeDataType[]; nativeEvent: MouseEvent })`   | 选中变化         |
-| load          | `(keys: Key[], info: { event: 'load'; node: EventDataNode })`                                                                                | 异步加载完成     |
-| mouse-enter   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 鼠标进入节点     |
-| mouse-leave   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 鼠标离开节点     |
-| right-click   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 右键             |
-| drag-start    | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽开始         |
-| drag-enter    | `(info: { event: DragEvent; node: EventDataNode; expandedKeys: Key[] })`                                                                     | 拖入节点         |
-| drag-over     | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽经过         |
-| drag-leave    | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽离开         |
-| drag-end      | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽结束         |
-| drop          | `(info: { event: DragEvent; node: EventDataNode; dragNode: EventDataNode; dragNodesKeys: Key[]; dropToGap: boolean; dropPosition: number })` | 放下             |
+| 名称         | 参数                                                                                                                                         | 说明             |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| keydown      | `(e: KeyboardEvent)`                                                                                                                         | 键盘按下         |
+| focus        | `(e: FocusEvent)`                                                                                                                            | 聚焦             |
+| blur         | `(e: FocusEvent)`                                                                                                                            | 失焦             |
+| mousedown    | `(e: MouseEvent)`                                                                                                                            | 列表容器按下     |
+| contextmenu  | `(e: MouseEvent)`                                                                                                                            | 列表容器右键     |
+| scroll       | `(e: Event)`                                                                                                                                 | 滚动             |
+| click        | `(e: MouseEvent, node: EventDataNode)`                                                                                                       | 节点点击         |
+| doubleClick  | `(e: MouseEvent, node: EventDataNode)`                                                                                                       | 节点双击         |
+| activeChange | `(key: Key \| null)`                                                                                                                         | 键盘激活节点变化 |
+| expand       | `(keys: Key[], info: { node: EventDataNode; expanded: boolean; nativeEvent: MouseEvent })`                                                   | 展开 / 收起      |
+| check        | `(checked: { checked: Key[]; halfChecked: Key[] } \| Key[], info: CheckInfo)`                                                                | 勾选变化         |
+| select       | `(keys: Key[], info: { event: 'select'; selected: boolean; node: EventDataNode; selectedNodes: TreeDataType[]; nativeEvent: MouseEvent })`   | 选中变化         |
+| load         | `(keys: Key[], info: { event: 'load'; node: EventDataNode })`                                                                                | 异步加载完成     |
+| mouseEnter   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 鼠标进入节点     |
+| mouseLeave   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 鼠标离开节点     |
+| rightClick   | `(info: { event: MouseEvent; node: EventDataNode })`                                                                                         | 右键             |
+| dragStart    | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽开始         |
+| dragEnter    | `(info: { event: DragEvent; node: EventDataNode; expandedKeys: Key[] })`                                                                     | 拖入节点         |
+| dragOver     | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽经过         |
+| dragLeave    | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽离开         |
+| dragEnd      | `(info: { event: DragEvent; node: EventDataNode })`                                                                                          | 拖拽结束         |
+| drop         | `(info: { event: DragEvent; node: EventDataNode; dragNode: EventDataNode; dragNodesKeys: Key[]; dropToGap: boolean; dropPosition: number })` | 放下             |
 
 ## Slots
 

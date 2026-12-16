@@ -1,7 +1,12 @@
 <script setup vapor lang="ts">
   import type { Ref } from 'vue'
 
-  import type { TabNavListProps, TabsProps, TabsSlots } from './interface'
+  import type {
+    TabNavListProps,
+    TabsProps,
+    TabsSlots,
+    TabsEmits,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -33,12 +38,7 @@
     destroyOnHidden: undefined,
   })
 
-  const emit = defineEmits<{
-    change: [activeKey: string]
-    'tab-click': [activeKey: string, e: MouseEvent | KeyboardEvent]
-    'tab-scroll': [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
-    'update:active-key': [activeKey: string]
-  }>()
+  const emit = defineEmits<TabsEmits>()
 
   defineSlots<TabsSlots>()
 
@@ -122,7 +122,7 @@
 
   // ======================== Events ========================
   function onInternalTabClick(key: string, e: MouseEvent | KeyboardEvent) {
-    emit('tab-click', key, e)
+    emit('tabClick', key, e)
     const isActiveChanged = key !== mergedActiveKey.value
     setMergedActiveKey(key)
     if (isActiveChanged) {
@@ -133,7 +133,7 @@
   function onTabScroll(info: {
     direction: 'left' | 'right' | 'top' | 'bottom'
   }) {
-    emit('tab-scroll', info)
+    emit('tabScroll', info)
   }
 
   function onEdit(
@@ -228,8 +228,8 @@
     >
       <TabNavListWrapper
         v-bind="tabNavBarProps"
-        @tab-click="onInternalTabClick"
-        @tab-scroll="onTabScroll"
+        @tabClick="onInternalTabClick"
+        @tabScroll="onTabScroll"
         @edit="onEdit"
       />
     </slot>

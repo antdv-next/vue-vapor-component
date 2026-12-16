@@ -18,7 +18,7 @@
     prefixCls: 'vc-notification',
   })
   const emit = defineEmits<{
-    'all-removed': []
+    allRemoved: []
   }>()
 
   const configList = shallowRef<InnerOpenConfig[]>([])
@@ -62,7 +62,7 @@
     if (Object.keys(placements.value).length > 0) {
       emptyRef.value = true
     } else if (emptyRef.value) {
-      emit('all-removed')
+      emit('allRemoved')
       emptyRef.value = false
     }
   })
@@ -118,8 +118,8 @@
       :style="style?.(placement as Placement)"
       :motion="motion"
       :stack="stack"
-      @notice-close="onNoticeClose"
-      @all-removed="onAllNoticeRemoved"
+      @noticeClose="onNoticeClose"
+      @allRemoved="onAllNoticeRemoved"
     />
   </Portal>
 </template>

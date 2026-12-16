@@ -71,3 +71,10 @@ export interface TreeSelectClassNames {
 export interface TreeSelectStyles {
   popup?: Partial<Record<PopupSemantic, CSSProperties>>
 }
+
+// ========================= TreeSelect Emits =========================
+
+export interface TreeSelectEmits {
+  'update:value': [value: any]
+  change: [value: any, labelList: any[] | null, extra: any]
+}

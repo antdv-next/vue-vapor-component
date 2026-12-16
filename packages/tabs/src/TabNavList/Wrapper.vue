@@ -8,8 +8,8 @@
   const props = defineProps<TabNavListWrapperProps>()
 
   const emit = defineEmits<{
-    'tab-click': [key: string, e: MouseEvent | KeyboardEvent]
-    'tab-scroll': [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
+    tabClick: [key: string, e: MouseEvent | KeyboardEvent]
+    tabScroll: [info: { direction: 'left' | 'right' | 'top' | 'bottom' }]
     edit: [
       type: 'add' | 'remove',
       info: { key?: string; event: MouseEvent | KeyboardEvent },
@@ -20,12 +20,12 @@
 <template>
   <TabNavList
     v-bind="props"
-    @tab-click="
-      (key: string, e: MouseEvent | KeyboardEvent) => emit('tab-click', key, e)
+    @tabClick="
+      (key: string, e: MouseEvent | KeyboardEvent) => emit('tabClick', key, e)
     "
-    @tab-scroll="
+    @tabScroll="
       (info: { direction: 'left' | 'right' | 'top' | 'bottom' }) =>
-        emit('tab-scroll', info)
+        emit('tabScroll', info)
     "
     @edit="
       (

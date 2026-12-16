@@ -2,7 +2,7 @@
   import type { InputFocusOptions } from '@v-c/util/dist/Dom/focus'
   import type { CSSProperties } from 'vue'
 
-  import type { InputProps, InputSlots } from './interface'
+  import type { InputProps, InputSlots, InputEmits } from './interface'
 
   import { clsx } from '@v-c/util'
   import { triggerFocus } from '@v-c/util/dist/Dom/focus'
@@ -29,17 +29,7 @@
     prefixCls: 'vc-input',
     type: 'text',
   })
-  const emit = defineEmits<{
-    change: [e: any]
-    clear: [e: MouseEvent]
-    'press-enter': [e: KeyboardEvent]
-    keydown: [e: KeyboardEvent]
-    keyup: [e: KeyboardEvent]
-    focus: [e: FocusEvent]
-    blur: [e: FocusEvent]
-    compositionstart: [e: CompositionEvent]
-    compositionend: [e: CompositionEvent]
-  }>()
+  const emit = defineEmits<InputEmits>()
 
   const slots = useSlots()
   const attrs = useAttrs()
@@ -222,7 +212,7 @@
   function handleKeyDown(e: KeyboardEvent) {
     if (e.key === KeyCodeStr.Enter && !keyLockRef.value && !e.isComposing) {
       keyLockRef.value = true
-      emit('press-enter', e)
+      emit('pressEnter', e)
     }
     emit('keydown', e)
   }

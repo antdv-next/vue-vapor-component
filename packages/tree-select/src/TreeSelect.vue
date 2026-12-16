@@ -9,6 +9,7 @@
     FieldNames,
     LabeledValueType,
     SafeKey,
+    TreeSelectEmits,
   } from './interface'
   import type { TreeSelectProps } from './TreeSelect'
 
@@ -46,10 +47,7 @@
     popupMatchSelectWidth: true,
   })
 
-  const emit = defineEmits<{
-    'update:value': [value: any]
-    change: [value: any, labelList: any[] | null, extra: any]
-  }>()
+  const emit = defineEmits<TreeSelectEmits>()
 
   const attrs = useAttrs()
   const baseSelectRef = shallowRef<BaseSelectRef | null>(null)
@@ -578,7 +576,7 @@
     :class-names="classNames"
     :styles="styles"
     :display-values="cachedDisplayValues"
-    @display-values-change="onDisplayValuesChange"
+    @displayValuesChange="onDisplayValuesChange"
     :max-count="maxCount"
     :show-search="mergedShowSearch"
     :search-value="mergedSearchValue"
@@ -586,7 +584,7 @@
     :auto-clear-search-value="mergedAutoClearSearchValue"
     :popup-match-select-width="popupMatchSelectWidth"
     :empty-options="!mergedTreeData.length"
-    @popup-visible-change="onInternalPopupVisibleChange"
+    @popupVisibleChange="onInternalPopupVisibleChange"
   >
     <template #optionList>
       <slot name="optionList" ref="listRef">

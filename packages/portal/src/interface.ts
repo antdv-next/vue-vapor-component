@@ -31,3 +31,9 @@ export interface PortalProps {
 export interface PortalSlots {
   default?: () => any
 }
+
+// ========================= Portal Emits =========================
+
+export interface PortalEmits {
+  esc: [info: { top: boolean; event: KeyboardEvent }]
+}

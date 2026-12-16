@@ -19,6 +19,7 @@ export type {
 
 export type {
   MobileConfig,
+  PopupEmits,
   PopupProps,
   TriggerEmits,
   TriggerProps,

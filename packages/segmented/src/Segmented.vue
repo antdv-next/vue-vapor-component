@@ -2,6 +2,7 @@
   import type { ChangeEvent } from '@v-c/util/dist/EventInterface'
 
   import type {
+    SegmentedEmits,
     SegmentedLabeledOption,
     SegmentedOptions,
     SegmentedProps,
@@ -19,9 +20,7 @@
     options: [],
     motionName: 'thumb-motion',
   })
-  const emit = defineEmits<{
-    change: [val: SegmentedRawOption]
-  }>()
+  const emit = defineEmits<SegmentedEmits>()
   const attrs = useAttrs()
   function getValidTitle(option: SegmentedLabeledOption) {
     if (typeof option.title !== 'undefined') {
@@ -167,12 +166,12 @@
         :motionName="`${prefixCls}-${motionName}`"
         :direction="direction"
         :getValueIndex="val => segmentedOptions.findIndex(n => n.value === val)"
-        @motion-start="
+        @motionStart="
           () => {
             thumbShow = true
           }
         "
-        @motion-end="
+        @motionEnd="
           () => {
             thumbShow = false
           }

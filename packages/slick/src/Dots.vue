@@ -30,9 +30,9 @@
     },
   )
   const emit = defineEmits<{
-    'mouse-enter': [e: MouseEvent]
-    'mouse-over': [e: MouseEvent]
-    'mouse-leave': [e: MouseEvent]
+    mouseEnter: [e: MouseEvent]
+    mouseOver: [e: MouseEvent]
+    mouseLeave: [e: MouseEvent]
   }>()
 
   const dotCount = computed(() => {
@@ -94,9 +94,9 @@
   <ul
     :class="dotsClass"
     style="display: block"
-    @mouseenter="(e: MouseEvent) => emit('mouse-enter', e)"
-    @mouseover="(e: MouseEvent) => emit('mouse-over', e)"
-    @mouseleave="(e: MouseEvent) => emit('mouse-leave', e)"
+    @mouseenter="(e: MouseEvent) => emit('mouseEnter', e)"
+    @mouseover="(e: MouseEvent) => emit('mouseOver', e)"
+    @mouseleave="(e: MouseEvent) => emit('mouseLeave', e)"
   >
     <li v-for="i in dotIndices" :key="i" :class="dotClass(i)">
       <slot>

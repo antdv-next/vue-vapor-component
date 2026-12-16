@@ -11,7 +11,7 @@
 
   const emit = defineEmits<{
     click: [e: MouseEvent | KeyboardEvent]
-    'remove-tab': [key: string, e: MouseEvent | KeyboardEvent]
+    removeTab: [key: string, e: MouseEvent | KeyboardEvent]
     resize: [width: number, height: number, left: number, top: number]
     keydown: [e: KeyboardEvent]
     mousedown: [e: MouseEvent]
@@ -61,7 +61,7 @@
   function onRemove(event: MouseEvent | KeyboardEvent) {
     event.preventDefault()
     event.stopPropagation()
-    emit('remove-tab', props.tab.key, event)
+    emit('removeTab', props.tab.key, event)
   }
 
   watch(

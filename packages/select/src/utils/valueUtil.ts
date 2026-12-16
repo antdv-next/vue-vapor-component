@@ -1,7 +1,7 @@
 import type { Key } from '@v-c/util/dist/type'
 
 import type { FlattenOptionData, RawValueType } from '../interface'
-import type { BaseOptionType, FieldNames } from '../Select'
+import type { BaseOptionType, FieldNames } from '../interface'
 
 function getKey(data: BaseOptionType, index: number): Key {
   const { key } = data

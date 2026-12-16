@@ -2,7 +2,11 @@
   import type { VueNode } from '@v-c/util/dist/type'
   import type { Ref } from 'vue'
 
-  import type { ItemRender, PaginationProps } from './interface'
+  import type {
+    ItemRender,
+    PaginationProps,
+    PaginationEmits,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
@@ -27,10 +31,7 @@
   })
 
   const attrs = useAttrs()
-  const emit = defineEmits<{
-    change: [page: number, pageSize: number]
-    'show-size-change': [current: number, size: number]
-  }>()
+  const emit = defineEmits<PaginationEmits>()
 
   // ==================== Merged values ====================
   const mergedPrefixCls = computed(() => props.prefixCls)
@@ -295,7 +296,7 @@
 
     setPageSize(size)
     internalInputVal.value = nextCurrent
-    emit('show-size-change', current.value, size)
+    emit('showSizeChange', current.value, size)
     setCurrent(nextCurrent)
     emit('change', nextCurrent, size)
   }

@@ -1,4 +1,6 @@
 <script setup vapor lang="ts">
+  import type { MutateObserverEmits, MutateObserverProps } from './interface'
+
   import findDOMNode from '@v-c/util/dist/Dom/findDOMNode'
   import { onMounted, ref, shallowRef, toRef } from 'vue'
 
@@ -11,12 +13,8 @@
   ) => void
 
   defineOptions({ name: 'MutateObserver' })
-  const props = defineProps<{
-    options?: MutationObserverInit
-  }>()
-  const emit = defineEmits<{
-    mutate: [mutations: MutationRecord[], observer: MutationObserver]
-  }>()
+  const props = defineProps<MutateObserverProps>()
+  const emit = defineEmits<MutateObserverEmits>()
 
   const internalOptions = toRef(props, 'options')
 
