@@ -63,6 +63,7 @@ export interface UniqueShowOptions {
 export interface UniqueContextProps {
   show: (options: UniqueShowOptions, isOpen: () => boolean) => void
   hide: (delay: number) => void
+  update?: (options: UniqueShowOptions) => void
 }
 
 export const UniqueContextKey: InjectionKey<UniqueContextProps> =

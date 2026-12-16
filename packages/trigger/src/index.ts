@@ -20,7 +20,9 @@ export type {
 export type {
   MobileConfig,
   PopupProps,
+  TriggerEmits,
   TriggerProps,
+  TriggerSlots,
   UniqueProviderProps,
 } from './interface'
 

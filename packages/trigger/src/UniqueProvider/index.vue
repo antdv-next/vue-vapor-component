@@ -20,7 +20,8 @@
 
   const props = defineProps<UniqueProviderProps>()
 
-  const [trigger, open, options, onTargetVisibleChanged] = useTargetState()
+  const [trigger, open, options, onTargetVisibleChanged, updateTarget] =
+    useTargetState()
 
   const mergedOptions = computed<UniqueShowOptions | undefined>(() => {
     if (!options.value || !props.postTriggerProps) return options.value
@@ -42,15 +43,30 @@
   // ======================== Register ========================
   const isOpenRef = shallowRef<(() => boolean) | null>()
   const delayInvoke = useDelay()
+  // Options of a `show` still waiting for its delay
+  let waitingOptions: UniqueShowOptions | null = null
 
   const show = (showOptions: UniqueShowOptions, isOpen: () => boolean) => {
     isOpenRef.value = isOpen
+
+    waitingOptions = showOptions
     delayInvoke(() => {
-      trigger(showOptions)
+      const nextOptions = waitingOptions || showOptions
+      waitingOptions = null
+      trigger(nextOptions)
     }, showOptions.delay)
   }
 
+  const update = (nextOptions: UniqueShowOptions) => {
+    if (waitingOptions?.id === nextOptions.id) {
+      waitingOptions = nextOptions
+    }
+    updateTarget(nextOptions)
+  }
+
   const hide = (delay: number) => {
+    // Scheduling a hide cancels the waiting show
+    waitingOptions = null
     delayInvoke(() => {
       if (isOpenRef.value?.()) return
       trigger(false)
@@ -139,7 +155,7 @@
 </script>
 
 <template>
-  <UniqueContextProvider :show="show" :hide="hide">
+  <UniqueContextProvider :show="show" :hide="hide" :update="update">
     <slot />
     <template v-if="mergedOptions">
       <TriggerContextProvider

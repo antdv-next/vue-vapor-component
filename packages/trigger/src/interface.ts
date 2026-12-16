@@ -89,6 +89,8 @@ export interface TriggerProps {
   action?: ActionType | ActionType[]
   showAction?: ActionType[]
   hideAction?: ActionType[]
+  /** Temporarily suppress popup visibility without resetting the current open state. */
+  disabled?: boolean
 
   prefixCls?: string
 
@@ -123,7 +125,7 @@ export interface TriggerProps {
   blurDelay?: number
 
   // Popup
-  popup?: VueNode | (() => VueNode)
+  popup?: string | number
   popupPlacement?: string
   builtinPlacements?: BuildInPlacements
   popupAlign?: AlignType
@@ -143,6 +145,26 @@ export interface TriggerProps {
 
   // Mobile
   mobile?: MobileConfig
+}
+
+// ======================== Slots ========================
+
+export interface TriggerSlots {
+  default?: (props: {
+    open: boolean
+    trigger: Record<string, any>
+    setRef: (el: HTMLElement | Element | null) => void
+  }) => any
+  popup?: () => any
+}
+
+// ======================== Emits ========================
+
+export interface TriggerEmits {
+  openChange: [visible: boolean]
+  popupVisibleChange: [visible: boolean]
+  popupAlign: [element: HTMLElement, align: unknown]
+  popupClick: [e: MouseEvent]
 }
 
 // ======================== Popup Props ========================

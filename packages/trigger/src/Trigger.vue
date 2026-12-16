@@ -1,7 +1,14 @@
 <script setup vapor lang="ts">
   import type { PortalProps } from '@vapor-component/portal'
+  import type { Ref } from 'vue'
 
-  import type { ActionType, ArrowTypeOuter, TriggerProps } from './interface'
+  import type {
+    ActionType,
+    ArrowTypeOuter,
+    TriggerEmits,
+    TriggerProps,
+    TriggerSlots,
+  } from './interface'
   import type {
     TriggerContextProps,
     UniqueShowOptions,
@@ -25,6 +32,7 @@
   import useAction from './hooks/useAction'
   import useAlign from './hooks/useAlign'
   import useDelay from './hooks/useDelay'
+  import useTargetMove from './hooks/useTargetMove'
   import useWatch from './hooks/useWatch'
   import useWinClick from './hooks/useWinClick'
   import Popup from './Popup/index.vue'
@@ -38,9 +46,12 @@
 
   defineOptions({ name: 'Trigger', inheritAttrs: false })
 
+  defineSlots<TriggerSlots>()
+
   const props = withDefaults(defineProps<TriggerProps>(), {
     prefixCls: 'vc-trigger-popup',
     action: 'hover' as ActionType,
+    disabled: false,
     mouseLeaveDelay: 0.1,
     maskClosable: true,
     builtinPlacements: () => ({}),
@@ -51,11 +62,7 @@
 
   const attrs = useAttrs()
 
-  const emit = defineEmits<{
-    'open-change': [visible: boolean]
-    'popup-visible-change': [visible: boolean]
-    'popup-align': [element: HTMLElement, align: unknown]
-  }>()
+  const emit = defineEmits<TriggerEmits>()
 
   // ======================== State ========================
   const mergedAutoDestroy = computed(() => props.autoDestroy ?? false)
@@ -140,7 +147,11 @@
 
   // ======================== Open ========================
   const internalOpen = ref(props.defaultPopupVisible ?? false)
-  const mergedOpen = computed(() => props.popupVisible ?? internalOpen.value)
+  // `rawOpen` is the open state the trigger actually tracks; `disabled` only
+  // suppresses the popup's visibility, so state transitions must keep flowing
+  // through while it is set (see `internalTriggerOpen`).
+  const rawOpen = computed(() => props.popupVisible ?? internalOpen.value)
+  const mergedOpen = computed(() => rawOpen.value && !props.disabled)
 
   watch(
     () => props.popupVisible,
@@ -155,8 +166,8 @@
   const getUniqueOptions = (delay: number = 0): UniqueShowOptions => ({
     id,
     popup: props.popup,
-    target: targetEle.value as HTMLElement,
     delay,
+    target: targetEle.value as HTMLElement,
     prefixCls: props.prefixCls,
     popupClassName: props.popupClassName,
     uniqueContainerClassName: props.uniqueContainerClassName,
@@ -184,14 +195,32 @@
       !openUncontrolled.value &&
       !parentContext?.value
     ) {
-      if (mergedOpen.value)
+      if (mergedOpen.value) {
         uniqueContext.show(
           getUniqueOptions(props.mouseEnterDelay ?? 0) as any,
           () => mergedOpen.value,
         )
-      else uniqueContext.hide(props.mouseLeaveDelay || 0)
+      } else uniqueContext.hide(props.mouseLeaveDelay || 0)
     }
   })
+
+  // Handle controlled state changes for UniqueProvider
+  // Only sync to UniqueProvider when it's controlled mode
+  // If there is a parentContext, don't call uniqueContext methods
+  if ((uniqueContext as any)?.update) {
+    watch(
+      () =>
+        props.unique && targetEle.value && !parentContext?.value
+          ? getUniqueOptions()
+          : null,
+      nextOptions => {
+        if (nextOptions) {
+          uniqueContext?.update?.(nextOptions as any)
+        }
+      },
+      { flush: 'post' },
+    )
+  }
 
   const openRef = shallowRef(mergedOpen.value)
   watch(mergedOpen, () => {
@@ -199,10 +228,13 @@
   })
 
   const internalTriggerOpen = (nextOpen: boolean) => {
-    if (mergedOpen.value !== nextOpen) {
+    // Compare against `rawOpen`, not `mergedOpen`: while `disabled` forces
+    // `mergedOpen` to false, the underlying open state must still be able to
+    // change so it is correct once `disabled` is lifted again.
+    if (rawOpen.value !== nextOpen) {
       internalOpen.value = nextOpen
-      emit('open-change', nextOpen)
-      emit('popup-visible-change', nextOpen)
+      emit('openChange', nextOpen)
+      emit('popupVisibleChange', nextOpen)
     }
   }
 
@@ -218,12 +250,12 @@
       openUncontrolled.value &&
       !parentContext?.value
     ) {
-      if (nextOpen)
+      if (nextOpen) {
         uniqueContext.show(
           getUniqueOptions(delay) as any,
           () => mergedOpen.value,
         )
-      else uniqueContext.hide(delay)
+      } else uniqueContext.hide(delay)
       return
     }
     delayInvoke(() => internalTriggerOpen(nextOpen), delay)
@@ -259,10 +291,16 @@
   )
 
   // ======================== Align ========================
-  const mousePos = ref<[number, number] | null>(null)
+  const mousePos = ref<[x: number, y: number] | null>(null)
   const setMousePosByEvent = (event: any) => {
     mousePos.value = [event.clientX, event.clientY]
   }
+
+  const alignTarget = computed(() =>
+    props.alignPoint && mousePos.value !== null
+      ? mousePos.value
+      : targetEle.value,
+  )
 
   const [
     ready,
@@ -279,14 +317,12 @@
   ] = useAlign(
     mergedOpen,
     popupEle as any,
-    computed(() =>
-      props.alignPoint && mousePos.value ? mousePos.value : targetEle.value,
-    ) as any,
+    alignTarget as any,
     computed(() => props.popupPlacement) as any,
     computed(() => props.builtinPlacements) as any,
     computed(() => props.popupAlign) as any,
     (e: HTMLElement, a) => {
-      emit('popup-align', e, a)
+      emit('popupAlign', e, a)
     },
     isMobile,
   )
@@ -308,8 +344,9 @@
   }
 
   const onScroll = () => {
-    if (openRef.value && props.alignPoint && clickToHide.value)
+    if (openRef.value && props.alignPoint && clickToHide.value) {
       triggerOpen(false)
+    }
   }
 
   useWatch(
@@ -318,6 +355,13 @@
     popupEle as any,
     triggerAlign,
     onScroll,
+  )
+
+  useTargetMove(
+    mergedOpen,
+    alignTarget as Ref<HTMLElement | [x: number, y: number]>,
+    triggerAlign,
+    isMobile,
   )
 
   watch([mousePos, () => props.popupPlacement], async () => {
@@ -330,8 +374,9 @@
     async () => {
       await nextTick()
       const { builtinPlacements, popupPlacement } = props
-      if (mergedOpen.value && !builtinPlacements?.[popupPlacement!])
+      if (mergedOpen.value && !builtinPlacements?.[popupPlacement!]) {
         triggerAlign()
+      }
     },
   )
 
@@ -444,7 +489,9 @@
     triggerOpen,
   )
 
-  const onPopupClick = () => {}
+  const onPopupClick = (e: MouseEvent) => {
+    emit('popupClick', e)
+  }
 
   // ======================== Hover / Focus ========================
   const hoverToShow = computed(() => showActions.value?.has('hover'))
@@ -489,9 +536,10 @@
           triggerOpen(true, mouseEnterDelay)
         }
       }
-      if (alignPoint)
+      if (alignPoint) {
         nextHoverProps.onMouseMove = (event: any) =>
           originChildProps.onMousemove?.(event)
+      }
     } else onPopupMouseEnter.value = () => {}
 
     if (hoverToHide.value) {
@@ -518,15 +566,17 @@
       }
     } else onPopupMouseLeave.value = () => {}
 
-    if (showActions.value.has('focus'))
+    if (showActions.value.has('focus')) {
       wrapperAction(nextHoverProps, 'onFocus', true, focusDelay)
-    if (hideActions.value.has('focus'))
+    }
+    if (hideActions.value.has('focus')) {
       wrapperAction(nextHoverProps, 'onBlur', false, blurDelay)
+    }
     if (showActions.value.has('contextmenu')) {
       nextHoverProps.onContextmenu = (event: any, ...args: any[]) => {
-        if (openRef.value && hideActions.value.has('contextmenu'))
+        if (openRef.value && hideActions.value.has('contextmenu')) {
           triggerOpen(false)
-        else {
+        } else {
           setMousePosByEvent(event)
           triggerOpen(true)
         }
