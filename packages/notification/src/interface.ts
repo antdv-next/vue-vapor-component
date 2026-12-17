@@ -1,4 +1,10 @@
-import type { CSSProperties } from 'vue'
+import type { VueNode as VcVueNode } from '@v-c/util/dist/type'
+import type {
+  Component,
+  CSSProperties,
+  HTMLAttributes,
+  TransitionGroupProps,
+} from 'vue'
 
 /**
  * Accepted by the public `api.open()` call.
@@ -21,10 +27,12 @@ export type Placement =
 
 export type Key = string | number
 
-export type StackConfig = {
-  threshold?: number
-  offset?: number
-}
+export type StackConfig =
+  | boolean
+  | {
+      threshold?: number
+      offset?: number
+    }
 
 export type Placements = Partial<Record<Placement, NotificationListConfig[]>>
 
@@ -34,20 +42,20 @@ export type StackParams = Exclude<StackConfig, boolean>
 
 // ===== Notification notice types =====
 
-export type ClosableType = boolean | null | undefined
+export type ClosableType = boolean | ClosableConfig | null | undefined
 
 export type ClosableConfig = {
   closeIcon?: VueNode
   disabled?: boolean
   onClose?: VoidFunction
-}
+} & Record<`data-${string}`, unknown>
 
 export interface ParsedClosableConfig extends ClosableConfig {
   closeIcon: VueNode
   disabled: boolean
 }
 
-export type VueNode = import('vue').VNode | string | number
+export type VueNode = VcVueNode
 
 export interface NotificationClassNames {
   wrapper?: string
@@ -74,14 +82,12 @@ export interface NotificationStyles {
 }
 
 export interface ComponentsType {
-  progress?: any
+  progress?: Component<NotificationProgressProps>
 }
 
 export interface NotificationProps {
   // Style
   prefixCls: string
-  className?: string
-  style?: CSSProperties
   classNames?: NotificationClassNames
   styles?: NotificationStyles
   components?: ComponentsType
@@ -96,10 +102,12 @@ export interface NotificationProps {
   offset?: number
   notificationIndex?: number
   stackInThreshold?: boolean
+  props?: HTMLAttributes & Record<string, any>
 
   // Behavior
   duration?: number | false | null
   showProgress?: boolean
+  times?: number
   hovering?: boolean
   pauseOnHover?: boolean
 }
@@ -132,25 +140,30 @@ export interface NotificationListProps {
   styles?: NotificationListStyles
   components?: ComponentsType
   stack?: StackConfig
-  motion?: any
-  className?: string
-  style?: CSSProperties
+  motion?:
+    | TransitionGroupProps
+    | ((placement: Placement) => TransitionGroupProps)
 }
 
 // ===== Notifications types =====
 
 export interface NotificationsProps {
   prefixCls?: string
-  motion?: any
+  motion?:
+    | TransitionGroupProps
+    | ((placement: Placement) => TransitionGroupProps)
   container?: HTMLElement | ShadowRoot
   maxCount?: number
   pauseOnHover?: boolean
   classNames?: NotificationClassNames
   styles?: NotificationStyles
   components?: ComponentsType
-  className?: (placement: Placement) => string
-  style?: (placement: Placement) => CSSProperties
+  onAllRemoved?: VoidFunction
   stack?: StackConfig
+  renderNotifications?: (
+    node: VueNode,
+    info: { prefixCls: string; key: Key },
+  ) => VueNode
 }
 
 export interface NotificationsRef {
@@ -164,7 +177,9 @@ export interface NotificationsRef {
 export interface NotificationConfig {
   prefixCls?: string
   getContainer?: () => HTMLElement | ShadowRoot
-  motion?: any
+  motion?:
+    | TransitionGroupProps
+    | ((placement: Placement) => TransitionGroupProps)
   closable?: ClosableType
   maxCount?: number
   duration?: number | false | null
@@ -174,10 +189,9 @@ export interface NotificationConfig {
   classNames?: NotificationClassNames
   styles?: NotificationStyles
   components?: ComponentsType
-  className?: (placement: Placement) => string
-  style?: (placement: Placement) => CSSProperties
   onAllRemoved?: VoidFunction
   stack?: StackConfig
+  renderNotifications?: NotificationsProps['renderNotifications']
 }
 
 export interface NotificationAPI {

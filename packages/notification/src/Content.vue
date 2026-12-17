@@ -2,7 +2,7 @@
   import type { CSSProperties } from 'vue'
 
   import { clsx } from '@v-c/util'
-  import { shallowRef, computed, useTemplateRef } from 'vue'
+  import { shallowRef, computed, useAttrs, useTemplateRef } from 'vue'
 
   defineOptions({ name: 'NotificationListContent', inheritAttrs: false })
 
@@ -12,8 +12,6 @@
       height: number
       topNoticeHeight?: number
       topNoticeWidth?: number
-      className?: string
-      style?: CSSProperties
     }>(),
     {
       topNoticeHeight: 0,
@@ -21,6 +19,7 @@
     },
   )
 
+  const attrs = useAttrs()
   const contentRef = useTemplateRef<HTMLDivElement>('contentRef')
 
   // Cache the previous height so we can tell increase vs decrease
@@ -35,7 +34,7 @@
   const contentStyle = computed(
     () =>
       ({
-        ...props.style,
+        ...(attrs.style as CSSProperties),
         height: `${props.height}px`,
         '--top-notificiation-height': `${props.topNoticeHeight}px`,
         '--top-notificiation-width': `${props.topNoticeWidth}px`,
@@ -52,7 +51,7 @@
       clsx(
         `${listPrefixCls}-content`,
         `${listPrefixCls}-content-${heightStatus}`,
-        className,
+        attrs.class,
       )
     "
     :style="contentStyle"

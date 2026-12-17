@@ -2,7 +2,15 @@
   import type { NotificationProps } from './interface'
 
   import { clsx } from '@v-c/util'
-  import { computed, shallowRef, watch, useTemplateRef, useSlots } from 'vue'
+  import {
+    computed,
+    onBeforeUnmount,
+    shallowRef,
+    useAttrs,
+    watch,
+    useTemplateRef,
+    useSlots,
+  } from 'vue'
 
   import useClosable from './hooks/useClosable'
   import useNoticeTimer from './hooks/useNoticeTimer'
@@ -17,6 +25,7 @@
     pauseOnHover: true,
   })
   const slots = useSlots()
+  const attrs = useAttrs()
   const emit = defineEmits<{
     click: [e: MouseEvent]
     mouseEnter: [e: MouseEvent]
@@ -50,7 +59,15 @@
     next => {
       percent.value = next
     },
+    () => props.times,
   )
+
+  // A hovered notice that unmounts never fires mouseleave, so release the hover here.
+  onBeforeUnmount(() => {
+    if (hovering.value) {
+      onInternalMouseLeave()
+    }
+  })
 
   // ===== Pause / Resume on hover =====
   watch(
@@ -135,7 +152,7 @@
 
   // Class / style
   const rootClass = computed(() =>
-    clsx(noticePrefixCls, props.className, props.classNames?.root, {
+    clsx(noticePrefixCls, props.classNames?.root, attrs.class, {
       [`${noticePrefixCls}-closable`]: isClosable.value,
       [`${noticePrefixCls}-stack-in-threshold`]: !!props.stackInThreshold,
     }),
@@ -145,7 +162,7 @@
     const base: Record<string, any> = {
       '--notification-index': mergedIndex.value,
       ...props.styles?.root,
-      ...props.style,
+      ...(attrs.style as any),
     }
     if (mergedOffset.value !== undefined) {
       base['--notification-y'] = `${mergedOffset.value}px`

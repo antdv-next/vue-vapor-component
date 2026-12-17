@@ -18,5 +18,5 @@ export function useNotificationProvider(props: Ref<NotificationContextProps>) {
 }
 
 export function useNotificationContext(): Ref<NotificationContextProps> {
-  return inject(NotificationContext, ref<NotificationContextProps>({}))!
+  return inject(NotificationContext, ref<NotificationContextProps>({}))
 }

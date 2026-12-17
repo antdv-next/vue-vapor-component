@@ -3,6 +3,7 @@ import type { Component, Ref } from 'vue'
 
 import type {
   Key,
+  NotificationAPI,
   NotificationConfig,
   NotificationListConfig,
 } from '../interface'
@@ -28,11 +29,6 @@ function mergeConfig<T>(...objList: Partial<T>[]): T {
   return clone
 }
 
-export interface NotificationAPI {
-  open: (config: Partial<NotificationListConfig>) => void
-  close: (key: Key) => void
-  destroy: () => void
-}
 
 interface OpenTask {
   type: 'open'

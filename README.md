@@ -103,7 +103,7 @@ import App from './App.vue'
 | menu            | ✅   |      |                                                         |
 | mini-decimal    | ⭐️   | 🚀   |                                                         |
 | mutate-observer | ✅   |      |                                                         |
-| notification    | ✅   |      | 受限 SFC，多了 configRef 与 onReady                     |
+| notification    | ✅   |      | [差异可见组件README](./packages/notification/README.md) |
 | overflow        | ✅   |      |                                                         |
 | pagination      | ✅   |      |                                                         |
 | picker          | ✅   |      |                                                         |

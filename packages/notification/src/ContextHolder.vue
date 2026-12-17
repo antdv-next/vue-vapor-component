@@ -65,8 +65,6 @@
     :class-names="configRef.classNames"
     :styles="configRef.styles"
     :components="configRef.components"
-    :class-name="configRef.className"
-    :style="configRef.style"
     @allRemoved="configRef.onAllRemoved"
     :stack="configRef.stack"
   />

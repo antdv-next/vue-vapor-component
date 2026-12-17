@@ -63,6 +63,7 @@
       emptyRef.value = true
     } else if (emptyRef.value) {
       emit('allRemoved')
+      props.onAllRemoved?.()
       emptyRef.value = false
     }
   })
@@ -114,8 +115,6 @@
       :class-names="classNames"
       :styles="styles"
       :components="components"
-      :class-name="className?.(placement as Placement)"
-      :style="style?.(placement as Placement)"
       :motion="motion"
       :stack="stack"
       @noticeClose="onNoticeClose"

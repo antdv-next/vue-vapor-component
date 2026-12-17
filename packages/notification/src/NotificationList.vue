@@ -10,7 +10,7 @@
 
   import { clsx } from '@v-c/util'
   import { unrefElement } from '@v-c/util/dist/vueuse/unref-element'
-  import { computed, onMounted, shallowRef, toRef, watch } from 'vue'
+  import { computed, onMounted, shallowRef, toRef, useAttrs, watch } from 'vue'
 
   import Content from './Content.vue'
   import useListPosition from './hooks/useListPosition'
@@ -29,6 +29,7 @@
     noticeClose: [key: Key]
     allRemoved: [placement: Placement]
   }>()
+  const attrs = useAttrs()
 
   const ctx = useNotificationContext()
 
@@ -206,8 +207,8 @@
       listPrefixCls.value,
       `${props.prefixCls}-${props.placement}`,
       ctxClassNamesList,
-      props.className,
       props.classNames?.list,
+      attrs.class,
       {
         [`${props.prefixCls}-stack`]: stackEnabled.value,
         [`${props.prefixCls}-stack-expanded`]: expanded.value,
@@ -218,7 +219,7 @@
 
   const listStyle = computed<CSSProperties>(() => ({
     ...props.styles?.list,
-    ...props.style,
+    ...(attrs.style as CSSProperties),
   }))
 
   // Template-friendly computed values
@@ -240,7 +241,7 @@
       :height="positionResult.totalHeight"
       :top-notice-height="positionResult.topNoticeHeight"
       :top-notice-width="positionResult.topNoticeWidth"
-      :class-name="classNames?.listContent"
+      :class="classNames?.listContent"
       :style="styles?.listContent"
     >
       <TransitionGroup v-bind="motionGroupProps" @after-leave="checkAllClosed">
