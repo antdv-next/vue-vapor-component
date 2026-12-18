@@ -19,23 +19,6 @@ export interface PaginationLocale {
 
 export type SemanticName = 'item'
 
-export type ItemRender = (
-  page: number,
-  type: 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next',
-  element: VueNode,
-) => VueNode
-
-export type ShowTotal = (total: number, range: [number, number]) => VueNode
-
-export type SizeChangerRender = (info: {
-  disabled: boolean
-  size: number
-  onSizeChange: (value: string | number) => void
-  'aria-label': string
-  className: string
-  options: { label: string; value: string | number }[]
-}) => VueNode
-
 export interface PaginationProps {
   prefixCls?: string
   selectPrefixCls?: string
@@ -48,22 +31,15 @@ export interface PaginationProps {
   hideOnSinglePage?: boolean
   align?: 'start' | 'center' | 'end'
   showSizeChanger?: boolean
-  sizeChangerRender?: SizeChangerRender
   showLessItems?: boolean
   showPrevNextJumpers?: boolean
-  showQuickJumper?: boolean | { goButton?: boolean | string | VueNode }
+  showQuickJumper?: boolean | object
   showTitle?: boolean
   simple?: boolean | { readOnly?: boolean }
   disabled?: boolean
   locale?: PaginationLocale
-  prevIcon?: VueNode | (() => VueNode)
-  nextIcon?: VueNode | (() => VueNode)
-  jumpPrevIcon?: VueNode | (() => VueNode)
-  jumpNextIcon?: VueNode | (() => VueNode)
   classNames?: Partial<Record<SemanticName, string>>
   styles?: Partial<Record<SemanticName, CSSProperties>>
-  itemRender?: ItemRender
-  showTotal?: ShowTotal
   role?: string
   totalBoundaryShowSizeChanger?: number
 }
@@ -73,7 +49,40 @@ export interface PagerProps {
   page: number
   active?: boolean
   showTitle: boolean
-  itemRender?: ItemRender
+}
+
+// ========================= Pagination Slots =========================
+
+export interface PaginationSlots {
+  itemRender?: (slotProps: {
+    page: number
+    type: 'page' | 'prev' | 'next' | 'jump-prev' | 'jump-next'
+    defaultNode: VueNode
+  }) => any
+  showTotal?: (slotProps: { total: number; range: [number, number] }) => any
+  prevIcon?: () => any
+  nextIcon?: () => any
+  jumpPrevIcon?: () => any
+  jumpNextIcon?: () => any
+}
+
+export interface OptionsSlots {
+  sizeChanger?: (slotProps: {
+    disabled: boolean
+    size: number
+    onSizeChange: (value: string | number) => void
+    ariaLabel: string
+    className: string
+    options: { label: string; value: string | number }[]
+  }) => any
+}
+
+export interface PagerSlots {
+  itemRender?: (slotProps: {
+    page: number
+    type: 'page'
+    defaultNode: VueNode
+  }) => any
 }
 
 export interface OptionsProps {
@@ -82,16 +91,19 @@ export interface OptionsProps {
   rootPrefixCls: string
   pageSize: number
   pageSizeOptions?: number[]
-  goButton?: boolean | string | VueNode
+  goButton?: string | VueNode
   changeSize?: (size: number) => void
   quickGo?: (value: number | undefined) => void
   showSizeChanger: boolean
-  sizeChangerRender?: SizeChangerRender
 }
 
 // ========================= Pagination Emits =========================
 
+export interface PaginationOnChangeInfo {
+  recommendPage?: number
+}
+
 export interface PaginationEmits {
-  change: [page: number, pageSize: number]
+  change: [page: number, pageSize: number, info: PaginationOnChangeInfo]
   showSizeChange: [current: number, size: number]
 }

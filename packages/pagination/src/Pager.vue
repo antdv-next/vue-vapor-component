@@ -1,17 +1,17 @@
 <script setup vapor lang="ts">
-  import type { CSSProperties } from 'vue'
+  import type { PagerSlots } from './interface'
 
   import { clsx } from '@v-c/util'
   import { computed, useAttrs } from 'vue'
 
   defineOptions({ name: 'PaginationPager', inheritAttrs: false })
+  defineSlots<PagerSlots>()
 
   const props = defineProps<{
     rootPrefixCls: string
     page: number
     active?: boolean
     showTitle: boolean
-    itemRender?: ItemRender
   }>()
   const emit = defineEmits<{
     click: [page: number]
@@ -43,10 +43,8 @@
     }
   }
 
-  // itemRender(page, 'page', defaultAnchor) returns VueNode
-  const itemNode = computed(() => {
-    return `<a rel="nofollow">${props.page}</a>`
-  })
+  // default node handed to the `itemRender` slot scope
+  const itemNode = computed(() => `<a rel="nofollow">${props.page}</a>`)
 </script>
 
 <template>
@@ -58,10 +56,7 @@
     @keydown="handleKeydown"
     tabindex="0"
   >
-    <slot
-      name="itemRender"
-      v-bind="{ page, type: 'page', defaultNode: itemNode }"
-    >
+    <slot name="itemRender" :page="page" type="page" :default-node="itemNode">
       <a rel="nofollow">{{ page }}</a>
     </slot>
   </li>

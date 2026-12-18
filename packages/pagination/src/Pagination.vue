@@ -3,21 +3,31 @@
   import type { Ref } from 'vue'
 
   import type {
-    ItemRender,
     PaginationProps,
     PaginationEmits,
+    PaginationOnChangeInfo,
+    PaginationSlots,
   } from './interface'
 
   import { clsx } from '@v-c/util'
   import useMergedState from '@v-c/util/dist/hooks/useMergedState'
   import KeyCode from '@v-c/util/dist/KeyCode'
   import pickAttrs from '@v-c/util/dist/pickAttrs'
-  import { computed, h, ref, toRef, useAttrs, watchEffect } from 'vue'
+  import {
+    computed,
+    getCurrentInstance,
+    h,
+    ref,
+    toRef,
+    useAttrs,
+    watchEffect,
+  } from 'vue'
 
   import zhCN from './locale/zh_CN'
   import Options from './Options.vue'
 
   defineOptions({ name: 'Pagination', inheritAttrs: false })
+  defineSlots<PaginationSlots>()
 
   const props = withDefaults(defineProps<PaginationProps>(), {
     prefixCls: 'vc-pagination',
@@ -102,15 +112,6 @@
     return Number(inputValue)
   }
 
-  function isValid(page: number) {
-    return (
-      isInteger(page) &&
-      page !== current.value &&
-      isInteger(mergedTotal.value) &&
-      mergedTotal.value > 0
-    )
-  }
-
   // ==================== Navigation ====================
   const prevPage = computed(() =>
     current.value - 1 > 0 ? current.value - 1 : 0,
@@ -169,7 +170,7 @@
       internalInputVal.value = newPage
     }
     setCurrent(newPage)
-    emit('change', newPage, pageSize.value)
+    emit('change', newPage, pageSize.value, {})
     return newPage
   }
 
@@ -187,15 +188,19 @@
   }
 
   // ==================== Keyboard handlers ====================
+  // `li`s act as buttons; Space would otherwise scroll the page.
   function runIfEnter(
     event: KeyboardEvent,
     callback: (...args: any[]) => void,
   ) {
     if (
       event.key === 'Enter' ||
+      event.key === ' ' ||
+      event.key === 'Spacebar' ||
       event.charCode === KeyCode.ENTER ||
       event.keyCode === KeyCode.ENTER
     ) {
+      event.preventDefault()
       callback()
     }
   }
@@ -213,30 +218,36 @@
     runIfEnter(event, jumpNextHandle)
   }
 
-  // ==================== itemRender ====================
-  const defaultItemRender: ItemRender = (_page, _type, element) => element
-
-  const mergedItemRender = computed<ItemRender>(
-    () => props.itemRender || defaultItemRender,
-  )
-
-  function getItemIcon(
-    icon: VueNode | (() => VueNode) | undefined,
-    label: string,
-  ) {
-    const prefixCls = mergedPrefixCls.value
-    if (!icon) {
-      return h('button', {
-        type: 'button',
-        'aria-label': label,
-        class: `${prefixCls}-item-link`,
-      })
-    }
-    if (typeof icon === 'function') {
-      return (icon as () => VueNode)()
-    }
-    return icon
+  function getDefaultNode(page: number): VueNode {
+    return h('a', { rel: 'nofollow' }, String(page))
   }
+
+  function getIconDefaultNode(
+    type: 'prev' | 'next' | 'jump-prev' | 'jump-next',
+  ): VueNode {
+    const prefixCls = mergedPrefixCls.value
+    const label =
+      type === 'prev' || type === 'jump-prev' ? 'prev page' : 'next page'
+    return h('button', {
+      type: 'button',
+      'aria-label': label,
+      class: `${prefixCls}-item-link`,
+    })
+  }
+
+  function hasCustomIcon(type: 'prev' | 'next' | 'jump-prev' | 'jump-next') {
+    return !!getCurrentInstance()?.slots[`${type}Icon`]
+  }
+
+  const totalRange = computed<[number, number]>(() => {
+    const start =
+      mergedTotal.value === 0 ? 0 : (current.value - 1) * pageSize.value! + 1
+    const end =
+      current.value * pageSize.value! > mergedTotal.value
+        ? mergedTotal.value
+        : current.value * pageSize.value!
+    return [start, end]
+  })
 
   // ==================== Simple mode ====================
   function handleGoTO(event: Event) {
@@ -260,7 +271,7 @@
       internalInputVal.value = value
     }
 
-    const keyCode = (event as KeyboardEvent).keyCode
+    const { keyCode } = event as KeyboardEvent
     switch (keyCode) {
       case KeyCode.ENTER:
         handleChange(value)
@@ -288,7 +299,13 @@
 
   // ==================== Size change ====================
   function changePageSize(size: number) {
+    // The page that keeps the first currently-visible record in view after the
+    // resize — reported as `recommendPage` so callers can opt into following it.
+    const preservedPage = Math.floor(
+      ((current.value - 1) * pageSize.value) / size,
+    )
     const newCurrent = calculatePage(size, pageSize.value, mergedTotal.value)
+    const recommendPage = Math.min(preservedPage + 1, newCurrent || 1)
     const nextCurrent =
       current.value > newCurrent && newCurrent !== 0
         ? newCurrent
@@ -298,7 +315,7 @@
     internalInputVal.value = nextCurrent
     emit('showSizeChange', current.value, size)
     setCurrent(nextCurrent)
-    emit('change', nextCurrent, size)
+    emit('change', nextCurrent, size, { recommendPage })
   }
 
   // ==================== Pager list ====================
@@ -313,7 +330,7 @@
   })
 
   function buildPagerRange(total: number): number[] {
-    const showLessItems = props.showLessItems
+    const { showLessItems } = props
     const pageBufferSize = showLessItems ? 1 : 2
     let list: number[] = []
 
@@ -352,43 +369,8 @@
       current.value !== allPages.value - 2
     )
   })
-  const hasJumpPrev = computed(
-    () =>
-      showJumpPrev.value &&
-      (!props.itemRender ||
-        !!mergedItemRender.value(
-          jumpPrevPage.value,
-          'jump-prev',
-          getItemIcon(props.jumpPrevIcon, 'prev page'),
-        )),
-  )
-  const hasJumpNext = computed(
-    () =>
-      showJumpNext.value &&
-      (!props.itemRender ||
-        !!mergedItemRender.value(
-          jumpNextPage.value,
-          'jump-next',
-          getItemIcon(props.jumpNextIcon, 'next page'),
-        )),
-  )
-
-  const jumpPrevContent = computed<VueNode | undefined>(() => {
-    if (!hasJumpPrev.value || !props.itemRender) return undefined
-    return mergedItemRender.value(
-      jumpPrevPage.value,
-      'jump-prev',
-      getItemIcon(props.jumpPrevIcon, 'prev page'),
-    )
-  })
-  const jumpNextContent = computed<VueNode | undefined>(() => {
-    if (!hasJumpNext.value || !props.itemRender) return undefined
-    return mergedItemRender.value(
-      jumpNextPage.value,
-      'jump-next',
-      getItemIcon(props.jumpNextIcon, 'next page'),
-    )
-  })
+  const hasJumpPrev = computed(() => showJumpPrev.value)
+  const hasJumpNext = computed(() => showJumpNext.value)
 
   // ==================== Render values ====================
   const shouldDisplayQuickJumper = computed(() =>
@@ -417,45 +399,14 @@
     }),
   )
 
-  const prevButtonContent = computed<VueNode | undefined>(() => {
-    if (!props.itemRender) return undefined
-    return mergedItemRender.value(
-      prevPage.value,
-      'prev',
-      getItemIcon(props.prevIcon, 'prev page'),
-    )
-  })
-  const nextButtonContent = computed<VueNode | undefined>(() => {
-    if (!props.itemRender) return undefined
-    return mergedItemRender.value(
-      nextPage.value,
-      'next',
-      getItemIcon(props.nextIcon, 'next page'),
-    )
-  })
-  const prevDisabled = computed(() => !hasPrev.value || allPages.value <= 0)
-  const nextDisabled = computed(() => !hasNext.value || allPages.value <= 0)
-  const prevTabIndex = computed(() => (!prevDisabled.value ? 0 : undefined))
-  const nextTabIndex = computed(() =>
-    props.simple
-      ? hasPrev.value
-        ? 0
-        : undefined
-      : nextDisabled.value
-        ? undefined
-        : 0,
+  const prevDisabled = computed(
+    () => !hasPrev.value || allPages.value <= 0 || !!props.disabled,
   )
-
-  const totalTextContent = computed<VueNode | undefined>(() => {
-    if (!props.showTotal) return undefined
-    const start =
-      mergedTotal.value === 0 ? 0 : (current.value - 1) * pageSize.value! + 1
-    const end =
-      current.value * pageSize.value! > mergedTotal.value
-        ? mergedTotal.value
-        : current.value * pageSize.value!
-    return props.showTotal(mergedTotal.value, [start, end])
-  })
+  const nextDisabled = computed(
+    () => !hasNext.value || allPages.value <= 0 || !!props.disabled,
+  )
+  const prevTabIndex = computed(() => (!prevDisabled.value ? 0 : undefined))
+  const nextTabIndex = computed(() => (!nextDisabled.value ? 0 : undefined))
 
   function getPageCls(page: number, idx: number): string {
     const base = `${mergedPrefixCls.value}-item`
@@ -490,16 +441,17 @@
   }
 
   function handlePagerKeydown(e: KeyboardEvent) {
-    if (e.key !== 'Enter' && e.keyCode !== KeyCode.ENTER) return
+    const isEnterOrSpace =
+      e.key === 'Enter' ||
+      e.key === ' ' ||
+      e.key === 'Spacebar' ||
+      e.keyCode === KeyCode.ENTER
+    if (!isEnterOrSpace) return
+    e.preventDefault()
     const target = e.currentTarget as HTMLElement
     const page = Number(target.dataset.page)
     if (Number.isNaN(page)) return
     handleChange(page)
-  }
-
-  function getPagerContent(page: number): VueNode {
-    const anchor = h('a', { rel: 'nofollow' }, String(page))
-    return mergedItemRender.value(page, 'page', anchor)
   }
 </script>
 
@@ -514,8 +466,8 @@
     v-bind="dataOrAriaAttributeProps"
   >
     <!-- total text -->
-    <li v-if="totalTextContent" :class="`${mergedPrefixCls}-total-text`">
-      <component :is="totalTextContent" />
+    <li v-if="$slots.showTotal" :class="`${mergedPrefixCls}-total-text`">
+      <slot name="showTotal" :total="mergedTotal" :range="totalRange" />
     </li>
 
     <!-- prev button -->
@@ -532,9 +484,14 @@
       :style="itemStyle"
       :aria-disabled="prevDisabled"
     >
-      <template v-if="itemRender">
-        <component :is="prevButtonContent" />
-      </template>
+      <slot
+        v-if="$slots.itemRender"
+        name="itemRender"
+        :page="prevPage"
+        type="prev"
+        :default-node="getIconDefaultNode('prev')"
+      />
+      <slot v-else-if="$slots.prevIcon" name="prevIcon" />
       <button
         v-else
         type="button"
@@ -583,6 +540,7 @@
         <button
           v-if="typeof goButton === 'boolean'"
           type="button"
+          :disabled="disabled"
           @click="handleGoTO"
           @keyup="handleGoTO"
         >
@@ -611,13 +569,23 @@
         tabindex="0"
         :class="
           clsx(`${mergedPrefixCls}-jump-prev`, {
-            [`${mergedPrefixCls}-jump-prev-custom-icon`]: !!jumpPrevIcon,
+            [`${mergedPrefixCls}-jump-prev-custom-icon`]:
+              hasCustomIcon('jump-prev'),
           })
         "
       >
-        <template v-if="itemRender">
-          <component :is="jumpPrevContent" />
-        </template>
+        <slot
+          v-if="$slots.itemRender"
+          name="itemRender"
+          :page="jumpPrevPage"
+          type="jump-prev"
+          :default-node="
+            $slots.jumpPrevIcon
+              ? $slots.jumpPrevIcon()
+              : getIconDefaultNode('jump-prev')
+          "
+        />
+        <slot v-else-if="$slots.jumpPrevIcon" name="jumpPrevIcon" />
         <button v-else type="button"></button>
       </li>
 
@@ -633,9 +601,13 @@
           @keydown.stop="handlePagerKeydown"
           tabindex="0"
         >
-          <template v-if="itemRender">
-            <component :is="getPagerContent(page)" />
-          </template>
+          <slot
+            v-if="$slots.itemRender"
+            name="itemRender"
+            :page="page"
+            type="page"
+            :default-node="getDefaultNode(page)"
+          />
           <a v-else rel="nofollow">{{ page }}</a>
         </li>
       </template>
@@ -655,13 +627,23 @@
         tabindex="0"
         :class="
           clsx(`${mergedPrefixCls}-jump-next`, {
-            [`${mergedPrefixCls}-jump-next-custom-icon`]: !!jumpNextIcon,
+            [`${mergedPrefixCls}-jump-next-custom-icon`]:
+              hasCustomIcon('jump-next'),
           })
         "
       >
-        <template v-if="itemRender">
-          <component :is="jumpNextContent" />
-        </template>
+        <slot
+          v-if="$slots.itemRender"
+          name="itemRender"
+          :page="jumpNextPage"
+          type="jump-next"
+          :default-node="
+            $slots.jumpNextIcon
+              ? $slots.jumpNextIcon()
+              : getIconDefaultNode('jump-next')
+          "
+        />
+        <slot v-else-if="$slots.jumpNextIcon" name="jumpNextIcon" />
         <button v-else type="button"></button>
       </li>
     </template>
@@ -680,9 +662,14 @@
       :style="itemStyle"
       :aria-disabled="nextDisabled"
     >
-      <template v-if="itemRender">
-        <component :is="nextButtonContent" />
-      </template>
+      <slot
+        v-if="$slots.itemRender"
+        name="itemRender"
+        :page="nextPage"
+        type="next"
+        :default-node="getIconDefaultNode('next')"
+      />
+      <slot v-else-if="$slots.nextIcon" name="nextIcon" />
       <button
         v-else
         type="button"
@@ -703,7 +690,6 @@
       :quick-go="shouldDisplayQuickJumper ? handleChange : undefined"
       :go-button="goButton"
       :show-size-changer="showSizeChanger"
-      :size-changer-render="sizeChangerRender"
     />
   </ul>
 </template>

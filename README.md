@@ -105,7 +105,7 @@ import App from './App.vue'
 | mutate-observer | ✅   |      |                                                         |
 | notification    | ✅   |      | [差异可见组件README](./packages/notification/README.md) |
 | overflow        | ✅   |      |                                                         |
-| pagination      | ✅   |      |                                                         |
+| pagination      | ✅   |      | [差异可见组件README](./packages/pagination/README.md)   |
 | picker          | ✅   |      |                                                         |
 | portal          | ✅   |      | [差异可见组件README](./packages/portal/README.md)       |
 | progress        | ✅   |      | [差异可见组件README](./packages/progress/README.md)     |

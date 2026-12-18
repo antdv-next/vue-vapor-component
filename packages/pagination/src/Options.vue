@@ -1,12 +1,13 @@
 <script setup vapor lang="ts">
   import type { VueNode } from '@v-c/util/dist/type'
 
-  import type { PaginationLocale, SizeChangerRender } from './interface'
+  import type { PaginationLocale, OptionsSlots } from './interface'
 
   import KeyCode from '@v-c/util/dist/KeyCode'
   import { computed, nextTick, ref } from 'vue'
 
   defineOptions({ name: 'PaginationOptions' })
+  defineSlots<OptionsSlots>()
 
   const props = defineProps<{
     disabled?: boolean
@@ -19,7 +20,6 @@
     changeSize?: (size: number) => void
     quickGo?: (value: number | undefined) => void
     showSizeChanger: boolean
-    sizeChangerRender?: SizeChangerRender
   }>()
 
   const defaultPageSizeOptions = [10, 20, 50, 100]
@@ -60,7 +60,7 @@
   const prefixCls = computed(() => `${props.rootPrefixCls}-options`)
 
   function handleChange(e: Event) {
-    const value = (e.target as HTMLInputElement).value
+    const { value } = e.target as HTMLInputElement
     if (/^\d*$/.test(value)) {
       goInputText.value = value
     }
@@ -75,9 +75,9 @@
     })
     const relTarget = e.relatedTarget as HTMLInputElement | null
     if (
-      (relTarget &&
-        relTarget.className.includes(`${props.rootPrefixCls}-item-link`)) ||
-      relTarget?.className.includes(`${props.rootPrefixCls}-item`)
+      relTarget?.closest?.(
+        `.${props.rootPrefixCls}-item-link, .${props.rootPrefixCls}-item`,
+      )
     ) {
       return
     }
@@ -96,23 +96,17 @@
     }
   }
 
-  // size changer
-  const changeSelect = computed<VueNode | null>(() => {
-    if (!props.showSizeChanger || !props.sizeChangerRender) return null
-    return props.sizeChangerRender({
-      disabled: props.disabled as boolean,
-      size: props.pageSize,
-      onSizeChange: nextValue => {
-        props.changeSize?.(Number(nextValue))
-      },
-      'aria-label': props.locale.page_size as string,
-      className: `${prefixCls.value}-size-changer`,
-      options: getPageSizeOptions().map(opt => ({
-        label: mergeBuildOptionText.value(opt),
-        value: opt,
-      })),
-    })
-  })
+  // size changer slot scope
+  const pageSizeOptionList = computed(() =>
+    getPageSizeOptions().map(opt => ({
+      label: mergeBuildOptionText.value(opt),
+      value: opt,
+    })),
+  )
+
+  const onSizeChange = (value: string | number) => {
+    props.changeSize?.(Number(value))
+  }
 
   // go button
   const showGotoButton = computed(() => !!props.goButton)
@@ -124,7 +118,16 @@
 <template>
   <li :class="prefixCls">
     <template v-if="showSizeChanger || quickGo">
-      <component :is="changeSelect" />
+      <slot
+        v-if="showSizeChanger"
+        name="sizeChanger"
+        :disabled="disabled"
+        :size="pageSize"
+        :on-size-change="onSizeChange"
+        :aria-label="locale.page_size"
+        :class-name="`${prefixCls}-size-changer`"
+        :options="pageSizeOptionList"
+      />
       <div v-if="showQuickJumper" :class="`${prefixCls}-quick-jumper`">
         {{ locale.jump_to }}
         <input
