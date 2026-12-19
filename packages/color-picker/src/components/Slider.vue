@@ -1,15 +1,15 @@
 <script setup vapor lang="ts">
   import type { Ref } from 'vue'
 
-  import type { Color } from '../color'
   import type { HsbaColorType, TransformOffset } from '../interface'
 
   import { computed, ref, useTemplateRef } from 'vue'
 
+  import { Color } from '../color'
   import useColorDrag from '../hooks/useColorDrag'
   import { calcOffset, calculateColor } from '../util'
   import Gradient from './Gradient.vue'
-  import Handler from './Handler.vue'
+  import Handler from './Handler/index.vue'
   import Palette from './Palette.vue'
   import Transform from './Transform.vue'
 
@@ -21,6 +21,7 @@
     color,
     prefixCls,
     disabled = false,
+    'aria-label': ariaLabel,
   } = defineProps<{
     prefixCls: string
     colors: { percent: number; color: string }[]
@@ -30,6 +31,7 @@
     disabled?: boolean
     type: HsbaColorType
     color?: Color
+    'aria-label'?: string
   }>()
 
   const emit = defineEmits<{
@@ -58,7 +60,7 @@
   }
 
   const [offset, dragStartHandle] = useColorDrag({
-    color,
+    color: () => color,
     targetRef: transformRef as Ref<{ transformDomRef: HTMLDivElement }>,
     containerRef: sliderRef as Ref<HTMLDivElement>,
     calculate: () =>
@@ -68,16 +70,19 @@
       emit('changeComplete', getValue(colorRef.value as Color))
     },
     direction: 'x',
-    disabledDrag: disabled,
+    disabledDrag: () => disabled,
   })
 
   const handleColor = computed(() => {
-    if (!color) return ''
+    if (!color) return null
     if (type === 'hue') {
       const hsb = color.toHsb()
-      return `hsl(${hsb.h},100%,50%)`
+      hsb.s = 1
+      hsb.b = 1
+      hsb.a = 1
+      return new Color(hsb)
     }
-    return color.toRgbString()
+    return color
   })
 
   const gradientList = computed(() =>
@@ -92,9 +97,22 @@
     @mousedown="dragStartHandle"
     @touchstart="dragStartHandle"
   >
-    <Palette :prefixCls="prefixCls">
+    <Palette :prefix-cls="prefixCls">
       <Transform :x="offset.x" :y="offset.y" ref="transform">
-        <Handler size="small" :color="handleColor" :prefix-cls="prefixCls" />
+        <Handler
+          size="small"
+          :color="handleColor ? handleColor.toHexString() : ''"
+          :prefix-cls="prefixCls"
+          :disabled="disabled"
+          :x="{
+            value: value,
+            min: min,
+            max: max,
+            'aria-label': ariaLabel ?? (type === 'hue' ? 'Hue' : 'Alpha'),
+            onChange: (val: number) => emit('change', val),
+            onChangeComplete: (val: number) => emit('changeComplete', val),
+          }"
+        />
       </Transform>
       <Gradient :colors="gradientList" :type="type" :prefix-cls="prefixCls" />
     </Palette>

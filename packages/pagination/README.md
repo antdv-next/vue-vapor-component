@@ -103,10 +103,8 @@
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `onChange(page, pageSize, info?)` prop                     | `@change` 事件，`info.recommendPage` 随 `change` 透出                        |
 | `onShowSizeChange(current, size)` prop                     | `@showSizeChange` 事件                                                       |
-| `changePageSize` 计算 `recommendPage` 并随 `onChange` 上报 | 已对齐                                                                       |
 | `PaginationData` / `PaginationOnChangeInfo` 类型导出       | `PaginationOnChangeInfo` 已导出；`PaginationData` 未导出（props 直接定义）   |
 | dev 模式警告 `current` 无 `onChange`（warning）            | 未实现                                                                       |
-| 键盘 Enter / Space（`isEnterOrSpaceKey`）触发翻页          | 已对齐（Enter / Space 均触发并 `preventDefault`）                            |
 | `Pager.tsx` + `PaginationItem.tsx` 子组件组合              | 页码项在 `Pagination.vue` 内联渲染（`Pager.vue` 未被引用）                   |
 | `itemRender` / `showTotal` / `sizeChangerRender` 函数 prop | 作用域插槽 `#itemRender` / `#showTotal` / `#sizeChanger`（Options 内部组件） |
 | `prevIcon` / `nextIcon` / `jumpPrevIcon` / `jumpNextIcon`  | 插槽 `#prevIcon` / `#nextIcon` / `#jumpPrevIcon` / `#jumpNextIcon`           |

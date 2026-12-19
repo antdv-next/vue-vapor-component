@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'vue'
+
 import type { Color } from './color'
 
 export interface HSB {
@@ -40,6 +42,15 @@ export interface TransformOffset {
   y: number
 }
 
+export interface ColorPickerLocale {
+  picker?: string
+  pickerDescription?: string
+  hue?: string
+  alpha?: string
+  saturation?: string
+  brightness?: string
+}
+
 export interface ColorPickerProps {
   prefixCls?: string
   value?: ColorGenInput
@@ -47,12 +58,20 @@ export interface ColorPickerProps {
   valueFormat?: ColorFormatType | ((value: any) => string)
   disabled?: boolean
   disabledAlpha?: boolean
+  locale?: ColorPickerLocale
+}
+
+// ========================= ColorPicker Slots =========================
+
+export interface ColorPickerSlots {
+  panelRender?: () => any
 }
 
 export interface PickerProps {
   prefixCls: string
   color?: any
   disabled?: boolean
+  locale?: ColorPickerLocale
 }
 
 export interface SliderProps {
@@ -64,11 +83,14 @@ export interface SliderProps {
   disabled?: boolean
   type: HsbaColorType
   color?: any
+  'aria-label'?: string
 }
 
 export interface ColorBlockProps {
   color: string
   prefixCls?: string
+  innerClassName?: string
+  innerStyle?: CSSProperties
 }
 
 export interface TransformProps {
@@ -76,10 +98,27 @@ export interface TransformProps {
   y: number
 }
 
+export type HandlerSize = 'default' | 'small'
+export type AxisType = 'x' | 'y'
+
+export interface HandlerAxis {
+  value: number
+  min?: number
+  max?: number
+  'aria-label'?: string
+  'aria-roledescription'?: string
+  'aria-valuetext'?: string
+  onChange: (value: number) => void
+  onChangeComplete: (value: number) => void
+}
+
 export interface HandlerProps {
-  size?: 'default' | 'small'
+  size?: HandlerSize
   color?: string
   prefixCls?: string
+  disabled?: boolean
+  x?: HandlerAxis
+  y?: HandlerAxis
 }
 
 export interface GradientProps {

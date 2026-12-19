@@ -1,5 +1,9 @@
 <script setup vapor lang="ts">
-  import type { ColorPickerProps, ColorPickerEmits } from './interface'
+  import type {
+    ColorPickerProps,
+    ColorPickerEmits,
+    ColorPickerSlots,
+  } from './interface'
 
   import { clsx } from '@v-c/util'
   import { computed, toRef, useAttrs } from 'vue'
@@ -14,9 +18,11 @@
     defaultColor,
     formatColorValue,
     generateColor,
+    mergeLocale,
   } from './util'
 
   defineOptions({ name: 'VcColorPicker', inheritAttrs: false })
+  defineSlots<ColorPickerSlots>()
 
   const props = withDefaults(defineProps<ColorPickerProps>(), {
     prefixCls: ColorPickerPrefixCls,
@@ -29,9 +35,13 @@
   const attrs = useAttrs()
 
   const [colorValue, setColorValue] = useColorState(
-    props.defaultValue || defaultColor,
+    props.defaultValue || props.defaultValue === 0
+      ? props.defaultValue
+      : defaultColor,
     toRef(props, 'value'),
   )
+
+  const mergedLocale = computed(() => mergeLocale(props.locale))
 
   const alphaColor = computed(() => colorValue.value.setA(1).toRgbString())
 
@@ -42,7 +52,7 @@
     data: Color,
     type?: { type?: 'hue' | 'alpha'; value?: number },
   ) => {
-    if (!props.value) {
+    if (props.value === undefined) {
       setColorValue(data)
     }
     const formattedValue = formatOutput(data)
@@ -137,43 +147,48 @@
 
 <template>
   <div :class="panelCls" :style="nodeStyle">
-    <Picker
-      :prefix-cls="prefixCls"
-      :color="colorValue"
-      :disabled="disabled"
-      @change="handleChange"
-      @changeComplete="onPickerChangeComplete"
-    />
-    <div :class="sliderContainerCls">
-      <div :class="sliderGroupCls">
-        <Slider
-          :prefix-cls="prefixCls"
-          :color="colorValue"
-          :disabled="disabled"
-          type="hue"
-          :colors="HUE_COLORS"
-          :min="0"
-          :max="359"
-          :value="colorValue.getHue()"
-          @change="onHueChange"
-          @changeComplete="onHueChangeComplete"
-        />
-        <template v-if="!disabledAlpha">
+    <slot name="panelRender">
+      <Picker
+        :prefix-cls="prefixCls"
+        :color="colorValue"
+        :disabled="disabled"
+        :locale="locale"
+        @change="handleChange"
+        @change-complete="onPickerChangeComplete"
+      />
+      <div :class="sliderContainerCls">
+        <div :class="sliderGroupCls">
           <Slider
             :prefix-cls="prefixCls"
             :color="colorValue"
             :disabled="disabled"
-            type="alpha"
-            :colors="ALPHA_COLORS"
+            :aria-label="mergedLocale.hue"
+            type="hue"
+            :colors="HUE_COLORS"
             :min="0"
-            :max="100"
-            :value="colorValue.a * 100"
-            @change="onAlphaChange"
-            @changeComplete="onAlphaChangeComplete"
+            :max="359"
+            :value="colorValue.getHue()"
+            @change="onHueChange"
+            @change-complete="onHueChangeComplete"
           />
-        </template>
+          <template v-if="!disabledAlpha">
+            <Slider
+              :prefix-cls="prefixCls"
+              :color="colorValue"
+              :disabled="disabled"
+              :aria-label="mergedLocale.alpha"
+              type="alpha"
+              :colors="ALPHA_COLORS"
+              :min="0"
+              :max="100"
+              :value="colorValue.a * 100"
+              @change="onAlphaChange"
+              @change-complete="onAlphaChangeComplete"
+            />
+          </template>
+        </div>
+        <ColorBlock :color="colorValue.toRgbString()" :prefix-cls="prefixCls" />
       </div>
-      <ColorBlock :color="colorValue.toRgbString()" :prefix-cls="prefixCls" />
-    </div>
+    </slot>
   </div>
 </template>

@@ -10,6 +10,7 @@ export type {
   ColorValueType,
   ColorFormatType,
   HsbaColorType,
+  ColorPickerLocale,
   HSB,
   HSBA,
   RGB,
